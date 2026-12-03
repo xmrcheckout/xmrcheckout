@@ -41,6 +41,7 @@ from .models import (
 )
 from monero.address import Address, IntegratedAddress, SubAddress
 from monero.ed25519 import scalar_reduce
+from nacl.bindings import crypto_core_ed25519_is_valid_point
 from .monero_service import MoneroWalletService
 from .rates import UnsupportedCurrencyError, get_xmr_rate
 from .subaddress_allocator import create_subaddress_for_user
@@ -599,6 +600,17 @@ def _validate_payment_address_and_view_key(payment_address: str, view_key: str) 
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Subaddresses are not supported. Use the primary address.",
         ) from exc
+    # A valid checksum does not make the keys valid curve points. Invoice
+    # addresses are derived from the spend key, so a key no wallet can produce
+    # (such as a small-order point) would fail on every invoice.
+    if not all(
+        crypto_core_ed25519_is_valid_point(bytes.fromhex(key))
+        for key in (address.spend_key(), address.view_key())
+    ):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Primary address is invalid",
+        )
     normalized = view_key.strip().lower()
     if (
         not re.fullmatch(r"[0-9a-f]{64}", normalized)

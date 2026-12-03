@@ -15,7 +15,7 @@
   "dependencies": {
     "doctrine": "^3.0.0",
     "esutils": "^2.0.3",
-    "next": "16.4.2",
+    "next": "16.4.6",
     "qrcode": "1.5.4",
     "react": "19.2.3",
     "react-dom": "19.2.3",
@@ -29,7 +29,7 @@
     "autoprefixer": "^10.4.23",
     "axe-core": "^4.14.0",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.4.2",
+    "eslint-config-next": "16.4.6",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.14",
     "typescript": "5.5.4"

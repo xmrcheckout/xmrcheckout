@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "Necesitas una dirección principal de la red principal de Monero.",
+    "newAccountCapacity": "Ahora mismo hay demasiadas cuentas nuevas esperando su primer pago, así que esta cuenta todavía no puede crear una factura. Inténtalo más tarde. Este límite deja de aplicarse cuando la cuenta recibe un pago confirmado.",
+    "newAccountExpiry": "Hasta que esta cuenta reciba su primer pago confirmado, las facturas deben vencer en un plazo de 24 horas.",
     "print": "Imprimir",
     "copyFailed": "No se pudo copiar. Selecciona y copia el texto manualmente.",
     "copiedToClipboard": "{label}: copiado al portapapeles",

@@ -19,6 +19,7 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from .db import SessionLocal, get_db
+from .invoice_limits import NewMerchantLimit
 from .models import Invoice, PaymentLink, User
 from .routes import _get_user_for_api_key, create_invoice_for_merchant
 from .schemas import InvoiceCreateUser, check_amount_precision
@@ -402,6 +403,11 @@ def create_purchase(token: str, request: Request, db: Session, body: bytes = b""
     except MainnetWalletRequired as exc:
         db.rollback()
         return failure(exc.status_code, "The merchant checkout is unavailable.")
+    except NewMerchantLimit as exc:
+        # Buyers get no detail about the merchant's account, only when to retry.
+        db.rollback()
+        headers = {"Retry-After": exc.headers["Retry-After"]} if "Retry-After" in exc.headers else None
+        return failure(exc.status_code, "The merchant checkout is unavailable. Try again later.", headers)
     except HTTPException as exc:
         db.rollback()
         if exc.status_code == 422 and customer and is_form and not wants_json:

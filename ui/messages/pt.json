@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "É necessário um endereço primário da rede principal do Monero.",
+    "newAccountCapacity": "No momento, há contas novas demais aguardando o primeiro pagamento, então esta conta ainda não pode criar uma fatura. Tente novamente mais tarde. Esse limite deixa de valer quando a conta recebe um pagamento confirmado.",
+    "newAccountExpiry": "Até esta conta receber o primeiro pagamento confirmado, as faturas precisam expirar em até 24 horas.",
     "print": "Imprimir",
     "copyFailed": "Não foi possível copiar. Selecione e copie o texto manualmente.",
     "copiedToClipboard": "{label} copiado para a área de transferência",

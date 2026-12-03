@@ -169,6 +169,8 @@
   },
   "common": {
     "mainnetWalletRequired": "Je vyžadována primární adresa v hlavní síti Monero.",
+    "newAccountCapacity": "Na první platbu teď čeká příliš mnoho nových účtů, takže tento účet zatím nemůže vytvořit platební výzvu. Zkuste to později. Omezení přestane platit, jakmile účet obdrží potvrzenou platbu.",
+    "newAccountExpiry": "Dokud tento účet neobdrží první potvrzenou platbu, musí platební výzvy vypršet do 24 hodin.",
     "print": "Tisk",
     "copyFailed": "Kopírování se nezdařilo. Označte a zkopírujte text ručně.",
     "copiedToClipboard": "{label} zkopírováno do schránky",

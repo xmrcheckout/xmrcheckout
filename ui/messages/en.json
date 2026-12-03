@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "A Monero Mainnet primary address is required.",
+    "newAccountCapacity": "Too many new accounts are waiting for their first payment right now, so this account can't create an invoice yet. Try again later. This limit stops applying once the account receives a confirmed payment.",
+    "newAccountExpiry": "Until this account receives its first confirmed payment, invoices must expire within 24 hours.",
     "print": "Print",
     "copyFailed": "Could not copy. Select and copy the text manually.",
     "copiedToClipboard": "{label} copied to clipboard",

@@ -6,6 +6,14 @@ export function isMainnetWalletRequired(response: Response) {
   return response.headers.get("X-Checkout-Error") === "mainnet_wallet_required";
 }
 
+// Limits for accounts that have not received a confirmed payment yet.
+export function newAccountLimitMessage(response: Response, t: T) {
+  const code = response.headers.get("X-Checkout-Error");
+  if (code === "new_merchant_capacity") return t("common.newAccountCapacity");
+  if (code === "new_merchant_expiry") return t("common.newAccountExpiry");
+  return null;
+}
+
 export function walletFormatErrors(address: string, viewKey: string, t: T) {
   const primary = address.trim();
   const key = viewKey.trim();

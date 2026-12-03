@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "Une adresse principale sur le réseau principal de Monero est requise.",
+    "newAccountCapacity": "Trop de nouveaux comptes attendent actuellement leur premier paiement, ce compte ne peut donc pas encore créer de facture. Réessayez plus tard. Cette limite ne s’applique plus dès que le compte a reçu un paiement confirmé.",
+    "newAccountExpiry": "Tant que ce compte n’a pas reçu son premier paiement confirmé, les factures doivent expirer dans un délai de 24 heures.",
     "print": "Imprimer",
     "copyFailed": "Copie impossible. Sélectionnez et copiez le texte manuellement.",
     "copiedToClipboard": "{label} copié dans le presse-papiers",

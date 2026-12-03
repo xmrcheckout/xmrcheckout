@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from monero.seed import Seed
 from sqlalchemy.engine import make_url
 
-from app import payment_links, routes
+from app import invoice_limits, payment_links, routes
 from app.db import Base, SessionLocal, engine
 from app.models import Invoice, PaymentLink, User
 from app.security import hash_api_key
@@ -59,7 +59,9 @@ class PaymentLinkIntegrationTests(unittest.TestCase):
             self.user_id = user.id
         self.headers = {"Authorization": f"ApiKey {self.key}"}
         self.settings = {"title": "Example product", "description": "Download arranged by merchant", "amount_xmr": "0.1", "confirmation_target": 2}
-        self.patches = [patch.object(routes, "create_subaddress_for_user", return_value=("fixture-address", 1)), patch.object(routes, "ensure_invoice_qr_png"), patch.object(routes, "dispatch_webhooks")]
+        self.patches = [patch.object(routes, "create_subaddress_for_user", return_value=("fixture-address", 1)), patch.object(routes, "ensure_invoice_qr_png"), patch.object(routes, "dispatch_webhooks"),
+                        # Every test adds a new merchant to the shared database.
+                        patch.object(invoice_limits, "NEW_MERCHANT_WATCH_LIMIT", 1_000_000)]
         for mock in self.patches:
             mock.start()
         self.addCleanup(lambda: [mock.stop() for mock in reversed(self.patches)])
@@ -167,6 +169,30 @@ class PaymentLinkIntegrationTests(unittest.TestCase):
         self.assertEqual(routes.dispatch_webhooks.call_count, 1)
         _, other = self.create()
         self.assertNotEqual(requests.post(other + "/invoices", headers=headers).json()["invoice_url"], responses[0].json()["invoice_url"])
+
+    def test_new_account_limit_shows_buyers_only_a_retry_message(self):
+        _, url = self.create()
+        with SessionLocal() as db:
+            other = User(payment_address=str(Seed().public_address()), view_key_encrypted="fixture",
+                         api_key_hash=hash_api_key(str(uuid4())), api_key_encrypted="fixture")
+            db.add(other)
+            db.flush()
+            db.add(Invoice(id=uuid4(), user_id=other.id, address=f"fixture-{other.id}", subaddress_index=1, amount_xmr="0.1",
+                           status="pending", confirmation_target=1,
+                           expires_at=datetime.now(timezone.utc) + timedelta(hours=1)))
+            db.commit()
+        with patch.object(invoice_limits, "NEW_MERCHANT_WATCH_LIMIT", 1):
+            page = requests.post(url + "/invoices", headers={"Idempotency-Key": str(uuid4())}, timeout=10)
+            api = requests.post(url + "/invoices", headers={"Accept": "application/json", "Idempotency-Key": str(uuid4())}, timeout=10)
+        for response in (page, api):
+            self.assertEqual(response.status_code, 429, response.text)
+            self.assertEqual(response.headers["Retry-After"], "3600")
+            self.assertNotIn("X-Checkout-Error", response.headers)
+            self.assertIn("The merchant checkout is unavailable. Try again later.", response.text)
+            self.assertNotIn("new accounts", response.text)
+        self.assertIn("<h1>Checkout unavailable</h1>", page.text)
+        with SessionLocal() as db:
+            self.assertEqual(db.query(Invoice).filter(Invoice.user_id == self.user_id).count(), 0)
 
     def test_recovery_after_commit(self):
         _, url = self.create()

@@ -1,19 +1,101 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+import hashlib
 import math
 
 from fastapi import HTTPException, status
-from sqlalchemy import func, or_
-from sqlalchemy.orm import Session
+from sqlalchemy import exists, func, or_, text
+from sqlalchemy.orm import Session, aliased
 
 from .config import (
     INVOICE_ACTIVE_LIMIT,
     INVOICE_CREATION_RATE_LIMIT,
     INVOICE_CREATION_RATE_WINDOW_SECONDS,
+    NEW_MERCHANT_WATCH_LIMIT,
 )
+from .invoice_checks import watched_invoice_criteria
 from .models import Invoice, User
 from .wallet_network import require_mainnet_wallet
+
+# Until a merchant receives a confirmed payment, an invoice may expire at most
+# this far ahead, so a new account cannot hold a watched place for long.
+# Payment-link (at most 1440 minutes) and terminal invoices always fit.
+NEW_MERCHANT_MAX_EXPIRY_HOURS = 24
+NEW_MERCHANT_LOCK_KEY = int.from_bytes(
+    hashlib.sha256(b"xmrcheckout:new-merchant-watch-limit").digest()[:8], "big", signed=True
+)
+
+
+class NewMerchantLimit(HTTPException):
+    """A limit for merchants without a confirmed payment; the header lets the UI translate it."""
+
+    def __init__(self, status_code: int, detail: str, code: str, retry_after: int | None = None):
+        headers = {"X-Checkout-Error": code}
+        if retry_after is not None:
+            headers["Retry-After"] = str(retry_after)
+        super().__init__(status_code=status_code, detail=detail, headers=headers)
+
+
+def _check_new_merchant_limits(
+    db: Session, user: User, *, requested_expiry: datetime | None, now: datetime
+) -> None:
+    """Limits for merchants that have never received a confirmed payment.
+
+    The reconciler switches to each watched merchant's wallet on every pass, so
+    free accounts could otherwise slow payment detection for every merchant.
+    Merchants without a confirmed payment share NEW_MERCHANT_WATCH_LIMIT places
+    among the watched merchants, and cannot hold one with a far-off expiry.
+    """
+    if db.query(Invoice.id).filter(
+        Invoice.user_id == user.id, Invoice.status == "confirmed"
+    ).first() is not None:
+        return
+    if requested_expiry is not None:
+        if requested_expiry.tzinfo is None:
+            requested_expiry = requested_expiry.replace(tzinfo=timezone.utc)
+        if requested_expiry - now > timedelta(hours=NEW_MERCHANT_MAX_EXPIRY_HOURS):
+            raise NewMerchantLimit(
+                status.HTTP_422_UNPROCESSABLE_CONTENT,
+                "Until this account receives its first confirmed payment, invoices must "
+                f"expire within {NEW_MERCHANT_MAX_EXPIRY_HOURS} hours.",
+                "new_merchant_expiry",
+            )
+    if db.query(Invoice.id).filter(
+        Invoice.user_id == user.id, watched_invoice_criteria(now=now)
+    ).first() is not None:
+        # Already watched: another invoice adds no wallet switch.
+        return
+    # Held until the caller commits, so the count and the new invoice cannot
+    # interleave with another new merchant's. It fails fast rather than queue,
+    # so a burst of requests cannot tie up database connections.
+    if not db.execute(
+        text("SELECT pg_try_advisory_xact_lock(:key)"), {"key": NEW_MERCHANT_LOCK_KEY}
+    ).scalar():
+        raise NewMerchantLimit(
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Invoice creation for new accounts is busy. Try again shortly.",
+            "new_merchant_capacity",
+            retry_after=5,
+        )
+    confirmed = aliased(Invoice)
+    watched_new_merchants = (
+        db.query(func.count(func.distinct(Invoice.user_id)))
+        .filter(
+            watched_invoice_criteria(now=now),
+            ~exists().where(confirmed.user_id == Invoice.user_id, confirmed.status == "confirmed"),
+        )
+        .scalar()
+        or 0
+    )
+    if watched_new_merchants >= NEW_MERCHANT_WATCH_LIMIT:
+        raise NewMerchantLimit(
+            status.HTTP_429_TOO_MANY_REQUESTS,
+            "Too many new accounts are waiting for their first payment. Try again later. "
+            "This limit stops applying once the account receives a confirmed payment.",
+            "new_merchant_capacity",
+            retry_after=3600,
+        )
 
 
 def reserve_invoice_creation(
@@ -21,12 +103,14 @@ def reserve_invoice_creation(
     *,
     user: User,
     active_limit: int | None = None,
+    requested_expiry: datetime | None = None,
 ) -> User:
     """Atomically reserve one invoice creation for a user.
 
     The user row lock serializes quota checks across API workers and all
     invoice creation routes. The reservation is part of the caller's
     transaction and is rolled back if invoice creation fails.
+    requested_expiry is the expiry the request chose, or None for the default.
     """
     locked = (
         db.query(User)
@@ -39,6 +123,7 @@ def reserve_invoice_creation(
     require_mainnet_wallet(locked.payment_address, status_code=status.HTTP_409_CONFLICT)
 
     now = datetime.now(timezone.utc)
+    _check_new_merchant_limits(db, locked, requested_expiry=requested_expiry, now=now)
     configured_active_limit = (
         INVOICE_ACTIVE_LIMIT if active_limit is None else active_limit
     )

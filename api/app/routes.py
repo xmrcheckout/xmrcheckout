@@ -1251,7 +1251,9 @@ def create_invoice_for_merchant(
             checkout = {}
         checkout = {**checkout, "continue_url": str(payload.checkout_continue_url)}
         metadata = {**(metadata if isinstance(metadata, dict) else {}), "checkout": checkout}
-    user = reserve_invoice_creation(db, user=user)
+    user = reserve_invoice_creation(
+        db, user=user, requested_expiry=expires_at if payload.expires_at is not None else None
+    )
     invoice_id = uuid.uuid4()
     address, subaddress_index = create_subaddress_for_user(db, user=user, invoice_id=invoice_id)
     invoice = Invoice(

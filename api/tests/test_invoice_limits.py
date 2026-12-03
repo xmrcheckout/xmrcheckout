@@ -65,6 +65,13 @@ def _user(**overrides):
 
 
 class InvoiceLimitTests(unittest.TestCase):
+    def setUp(self):
+        # These cover the per-merchant limits; the new-merchant limits need real SQL
+        # and are covered in test_new_merchant_limits.py.
+        patcher = patch.object(invoice_limits, "_check_new_merchant_limits")
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_non_mainnet_wallet_is_rejected_before_reserving_an_invoice(self):
         user = _user(payment_address=str(Seed().public_address(net="stage")))
         db = _FakeDb(user, active_count=0)

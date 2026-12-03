@@ -241,6 +241,14 @@ Optional settings (defaults in brackets):
   `INVOICE_CREATION_RATE_LIMIT` (`60` creations) per
   `INVOICE_CREATION_RATE_WINDOW_SECONDS` (`60`). These checks are atomic across
   API workers; raise them deliberately for higher-volume integrations.
+- `NEW_MERCHANT_WATCH_LIMIT` (`20`): how many merchants without a confirmed
+  payment can have invoices being watched at the same time. The reconciler
+  switches to each watched merchant's wallet on every pass and accounts are
+  free to create, so this keeps new accounts from slowing payment detection
+  for everyone. When it is reached, invoice creation for further new merchants
+  answers `429` until a place frees up. Merchants with a confirmed payment are
+  never limited by it. Until their first confirmed payment, merchants can also
+  set an invoice to expire at most 24 hours ahead.
 - `PAYMENT_LINK_EXPIRY_MINUTES` (`30`, allowed `1`-`1440`): how long invoices
   created from payment links stay open. Late payments to them are still
   detected within `LATE_PAYMENT_LOOKBACK_HOURS`.

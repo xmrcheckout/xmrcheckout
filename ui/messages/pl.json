@@ -169,6 +169,8 @@
   },
   "common": {
     "mainnetWalletRequired": "Wymagany jest adres główny w głównej sieci Monero.",
+    "newAccountCapacity": "Zbyt wiele nowych kont czeka teraz na pierwszą płatność, więc to konto nie może jeszcze utworzyć prośby o płatność. Spróbuj ponownie później. Limit przestaje obowiązywać, gdy konto otrzyma potwierdzoną płatność.",
+    "newAccountExpiry": "Dopóki to konto nie otrzyma pierwszej potwierdzonej płatności, prośby o płatność muszą wygasać w ciągu 24 godzin.",
     "print": "Drukuj",
     "copyFailed": "Nie udało się skopiować. Zaznacz i skopiuj tekst ręcznie.",
     "copiedToClipboard": "Skopiowano do schowka: {label}",

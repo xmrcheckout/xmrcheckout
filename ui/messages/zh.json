@@ -163,6 +163,8 @@
   },
   "common": {
     "mainnetWalletRequired": "需要使用 Monero 主网的主地址。",
+    "newAccountCapacity": "目前有太多新账户在等待首笔付款，因此此账户暂时无法创建账单。请稍后再试。账户收到一笔已确认的付款后，此限制即不再适用。",
+    "newAccountExpiry": "在此账户收到首笔已确认的付款之前，账单的有效期不能超过 24 小时。",
     "print": "打印",
     "copyFailed": "无法复制。请手动选中并复制文本。",
     "copiedToClipboard": "{label}已复制到剪贴板",

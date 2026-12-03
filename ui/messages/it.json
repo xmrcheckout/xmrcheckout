@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "È richiesto un indirizzo primario sulla rete principale di Monero.",
+    "newAccountCapacity": "In questo momento troppi nuovi account sono in attesa del primo pagamento, quindi questo account non può ancora creare una richiesta di pagamento. Riprova più tardi. Il limite non si applica più quando l'account riceve un pagamento confermato.",
+    "newAccountExpiry": "Finché questo account non riceve il primo pagamento confermato, le richieste di pagamento devono scadere entro 24 ore.",
     "print": "Stampa",
     "copyFailed": "Impossibile copiare. Seleziona e copia il testo manualmente.",
     "copiedToClipboard": "{label} copiato negli appunti",

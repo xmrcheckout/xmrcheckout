@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getI18n } from "../../../lib/i18n/server";
-import { isMainnetWalletRequired } from "../../../lib/wallet-connection";
+import { isMainnetWalletRequired, newAccountLimitMessage } from "../../../lib/wallet-connection";
 
 const apiBaseUrl = process.env.API_BASE_URL ?? "http://localhost:8000";
 
@@ -351,10 +351,13 @@ export async function createInvoiceAction(
   if (!response.ok) {
     const detail = await response.json().catch(() => null);
     let message = t("dashboard.actions.invoiceNotConfirmed");
+    const newAccountLimit = newAccountLimitMessage(response, t);
     if (response.status === 401) {
       message = t("dashboard.actions.authExpired");
     } else if (isMainnetWalletRequired(response)) {
       message = t("common.mainnetWalletRequired");
+    } else if (newAccountLimit) {
+      message = newAccountLimit;
     } else if (typeof detail?.detail === "string" && (response.status < 500 || detail.code)) {
       message = detail.detail;
     }

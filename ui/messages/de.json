@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "Eine primäre Adresse im Monero-Mainnet ist erforderlich.",
+    "newAccountCapacity": "Derzeit warten zu viele neue Konten auf ihre erste Zahlung, daher kann dieses Konto noch keine Rechnung erstellen. Versuchen Sie es später erneut. Diese Begrenzung entfällt, sobald das Konto eine bestätigte Zahlung erhalten hat.",
+    "newAccountExpiry": "Bis dieses Konto seine erste bestätigte Zahlung erhält, müssen Rechnungen innerhalb von 24 Stunden ablaufen.",
     "print": "Drucken",
     "copyFailed": "Kopieren fehlgeschlagen. Markieren und kopieren Sie den Text manuell.",
     "copiedToClipboard": "{label} in die Zwischenablage kopiert",

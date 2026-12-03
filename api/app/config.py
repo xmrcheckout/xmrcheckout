@@ -37,6 +37,14 @@ INVOICE_CREATION_RATE_WINDOW_SECONDS = int(
     os.getenv("INVOICE_CREATION_RATE_WINDOW_SECONDS", "60")
 )
 LATE_PAYMENT_LOOKBACK_HOURS = int(os.getenv("LATE_PAYMENT_LOOKBACK_HOURS", "48"))
+# How many merchants without a confirmed payment can have watched invoices at
+# once. Each watched merchant costs the reconciler a wallet switch on every
+# pass, and accounts are free, so this bounds what new accounts can add to
+# every merchant's detection time. Merchants with a confirmed payment are never
+# limited by it.
+NEW_MERCHANT_WATCH_LIMIT = int(os.getenv("NEW_MERCHANT_WATCH_LIMIT", "20"))
+if NEW_MERCHANT_WATCH_LIMIT < 1:
+    raise RuntimeError("NEW_MERCHANT_WATCH_LIMIT must be at least 1")
 MONERO_WALLET_RPC_LOCK_TIMEOUT_SECONDS = float(
     os.getenv("MONERO_WALLET_RPC_LOCK_TIMEOUT_SECONDS", "15")
 )

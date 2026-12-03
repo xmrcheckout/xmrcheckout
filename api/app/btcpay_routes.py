@@ -295,7 +295,9 @@ def create_invoice(
         if user.default_qr_logo == "custom" and user.default_qr_logo_data_url:
             qr["logo_data_url"] = user.default_qr_logo_data_url
         metadata["qr"] = qr
-    user = reserve_invoice_creation(db, user=user)
+    user = reserve_invoice_creation(
+        db, user=user, requested_expiry=expires_at if expiration_minutes else None
+    )
     invoice_id = uuid.uuid4()
     address, subaddress_index = create_subaddress_for_user(db, user=user, invoice_id=invoice_id)
     invoice = Invoice(

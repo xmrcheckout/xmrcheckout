@@ -13,7 +13,7 @@ from fastapi import FastAPI
 from monero.seed import Seed
 from sqlalchemy.engine import make_url
 
-from app import payment_links, reconciler, routes, terminals
+from app import invoice_limits, payment_links, reconciler, routes, terminals
 from app.db import Base, SessionLocal, engine
 from app.models import Invoice, InvoiceTransfer, User
 
@@ -60,6 +60,8 @@ class TerminalIntegrationTests(unittest.TestCase):
             patch.object(routes, "ensure_invoice_qr_png"),
             patch.object(routes, "dispatch_webhooks"),
             patch.object(terminals, "free_addresses", return_value=150),
+            # Every test adds a new merchant to the shared database.
+            patch.object(invoice_limits, "NEW_MERCHANT_WATCH_LIMIT", 1_000_000),
         ]
         for mock in self.patches:
             mock.start()

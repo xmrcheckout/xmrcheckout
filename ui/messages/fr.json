@@ -798,6 +798,10 @@
     "defaultCurrency": "Devise par défaut",
     "expiryMinutes": "Expiration de la facture (minutes)",
     "zeroConfNote": "Zéro confirmation affiche « Paiement repéré » dès que le paiement atteint le réseau, généralement en quelques secondes. Il n’est pas encore inclus dans un bloc et pourrait, dans de rares cas, ne pas être confirmé. Exigez davantage de confirmations (environ deux minutes chacune) pour les montants plus importants.",
+    "largeSaleAmount": "Ventes importantes à partir de ({currency})",
+    "largeSaleConfirmations": "Confirmations pour les ventes importantes",
+    "largeSaleNote": "Facultatif. Les ventes de ce montant ou plus exigent les confirmations pour les ventes importantes ; les autres ventes utilisent les confirmations requises ci-dessus. Une vente dans une autre devise est comparée au cours actuel et, si aucun cours n’est disponible, exige le nombre le plus élevé. Laissez le montant vide pour utiliser le même nombre pour toutes les ventes.",
+    "largeSaleSummary": "{confirmations} ; {largeConfirmations} à partir de {amount} {currency}",
     "enabled": "Activé",
     "lostDevice": "Appareil perdu, ou quelqu’un d’autre a vu le lien ? Créez un nouveau lien. Le lien actuel cesse immédiatement de fonctionner.",
     "showLink": "Afficher le lien",
@@ -1383,7 +1387,7 @@
       "confirmations": {
         "title": "Choisir les confirmations",
         "p1": "Avec zéro confirmation, la valeur par défaut des terminaux, l’écran affiche « Paiement repéré » dès que la transaction atteint le réseau. Elle n’est pas encore incluse dans un bloc. Dans de rares cas, une transaction ainsi repérée n’est jamais confirmée. XMR Checkout cesse de vérifier un paiement dès que l’objectif de confirmations est atteint, et ne vous avertira donc pas si cela se produit. Pour de petits montants du quotidien, ce risque est généralement acceptable.",
-        "p2": "Pour les montants plus importants, exigez davantage de confirmations. Chaque confirmation prend environ deux minutes. L’écran affiche la progression jusqu’à ce que l’objectif soit atteint."
+        "p2": "Pour les montants plus importants, exigez davantage de confirmations. Chaque confirmation prend environ deux minutes. L’écran affiche la progression jusqu’à ce que l’objectif soit atteint. Pour que les petites ventes restent rapides, définissez dans les réglages du terminal un montant pour les ventes importantes : seules les ventes de ce montant ou plus attendent les confirmations supplémentaires."
       },
       "security": {
         "title": "Protéger le lien",
@@ -1794,7 +1798,9 @@
       "r183": "En-tête Idempotency-Key (UUID ; réutilisez-le pour réessayer sans risque)",
       "r184": "Accept: application/json (renvoie du JSON au lieu d’une redirection)",
       "r185": "Supprimer un terminal désactivé ; son lien cesse de fonctionner. Un terminal actif renvoie 409 ; les factures existantes ne sont pas affectées.",
-      "r186": "source (payment_link, terminal ou direct pour les factures créées dans le tableau de bord ou via l’API)"
+      "r186": "source (payment_link, terminal ou direct pour les factures créées dans le tableau de bord ou via l’API)",
+      "r187": "large_sale_amount (en default_currency ; les ventes de ce montant ou plus utilisent large_sale_confirmation_target ; une vente dans une autre devise est comparée au cours actuel et l’utilise si aucun cours n’est disponible ; null par défaut : désactivé)",
+      "r188": "large_sale_confirmation_target (0-10, 10 par défaut ; pas inférieur à confirmation_target)"
     },
     "metaTitle": "Documentation de l’API de paiement Monero | XMR Checkout",
     "metaDescription": "Intégrez des factures Monero auto-hébergées grâce à l’API XMR Checkout, aux pages de facture publiques, à la détection des confirmations et aux webhooks.",

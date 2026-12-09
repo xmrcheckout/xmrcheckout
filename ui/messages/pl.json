@@ -810,6 +810,10 @@
     "defaultCurrency": "Domyślna waluta",
     "expiryMinutes": "Ważność prośby o płatność (minuty)",
     "zeroConfNote": "Przy zerze potwierdzeń ekran pokazuje „Płatność zauważona”, gdy tylko płatność dotrze do sieci, zwykle w ciągu kilku sekund. Nie jest ona jeszcze w bloku i w rzadkich przypadkach może nie zostać potwierdzona. Przy wyższych kwotach wymagaj większej liczby potwierdzeń (każde trwa około dwóch minut).",
+    "largeSaleAmount": "Próg większej sprzedaży ({currency})",
+    "largeSaleConfirmations": "Potwierdzenia przy większej sprzedaży",
+    "largeSaleNote": "Opcjonalne. Sprzedaż za tę kwotę lub wyższą wymaga potwierdzeń dla większej sprzedaży; pozostała sprzedaż używa wymaganych potwierdzeń powyżej. Sprzedaż w innej walucie jest porównywana według bieżącego kursu, a gdy kurs jest niedostępny, wymaga większej liczby potwierdzeń. Zostaw kwotę pustą, aby używać jednej liczby potwierdzeń dla każdej sprzedaży.",
+    "largeSaleSummary": "{confirmations}; {largeConfirmations} od {amount} {currency}",
     "enabled": "Włączony",
     "lostDevice": "Urządzenie zginęło lub ktoś inny widział link? Utwórz nowy link. Bieżący link natychmiast przestanie działać.",
     "showLink": "Pokaż link",
@@ -1409,7 +1413,7 @@
       "confirmations": {
         "title": "Wybierz liczbę potwierdzeń",
         "p1": "Przy zerze potwierdzeń, czyli domyślnie dla terminali, ekran pokazuje „Płatność zauważona”, gdy tylko transakcja dotrze do sieci. Nie jest ona jeszcze w bloku. W rzadkich przypadkach tak zauważona transakcja nigdy nie zostaje potwierdzona. XMR Checkout przestaje sprawdzać płatność, gdy tylko zostanie osiągnięta wymagana liczba potwierdzeń, więc w takiej sytuacji nie dostaniesz ostrzeżenia. Przy małych, codziennych kwotach to ryzyko jest zwykle akceptowalne.",
-        "p2": "Przy wyższych kwotach wymagaj większej liczby potwierdzeń. Każde potwierdzenie trwa około dwóch minut. Ekran pokazuje postęp, dopóki wymagana liczba nie zostanie osiągnięta."
+        "p2": "Przy wyższych kwotach wymagaj większej liczby potwierdzeń. Każde potwierdzenie trwa około dwóch minut. Ekran pokazuje postęp, dopóki wymagana liczba nie zostanie osiągnięta. Aby mała sprzedaż pozostała szybka, ustaw w ustawieniach terminala próg większej sprzedaży: na dodatkowe potwierdzenia czeka tylko sprzedaż za tę kwotę lub wyższą."
       },
       "security": {
         "title": "Chroń link",
@@ -1820,7 +1824,9 @@
       "r183": "Nagłówek Idempotency-Key (UUID; użyj go ponownie, by bezpiecznie ponowić)",
       "r184": "Accept: application/json (zwraca JSON zamiast przekierowania)",
       "r185": "Usuwa wyłączony terminal; jego link przestaje działać. Dla aktywnego terminala zwracany jest 409; istniejące prośby o płatność pozostają bez zmian.",
-      "r186": "source (payment_link, terminal lub direct dla próśb o płatność utworzonych w panelu lub przez API)"
+      "r186": "source (payment_link, terminal lub direct dla próśb o płatność utworzonych w panelu lub przez API)",
+      "r187": "large_sale_amount (w default_currency; sprzedaż za tę kwotę lub wyższą używa large_sale_confirmation_target; sprzedaż w innej walucie jest porównywana według bieżącego kursu i używa go, gdy kurs jest niedostępny; domyślnie null: wyłączone)",
+      "r188": "large_sale_confirmation_target (0-10, domyślnie 10; nie mniej niż confirmation_target)"
     },
     "metaTitle": "Dokumentacja API płatności Monero | XMR Checkout",
     "metaDescription": "Zintegruj samodzielnie hostowane prośby o płatność w Monero z API XMR Checkout, publicznymi stronami płatności, wykrywaniem potwierdzeń i webhookami.",

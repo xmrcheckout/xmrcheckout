@@ -798,6 +798,10 @@
     "defaultCurrency": "Valuta predefinita",
     "expiryMinutes": "Scadenza della richiesta di pagamento (minuti)",
     "zeroConfNote": "Con zero conferme compare “Pagamento visto” non appena il pagamento raggiunge la rete, di solito in pochi secondi. Non è ancora in un blocco e, in rari casi, potrebbe non essere confermato. Richiedi più conferme (circa due minuti ciascuna) per importi più alti.",
+    "largeSaleAmount": "Vendite maggiori a partire da ({currency})",
+    "largeSaleConfirmations": "Conferme per le vendite maggiori",
+    "largeSaleNote": "Facoltativo. Le vendite di questo importo o superiori richiedono le conferme per le vendite maggiori; le altre usano le conferme richieste sopra. Una vendita in un'altra valuta viene confrontata al tasso attuale e, se nessun tasso è disponibile, richiede il numero maggiore. Lascia vuoto l'importo per usare lo stesso numero per ogni vendita.",
+    "largeSaleSummary": "{confirmations}; {largeConfirmations} da {amount} {currency}",
     "enabled": "Attivo",
     "lostDevice": "Hai perso il dispositivo o qualcun altro ha visto il link? Crea un nuovo link. Il link attuale smette subito di funzionare.",
     "showLink": "Mostra link",
@@ -1383,7 +1387,7 @@
       "confirmations": {
         "title": "Scegli le conferme",
         "p1": "Con zero conferme, l'impostazione predefinita dei terminali, lo schermo mostra “Pagamento visto” non appena la transazione raggiunge la rete. Non è ancora in un blocco. In rari casi una transazione vista in questo modo non viene mai confermata. XMR Checkout smette di controllare un pagamento appena si raggiunge l'obiettivo di conferme, quindi non ti avviserà se succede. Per piccoli importi quotidiani questo rischio è di solito accettabile.",
-        "p2": "Per importi più alti, richiedi più conferme. Ogni conferma richiede circa due minuti. Lo schermo mostra l'avanzamento finché non si raggiunge l'obiettivo."
+        "p2": "Per importi più alti, richiedi più conferme. Ogni conferma richiede circa due minuti. Lo schermo mostra l'avanzamento finché non si raggiunge l'obiettivo. Per mantenere rapide le vendite piccole, imposta nelle impostazioni del terminale un importo per le vendite maggiori: solo le vendite di quell'importo o superiori attendono le conferme aggiuntive."
       },
       "security": {
         "title": "Tieni al sicuro il link",
@@ -1794,7 +1798,9 @@
       "r183": "Intestazione Idempotency-Key (UUID; riutilizzala per riprovare in sicurezza)",
       "r184": "Accept: application/json (restituisce JSON invece di un reindirizzamento)",
       "r185": "Elimina un terminale disattivato; il suo link smette di funzionare. Un terminale attivo restituisce 409; le richieste di pagamento esistenti non cambiano.",
-      "r186": "source (payment_link, terminal o direct per le richieste di pagamento create nella dashboard o tramite API)"
+      "r186": "source (payment_link, terminal o direct per le richieste di pagamento create nella dashboard o tramite API)",
+      "r187": "large_sale_amount (in default_currency; le vendite di questo importo o superiori usano large_sale_confirmation_target; una vendita in un'altra valuta viene confrontata al tasso attuale e lo usa se nessun tasso è disponibile; predefinito null: disattivato)",
+      "r188": "large_sale_confirmation_target (0-10, predefinito 10; non inferiore a confirmation_target)"
     },
     "metaTitle": "Documentazione dell'API di pagamento Monero | XMR Checkout",
     "metaDescription": "Integra richieste di pagamento Monero in self-hosting con l'API di XMR Checkout, pagine pubbliche delle richieste di pagamento, rilevamento delle conferme e webhook.",

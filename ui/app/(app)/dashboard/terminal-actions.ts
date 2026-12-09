@@ -28,6 +28,8 @@ export async function saveTerminal(_state: TerminalState, form: FormData): Promi
       body: rotating ? undefined : JSON.stringify({
         name: form.get("name"), default_currency: form.get("default_currency"),
         confirmation_target: Number(form.get("confirmation_target")),
+        large_sale_amount: String(form.get("large_sale_amount") ?? "").trim() || null,
+        large_sale_confirmation_target: Number(form.get("large_sale_confirmation_target")),
         expiry_minutes: Number(form.get("expiry_minutes")), enabled: form.get("enabled") === "on",
       }),
     });

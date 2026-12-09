@@ -114,6 +114,8 @@ def startup():
                 "CREATE INDEX IF NOT EXISTS invoice_terminal_id ON invoices (terminal_id) WHERE terminal_id IS NOT NULL",
             )
             add_column("terminals", "token_encrypted", "VARCHAR(512)")
+            add_column("terminals", "large_sale_amount", "NUMERIC(18, 12)")
+            add_column("terminals", "large_sale_confirmation_target", "INTEGER NOT NULL DEFAULT 10")
             add_column("invoices", "user_id", "UUID")
             add_column("invoices", "wallet_address", "VARCHAR")
             add_column("invoices", "subaddress_index", "INTEGER")

@@ -792,6 +792,10 @@
     "defaultCurrency": "默认货币",
     "expiryMinutes": "账单有效期（分钟）",
     "zeroConfNote": "零确认会在付款到达网络后立即显示“已看到付款”，通常只需几秒钟。此时付款尚未进入区块，在极少数情况下可能无法确认。金额较大时，请要求更多确认（每个约两分钟）。",
+    "largeSaleAmount": "大额销售起点（{currency}）",
+    "largeSaleConfirmations": "大额销售所需确认数",
+    "largeSaleNote": "可选。金额达到此值或以上的销售需要大额销售所需确认数；其他销售使用上方的所需确认数。以其他货币计价的销售按当前汇率比较；如果无法获取汇率，则需要较多的确认数。金额留空则所有销售使用同一确认数。",
+    "largeSaleSummary": "{confirmations}；{amount} {currency} 及以上为 {largeConfirmations}",
     "enabled": "已启用",
     "lostDevice": "设备丢失，或者链接被其他人看到了？请创建新链接。当前链接会立即失效。",
     "showLink": "显示链接",
@@ -1370,7 +1374,7 @@
       "confirmations": {
         "title": "选择确认数",
         "p1": "零确认是收款终端的默认设置，交易一到达网络，屏幕就会显示“已看到付款”。此时交易尚未进入区块。在极少数情况下，以这种方式看到的交易可能永远不会被确认。XMR Checkout 在达到确认目标后就会停止检查这笔付款，因此发生这种情况时不会提醒你。对于日常小额付款，这种风险通常是可以接受的。",
-        "p2": "金额较大时，请要求更多确认。每个确认大约需要两分钟。屏幕会显示进度，直到达到目标。"
+        "p2": "金额较大时，请要求更多确认。每个确认大约需要两分钟。屏幕会显示进度，直到达到目标。若想让小额销售保持快速，可在终端设置中设定大额销售起点：只有达到该金额或以上的销售才会等待额外的确认。"
       },
       "security": {
         "title": "保管好链接",
@@ -1781,7 +1785,9 @@
       "r183": "Idempotency-Key 请求头（UUID；复用它即可安全重试）",
       "r184": "Accept: application/json（返回 JSON 而不是重定向）",
       "r185": "删除已停用的收款终端；其终端链接将失效。启用中的收款终端返回 409；现有账单不受影响。",
-      "r186": "source（payment_link、terminal，或 direct：在控制台或通过 API 创建的账单）"
+      "r186": "source（payment_link、terminal，或 direct：在控制台或通过 API 创建的账单）",
+      "r187": "large_sale_amount（以 default_currency 计；达到此金额或以上的销售使用 large_sale_confirmation_target；以其他货币计价的销售按当前汇率比较，无法获取汇率时也使用它；默认 null：关闭）",
+      "r188": "large_sale_confirmation_target（0-10，默认 10；不得低于 confirmation_target）"
     },
     "metaTitle": "门罗币付款 API 文档 | XMR Checkout",
     "metaDescription": "通过 XMR Checkout API、公开账单页面、确认检测和 Webhook 集成自托管的门罗币账单。",

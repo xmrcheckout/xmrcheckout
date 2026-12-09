@@ -798,6 +798,10 @@
     "defaultCurrency": "Default currency",
     "expiryMinutes": "Invoice expiry (minutes)",
     "zeroConfNote": "Zero confirmations shows “Payment seen” as soon as the payment reaches the network, usually within seconds. It is not yet in a block and could in rare cases fail to confirm. Require more confirmations (about two minutes each) for larger amounts.",
+    "largeSaleAmount": "Larger sales start at ({currency})",
+    "largeSaleConfirmations": "Confirmations for larger sales",
+    "largeSaleNote": "Optional. Sales of this amount or more need the confirmations for larger sales; other sales use the required confirmations above. A sale in another currency is compared at the current exchange rate, and needs the larger count if no rate is available. Leave the amount empty to use one count for every sale.",
+    "largeSaleSummary": "{confirmations}; {largeConfirmations} at {amount} {currency} or more",
     "enabled": "Enabled",
     "lostDevice": "Lost the device, or has someone else seen the link? Create a new link. The current link stops working immediately.",
     "showLink": "Show link",
@@ -1383,7 +1387,7 @@
       "confirmations": {
         "title": "Choose confirmations",
         "p1": "With zero confirmations, which is the default for terminals, the screen shows “Payment seen” as soon as the transaction reaches the network. It is not yet in a block. In rare cases a transaction seen this way never confirms. XMR Checkout stops checking a payment once the confirmation target is reached, so it will not warn you if that happens. For small, everyday amounts that risk is usually acceptable.",
-        "p2": "For larger amounts, require more confirmations. Each confirmation takes about two minutes. The screen shows progress until the target is reached."
+        "p2": "For larger amounts, require more confirmations. Each confirmation takes about two minutes. The screen shows progress until the target is reached. To keep small sales fast, set an amount for larger sales in the terminal settings: only sales of that amount or more wait for the extra confirmations."
       },
       "security": {
         "title": "Keep the link safe",
@@ -1794,7 +1798,9 @@
       "r183": "Idempotency-Key header (UUID; reuse it to retry safely)",
       "r184": "Accept: application/json (returns JSON instead of a redirect)",
       "r185": "Delete a disabled terminal; its link stops working. An enabled terminal returns 409; existing invoices are unaffected.",
-      "r186": "source (payment_link, terminal, or direct for invoices created in the dashboard or API)"
+      "r186": "source (payment_link, terminal, or direct for invoices created in the dashboard or API)",
+      "r187": "large_sale_amount (in default_currency; sales of this amount or more use large_sale_confirmation_target; a sale in another currency is compared at the current rate, and uses it if no rate is available; default null: off)",
+      "r188": "large_sale_confirmation_target (0-10, default 10; not lower than confirmation_target)"
     },
     "metaTitle": "Monero Payment API Documentation | XMR Checkout",
     "metaDescription": "Integrate self-hosted Monero invoices with the XMR Checkout API, public invoice pages, confirmation detection, and webhooks.",

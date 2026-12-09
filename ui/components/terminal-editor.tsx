@@ -11,6 +11,7 @@ import { useI18n } from "./i18n-provider";
 
 export type TerminalData = {
   id: string; name: string; default_currency: string; confirmation_target: number;
+  large_sale_amount: string | null; large_sale_confirmation_target: number;
   expiry_minutes: number; enabled: boolean; created_at: string | null; last_used_at: string | null; link_available: boolean;
 };
 const inputClass = "mt-1 w-full rounded-xl border border-stroke bg-white px-4 py-3 text-ink";
@@ -71,8 +72,12 @@ function DeleteTerminal({ id, mode }: { id: string; mode: "live" | "tour" }) {
 export default function TerminalEditor({ terminal, currencies, mode = "live" }: { terminal?: TerminalData; currencies: string[]; mode?: "live" | "tour" }) {
   const save = mode === "tour" ? saveTerminalTourAction : saveTerminal;
   const { t } = useI18n();
-  const empty = { name: "", default_currency: "XMR", confirmation_target: "0", expiry_minutes: "15" };
-  const [values, setValues] = useState(terminal ? { name: terminal.name, default_currency: terminal.default_currency, confirmation_target: String(terminal.confirmation_target), expiry_minutes: String(terminal.expiry_minutes) } : empty);
+  const empty = { name: "", default_currency: "XMR", confirmation_target: "0", large_sale_amount: "", large_sale_confirmation_target: "10", expiry_minutes: "15" };
+  const [values, setValues] = useState(terminal ? {
+    name: terminal.name, default_currency: terminal.default_currency, confirmation_target: String(terminal.confirmation_target),
+    large_sale_amount: terminal.large_sale_amount ?? "", large_sale_confirmation_target: String(terminal.large_sale_confirmation_target),
+    expiry_minutes: String(terminal.expiry_minutes),
+  } : empty);
   const [enabled, setEnabled] = useState(terminal?.enabled ?? true);
   const field = (name: keyof typeof values) => ({ value: values[name], onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setValues(current => ({ ...current, [name]: event.target.value })) });
   const [state, action] = useFormState<TerminalState, FormData>(async (previous, data) => {
@@ -93,6 +98,11 @@ export default function TerminalEditor({ terminal, currencies, mode = "live" }: 
       <div><label htmlFor={`${prefix}-expiry`}>{t("terminals.expiryMinutes")}</label><input id={`${prefix}-expiry`} name="expiry_minutes" type="number" min={2} max={60} {...field("expiry_minutes")} required className={inputClass} /></div>
     </div>
     <p className="text-sm text-ink-soft">{t("terminals.zeroConfNote")}</p>
+    <div className="grid gap-4 sm:grid-cols-2">
+      <div><label htmlFor={`${prefix}-large-amount`}>{t("terminals.largeSaleAmount", { currency: values.default_currency })}</label><input id={`${prefix}-large-amount`} name="large_sale_amount" inputMode="decimal" autoComplete="off" maxLength={24} {...field("large_sale_amount")} aria-describedby={`${prefix}-large-note`} className={inputClass} /></div>
+      <div><label htmlFor={`${prefix}-large-target`}>{t("terminals.largeSaleConfirmations")}</label><input id={`${prefix}-large-target`} name="large_sale_confirmation_target" type="number" min={0} max={10} {...field("large_sale_confirmation_target")} required aria-describedby={`${prefix}-large-note`} className={inputClass} /></div>
+    </div>
+    <p id={`${prefix}-large-note`} className="text-sm text-ink-soft">{t("terminals.largeSaleNote")}</p>
     <label className="flex min-h-11 items-center gap-3"><input type="checkbox" name="enabled" checked={enabled} onChange={event => setEnabled(event.target.checked)} />{t("terminals.enabled")}</label>
     <p role="status" className={state.error ? "text-red-700" : "text-ink"}>{state.error || state.success}</p>
     {state.url ? <NewLink url={state.url} /> : null}

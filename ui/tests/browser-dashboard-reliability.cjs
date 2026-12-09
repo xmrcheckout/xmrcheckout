@@ -16,18 +16,21 @@ const count = async () => (await (await fetch(fixture + '/__fixture')).json()).m
       await configure({ dashboardFailure: null, resetDashboard: true });
       await page.goto(base + '/dashboard?tab=terminals&terminal=fixture-terminal');
       await page.getByLabel('Name', { exact: true }).fill('Draft terminal');
+      await page.getByLabel('Larger sales start at (XMR)', { exact: true }).fill('50');
       await page.getByLabel('Enabled', { exact: true }).uncheck();
       for (const failure of [{ status: 422 }, { status: 401 }, { status: 503 }, { disconnect: true }]) {
         await configure({ dashboardFailure: { path: '/api/core/terminals/fixture-terminal', method: 'PATCH', ...failure } });
         await page.getByRole('button', { name: 'Save terminal', exact: true }).click();
         await page.getByRole('status').filter({ hasText: failure.status === 401 ? 'sign-in has expired' : failure.status === 422 ? 'Fixture rejected' : 'Could not confirm saving' }).waitFor();
         assert.equal(await page.getByLabel('Name', { exact: true }).inputValue(), 'Draft terminal');
+        assert.equal(await page.getByLabel('Larger sales start at (XMR)', { exact: true }).inputValue(), '50');
         assert.equal(await page.getByLabel('Enabled', { exact: true }).isChecked(), false);
       }
       await configure({ dashboardFailure: null });
       await page.getByRole('button', { name: 'Save terminal', exact: true }).click();
       await page.getByRole('status').filter({ hasText: 'Terminal saved.' }).waitFor();
       assert.match(page.url(), /tab=terminals&saved=1$/, 'saving returns to the list');
+      await page.getByText('No confirmations required; 10 confirmations at 50 XMR or more', { exact: false }).waitFor();
       await page.goto(base + '/dashboard?tab=terminals&terminal=fixture-terminal');
       assert.equal(await page.getByLabel('Enabled', { exact: true }).isChecked(), false);
       await page.goto(base + '/dashboard?tab=terminals');

@@ -438,7 +438,7 @@ const endpointRequirementsFor = (t: T): EndpointRequirement[] => [
   "path": "/api/core/terminals",
   "auth": t("docs.ref.r002"),
   "required": ["name"],
-  "optional": [t("docs.ref.r090"), t("docs.ref.r091"), t("docs.ref.r092"), t("docs.ref.r093")],
+  "optional": [t("docs.ref.r090"), t("docs.ref.r091"), t("docs.ref.r187"), t("docs.ref.r188"), t("docs.ref.r092"), t("docs.ref.r093")],
   "notes": [
     t("docs.ref.r094"),
     t("docs.ref.r095")
@@ -1035,6 +1035,8 @@ Content-Type: application/json
   "name": "Front counter",
   "default_currency": "EUR",
   "confirmation_target": 0,
+  "large_sale_amount": "100",
+  "large_sale_confirmation_target": 10,
   "expiry_minutes": 15
 }`}</code></CopyCodeBlock>
             <p className="mt-3">{t("docs.terminals.createResponse")}</p>

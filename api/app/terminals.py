@@ -14,12 +14,13 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from sqlalchemy.orm import Session
 
 from .db import get_db
 from .models import Invoice, InvoiceTransfer, Terminal, User
 from .payment_links import AMOUNT_PATTERN, SUPPORTED_CURRENCIES, check_amount_precision, merchant
+from .rates import get_xmr_rate
 from .routes import _public_invoice_status_response, create_invoice_for_merchant
 from .schemas import InvoiceCreateUser
 from .security import decrypt_secret, encrypt_secret, hash_api_key
@@ -48,6 +49,8 @@ class TerminalSettings(BaseModel):
     name: str = Field(min_length=1, max_length=100)
     default_currency: str = "XMR"
     confirmation_target: int = Field(default=0, ge=0, le=10)
+    large_sale_amount: Decimal | None = Field(default=None, gt=0)
+    large_sale_confirmation_target: int = Field(default=10, ge=0, le=10)
     expiry_minutes: int = Field(default=15, ge=2, le=60)
     enabled: bool = True
 
@@ -66,6 +69,15 @@ class TerminalSettings(BaseModel):
         if value not in TERMINAL_CURRENCIES:
             raise ValueError("Choose a supported currency")
         return value
+
+    @model_validator(mode="after")
+    def large_sale_rule(self):
+        if self.large_sale_amount is None:
+            return self
+        check_amount_precision(self.large_sale_amount, self.default_currency)
+        if self.large_sale_confirmation_target < self.confirmation_target:
+            raise ValueError("Larger sales cannot need fewer confirmations than other sales")
+        return self
 
 
 class TerminalSale(BaseModel):
@@ -94,6 +106,8 @@ def serialize(terminal: Terminal, secret: str | None = None):
         "id": str(terminal.id), "name": terminal.name,
         "default_currency": terminal.default_currency,
         "confirmation_target": terminal.confirmation_target,
+        "large_sale_amount": format(terminal.large_sale_amount.normalize(), "f") if terminal.large_sale_amount is not None else None,
+        "large_sale_confirmation_target": terminal.large_sale_confirmation_target,
         "expiry_minutes": terminal.expiry_minutes, "enabled": terminal.enabled,
         "created_at": terminal.created_at.isoformat() if terminal.created_at else None,
         "last_used_at": terminal.last_used_at.isoformat() if terminal.last_used_at else None,
@@ -224,6 +238,26 @@ def parse_sale_amount(sale: TerminalSale) -> tuple[Decimal, str]:
     return amount, currency
 
 
+def xmr_value(amount: Decimal, currency: str) -> Decimal:
+    return amount if currency == "XMR" else amount / get_xmr_rate(currency).rate
+
+
+def sale_confirmation_target(terminal: Terminal, amount: Decimal, currency: str) -> int:
+    """Sales at or above the terminal's larger-sale amount wait for its larger confirmation count."""
+    threshold = terminal.large_sale_amount
+    if threshold is None:
+        return terminal.confirmation_target
+    if currency != terminal.default_currency:
+        # The amount is in the terminal's default currency, so compare in XMR at the current rate.
+        try:
+            amount, threshold = xmr_value(amount, currency), xmr_value(threshold, terminal.default_currency)
+        except Exception:
+            # Without a rate, waiting for more confirmations is the safe choice.
+            logger.warning("Terminal rate unavailable, using larger-sale confirmations terminal=%s", terminal.id)
+            return terminal.large_sale_confirmation_target
+    return terminal.large_sale_confirmation_target if amount >= threshold else terminal.confirmation_target
+
+
 @router.post("/api/core/terminal/invoices", status_code=201)
 def create_sale(
     sale: TerminalSale,
@@ -247,7 +281,7 @@ def create_sale(
     metadata = {"origin": "terminal", "terminal": {"id": str(terminal.id), "name": terminal.name, "note": sale.note}}
     amounts = {"amount_xmr": amount} if currency == "XMR" else {"amount_fiat": amount, "currency": currency}
     payload = InvoiceCreateUser(
-        **amounts, confirmation_target=terminal.confirmation_target, metadata=metadata,
+        **amounts, confirmation_target=sale_confirmation_target(terminal, amount, currency), metadata=metadata,
         expires_at=datetime.now(timezone.utc) + timedelta(minutes=terminal.expiry_minutes),
     )
     invoice = create_invoice_for_merchant(payload, request, db, user, terminal_id=terminal.id, terminal_attempt_id=attempt)

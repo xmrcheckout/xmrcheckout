@@ -810,6 +810,10 @@
     "defaultCurrency": "Výchozí měna",
     "expiryMinutes": "Platnost platební výzvy (minuty)",
     "zeroConfNote": "Při nule potvrzení se „Platba zachycena“ zobrazí, jakmile platba dorazí do sítě, obvykle během několika sekund. Platba ještě není v bloku a ve vzácných případech nemusí být potvrzena. U vyšších částek vyžadujte více potvrzení (každé zhruba dvě minuty).",
+    "largeSaleAmount": "Větší prodeje od ({currency})",
+    "largeSaleConfirmations": "Potvrzení pro větší prodeje",
+    "largeSaleNote": "Volitelné. Prodeje v této částce nebo vyšší vyžadují potvrzení pro větší prodeje; ostatní prodeje používají požadovaná potvrzení výše. Prodej v jiné měně se porovná podle aktuálního kurzu, a pokud kurz není k dispozici, vyžaduje vyšší počet. Nechte částku prázdnou, chcete-li pro všechny prodeje používat stejný počet.",
+    "largeSaleSummary": "{confirmations}; {largeConfirmations} od {amount} {currency}",
     "enabled": "Povoleno",
     "lostDevice": "Ztratili jste zařízení nebo odkaz viděl někdo jiný? Vytvořte nový odkaz. Současný odkaz okamžitě přestane fungovat.",
     "showLink": "Zobrazit odkaz",
@@ -1409,7 +1413,7 @@
       "confirmations": {
         "title": "Volba počtu potvrzení",
         "p1": "Při nule potvrzení, což je výchozí nastavení terminálů, se „Platba zachycena“ zobrazí, jakmile transakce dorazí do sítě. Ještě není v bloku. Ve vzácných případech se takto zachycená transakce nikdy nepotvrdí. XMR Checkout přestane platbu kontrolovat, jakmile je dosaženo požadovaného počtu potvrzení, takže vás v takovém případě neupozorní. U malých běžných částek je toto riziko obvykle přijatelné.",
-        "p2": "U vyšších částek vyžadujte více potvrzení. Každé potvrzení trvá zhruba dvě minuty. Obrazovka zobrazuje průběh, dokud není dosaženo požadovaného počtu."
+        "p2": "U vyšších částek vyžadujte více potvrzení. Každé potvrzení trvá zhruba dvě minuty. Obrazovka zobrazuje průběh, dokud není dosaženo požadovaného počtu. Aby malé prodeje zůstaly rychlé, nastavte v nastavení terminálu částku pro větší prodeje: na další potvrzení pak čekají jen prodeje v této částce nebo vyšší."
       },
       "security": {
         "title": "Chraňte odkaz",
@@ -1820,7 +1824,9 @@
       "r183": "Hlavička Idempotency-Key (UUID; znovu ji použijte pro bezpečné opakování)",
       "r184": "Accept: application/json (vrací JSON místo přesměrování)",
       "r185": "Smaže vypnutý terminál; jeho odkaz přestane fungovat. Zapnutý terminál vrátí 409; existující platební výzvy zůstanou beze změny.",
-      "r186": "source (payment_link, terminal nebo direct pro platební výzvy vytvořené v panelu nebo přes API)"
+      "r186": "source (payment_link, terminal nebo direct pro platební výzvy vytvořené v panelu nebo přes API)",
+      "r187": "large_sale_amount (v default_currency; prodeje v této částce nebo vyšší používají large_sale_confirmation_target; prodej v jiné měně se porovná podle aktuálního kurzu a použije ho, pokud kurz není k dispozici; výchozí null: vypnuto)",
+      "r188": "large_sale_confirmation_target (0-10, výchozí 10; ne nižší než confirmation_target)"
     },
     "metaTitle": "Dokumentace platebního API Monero | XMR Checkout",
     "metaDescription": "Integrujte samostatně hostované platební výzvy v Monero pomocí API XMR Checkout, veřejných stránek platebních výzev, detekce potvrzení a webhooků.",

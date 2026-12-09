@@ -798,6 +798,10 @@
     "defaultCurrency": "Moeda padrão",
     "expiryMinutes": "Expiração da fatura (minutos)",
     "zeroConfNote": "Zero confirmações mostra “Pagamento visto” assim que o pagamento chega à rede, normalmente em segundos. Ele ainda não está em um bloco e, em casos raros, pode não ser confirmado. Exija mais confirmações (cerca de dois minutos cada) para valores maiores.",
+    "largeSaleAmount": "Vendas maiores a partir de ({currency})",
+    "largeSaleConfirmations": "Confirmações para vendas maiores",
+    "largeSaleNote": "Opcional. Vendas deste valor ou mais exigem as confirmações para vendas maiores; as demais usam as confirmações exigidas acima. Uma venda em outra moeda é comparada pela cotação atual e, se nenhuma cotação estiver disponível, exige o número maior. Deixe o valor vazio para usar o mesmo número em todas as vendas.",
+    "largeSaleSummary": "{confirmations}; {largeConfirmations} a partir de {amount} {currency}",
     "enabled": "Ativado",
     "lostDevice": "Perdeu o dispositivo ou outra pessoa viu o link? Crie um novo link. O link atual para de funcionar imediatamente.",
     "showLink": "Mostrar link",
@@ -1383,7 +1387,7 @@
       "confirmations": {
         "title": "Escolha as confirmações",
         "p1": "Com zero confirmações, o padrão dos terminais, a tela mostra “Pagamento visto” assim que a transação chega à rede. Ela ainda não está em um bloco. Em casos raros, uma transação vista dessa forma nunca é confirmada. O XMR Checkout para de verificar um pagamento assim que a meta de confirmações é atingida, então não vai avisar você se isso acontecer. Para valores pequenos do dia a dia, esse risco costuma ser aceitável.",
-        "p2": "Para valores maiores, exija mais confirmações. Cada confirmação leva cerca de dois minutos. A tela mostra o progresso até a meta ser atingida."
+        "p2": "Para valores maiores, exija mais confirmações. Cada confirmação leva cerca de dois minutos. A tela mostra o progresso até a meta ser atingida. Para manter as vendas pequenas rápidas, defina nas configurações do terminal um valor para vendas maiores: só as vendas desse valor ou mais esperam as confirmações extras."
       },
       "security": {
         "title": "Mantenha o link seguro",
@@ -1794,7 +1798,9 @@
       "r183": "Cabeçalho Idempotency-Key (UUID; reutilize-o para repetir com segurança)",
       "r184": "Accept: application/json (retorna JSON em vez de um redirecionamento)",
       "r185": "Exclui um terminal desativado; o link dele para de funcionar. Um terminal ativo retorna 409; as faturas existentes não são afetadas.",
-      "r186": "source (payment_link, terminal ou direct para faturas criadas no painel ou pela API)"
+      "r186": "source (payment_link, terminal ou direct para faturas criadas no painel ou pela API)",
+      "r187": "large_sale_amount (em default_currency; vendas deste valor ou mais usam large_sale_confirmation_target; uma venda em outra moeda é comparada pela cotação atual e o usa se nenhuma cotação estiver disponível; padrão null: desativado)",
+      "r188": "large_sale_confirmation_target (0-10, padrão 10; não menor que confirmation_target)"
     },
     "metaTitle": "Documentação da API de pagamentos Monero | XMR Checkout",
     "metaDescription": "Integre faturas Monero auto-hospedadas com a API do XMR Checkout, páginas públicas de fatura, detecção de confirmações e webhooks.",

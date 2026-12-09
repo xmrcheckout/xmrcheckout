@@ -14,9 +14,14 @@ const linkClass = "font-semibold underline decoration-clay underline-offset-4";
 const listHref = (mode: Mode) => mode === "tour" ? "/tour?tab=terminals" : "/dashboard?tab=terminals";
 const detailHref = (mode: Mode, id: string) => `${listHref(mode)}&terminal=${encodeURIComponent(id)}`;
 
+const confirmationText = (count: number, t: Translate) => count === 0 ? t("terminals.noConfirmations") : t("terminals.confirmationCount", { count });
 const summary = (terminal: TerminalData, t: Translate) => t("terminals.summary", {
   currency: terminal.default_currency,
-  confirmations: terminal.confirmation_target === 0 ? t("terminals.noConfirmations") : t("terminals.confirmationCount", { count: terminal.confirmation_target }),
+  confirmations: terminal.large_sale_amount ? t("terminals.largeSaleSummary", {
+    confirmations: confirmationText(terminal.confirmation_target, t),
+    largeConfirmations: confirmationText(terminal.large_sale_confirmation_target, t),
+    amount: terminal.large_sale_amount, currency: terminal.default_currency,
+  }) : confirmationText(terminal.confirmation_target, t),
   minutes: terminal.expiry_minutes,
 });
 const statusBadge = (terminal: TerminalData, t: Translate) =>

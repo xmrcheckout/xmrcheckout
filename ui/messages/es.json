@@ -798,6 +798,10 @@
     "defaultCurrency": "Moneda predeterminada",
     "expiryMinutes": "Vencimiento de la factura (minutos)",
     "zeroConfNote": "Con cero confirmaciones se muestra «Pago visto» en cuanto el pago llega a la red, normalmente en segundos. Todavía no está en un bloque y, en casos poco frecuentes, podría no confirmarse. Exige más confirmaciones (unos dos minutos cada una) para importes mayores.",
+    "largeSaleAmount": "Las ventas mayores empiezan en ({currency})",
+    "largeSaleConfirmations": "Confirmaciones para ventas mayores",
+    "largeSaleNote": "Opcional. Las ventas de este importe o más requieren las confirmaciones para ventas mayores; las demás usan las confirmaciones requeridas de arriba. Una venta en otra moneda se compara con la tasa de cambio actual y, si no hay tasa disponible, requiere la cantidad mayor. Deja el importe vacío para usar la misma cantidad en todas las ventas.",
+    "largeSaleSummary": "{confirmations}; {largeConfirmations} desde {amount} {currency}",
     "enabled": "Activado",
     "lostDevice": "¿Perdiste el dispositivo o alguien más ha visto el enlace? Crea un enlace nuevo. El enlace actual deja de funcionar de inmediato.",
     "showLink": "Mostrar enlace",
@@ -1383,7 +1387,7 @@
       "confirmations": {
         "title": "Elige las confirmaciones",
         "p1": "Con cero confirmaciones, el valor predeterminado de los terminales, la pantalla muestra «Pago visto» en cuanto la transacción llega a la red. Todavía no está en un bloque. En casos poco frecuentes, una transacción vista así nunca se confirma. XMR Checkout deja de comprobar un pago en cuanto se alcanza el objetivo de confirmaciones, así que no te avisará si eso ocurre. Para importes pequeños y cotidianos, ese riesgo suele ser aceptable.",
-        "p2": "Para importes mayores, exige más confirmaciones. Cada confirmación tarda unos dos minutos. La pantalla muestra el avance hasta alcanzar el objetivo."
+        "p2": "Para importes mayores, exige más confirmaciones. Cada confirmación tarda unos dos minutos. La pantalla muestra el avance hasta alcanzar el objetivo. Para que las ventas pequeñas sigan siendo rápidas, define en los ajustes del terminal un importe para ventas mayores: solo las ventas de ese importe o más esperan las confirmaciones adicionales."
       },
       "security": {
         "title": "Mantén seguro el enlace",
@@ -1794,7 +1798,9 @@
       "r183": "Cabecera Idempotency-Key (UUID; reutilízala para reintentar con seguridad)",
       "r184": "Accept: application/json (devuelve JSON en lugar de una redirección)",
       "r185": "Elimina un terminal desactivado; su enlace deja de funcionar. Un terminal activo devuelve 409; las facturas existentes no se ven afectadas.",
-      "r186": "source (payment_link, terminal o direct para facturas creadas en el panel o la API)"
+      "r186": "source (payment_link, terminal o direct para facturas creadas en el panel o la API)",
+      "r187": "large_sale_amount (en default_currency; las ventas de este importe o más usan large_sale_confirmation_target; una venta en otra moneda se compara con la tasa actual y lo usa si no hay tasa disponible; por defecto null: desactivado)",
+      "r188": "large_sale_confirmation_target (0-10; por defecto 10; no inferior a confirmation_target)"
     },
     "metaTitle": "Documentación de la API de pagos con Monero | XMR Checkout",
     "metaDescription": "Integra facturas de Monero autoalojadas con la API de XMR Checkout, las páginas públicas de factura, la detección de confirmaciones y los webhooks.",

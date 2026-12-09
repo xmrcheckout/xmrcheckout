@@ -798,6 +798,10 @@
     "defaultCurrency": "Standardwährung",
     "expiryMinutes": "Rechnungsablauf (Minuten)",
     "zeroConfNote": "Bei null Bestätigungen wird „Zahlung gesehen“ angezeigt, sobald die Zahlung das Netzwerk erreicht, meist innerhalb von Sekunden. Sie ist dann noch in keinem Block und könnte in seltenen Fällen nicht bestätigt werden. Verlangen Sie für größere Beträge mehr Bestätigungen (jeweils etwa zwei Minuten).",
+    "largeSaleAmount": "Größere Verkäufe ab ({currency})",
+    "largeSaleConfirmations": "Bestätigungen für größere Verkäufe",
+    "largeSaleNote": "Optional. Verkäufe ab diesem Betrag benötigen die Bestätigungen für größere Verkäufe; andere Verkäufe verwenden die erforderlichen Bestätigungen oben. Ein Verkauf in einer anderen Währung wird zum aktuellen Kurs verglichen und benötigt die höhere Anzahl, wenn kein Kurs verfügbar ist. Lassen Sie den Betrag leer, um für jeden Verkauf dieselbe Anzahl zu verwenden.",
+    "largeSaleSummary": "{confirmations}; {largeConfirmations} ab {amount} {currency}",
     "enabled": "Aktiviert",
     "lostDevice": "Gerät verloren oder hat jemand anderes den Link gesehen? Erstellen Sie einen neuen Link. Der aktuelle Link funktioniert dann sofort nicht mehr.",
     "showLink": "Link anzeigen",
@@ -1383,7 +1387,7 @@
       "confirmations": {
         "title": "Bestätigungen wählen",
         "p1": "Bei null Bestätigungen – dem Standard für Terminals – zeigt der Bildschirm „Zahlung gesehen“, sobald die Transaktion das Netzwerk erreicht. Sie ist dann noch in keinem Block. In seltenen Fällen wird eine so gesehene Transaktion nie bestätigt. XMR Checkout prüft eine Zahlung nicht mehr, sobald das Bestätigungsziel erreicht ist, und warnt Sie in diesem Fall daher nicht. Bei kleinen Alltagsbeträgen ist dieses Risiko meist vertretbar.",
-        "p2": "Verlangen Sie für größere Beträge mehr Bestätigungen. Jede Bestätigung dauert etwa zwei Minuten. Der Bildschirm zeigt den Fortschritt, bis das Ziel erreicht ist."
+        "p2": "Verlangen Sie für größere Beträge mehr Bestätigungen. Jede Bestätigung dauert etwa zwei Minuten. Der Bildschirm zeigt den Fortschritt, bis das Ziel erreicht ist. Damit kleine Verkäufe schnell bleiben, legen Sie in den Terminal-Einstellungen einen Betrag für größere Verkäufe fest: Nur Verkäufe ab diesem Betrag warten auf die zusätzlichen Bestätigungen."
       },
       "security": {
         "title": "Den Link sicher aufbewahren",
@@ -1794,7 +1798,9 @@
       "r183": "Header Idempotency-Key (UUID; für sichere Wiederholungen erneut verwenden)",
       "r184": "Accept: application/json (liefert JSON statt einer Weiterleitung)",
       "r185": "Ein deaktiviertes Terminal löschen; sein Link funktioniert nicht mehr. Ein aktives Terminal liefert 409; bestehende Rechnungen bleiben unverändert.",
-      "r186": "source (payment_link, terminal oder direct für Rechnungen, die im Dashboard oder über die API erstellt wurden)"
+      "r186": "source (payment_link, terminal oder direct für Rechnungen, die im Dashboard oder über die API erstellt wurden)",
+      "r187": "large_sale_amount (in default_currency; Verkäufe ab diesem Betrag verwenden large_sale_confirmation_target; ein Verkauf in einer anderen Währung wird zum aktuellen Kurs verglichen und verwendet es, wenn kein Kurs verfügbar ist; Standard null: aus)",
+      "r188": "large_sale_confirmation_target (0-10, Standard 10; nicht niedriger als confirmation_target)"
     },
     "metaTitle": "Dokumentation der Monero-Zahlungs-API | XMR Checkout",
     "metaDescription": "Integrieren Sie selbst gehostete Monero-Rechnungen mit der XMR-Checkout-API, öffentlichen Rechnungsseiten, Bestätigungserkennung und Webhooks.",

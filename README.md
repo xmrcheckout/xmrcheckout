@@ -114,6 +114,11 @@ Take payments at a till from a phone or tablet.
 - Terminal sales default to a 15-minute expiry and a confirmation target of 0,
   so the till shows the payment within seconds. Read
   [Confirmations](#confirmations) before taking larger amounts.
+- To keep small sales fast, set a larger-sale amount on the terminal, in its
+  default currency. Sales of that amount or more wait for more confirmations
+  (10 by default); smaller sales keep the terminal's target. A sale in another
+  currency is compared at the current rate, or waits for the larger count when
+  no rate is available.
 - Sales appear in the normal invoice list, CSV export, and webhook events, tagged
   with `metadata.terminal` (id, name, note). Your invoice limits and address
   capacity apply; the payment-link allowance does not.

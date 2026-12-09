@@ -241,6 +241,9 @@ class Terminal(Base):
     token_encrypted = Column(String(512), nullable=True)
     default_currency = Column(String(3), nullable=False, default="XMR", server_default="XMR")
     confirmation_target = Column(Integer, nullable=False, default=0, server_default="0")
+    # Sales of at least this amount, in default_currency, wait for large_sale_confirmation_target. Null: off.
+    large_sale_amount = Column(Numeric(18, 12), nullable=True)
+    large_sale_confirmation_target = Column(Integer, nullable=False, default=10, server_default="10")
     expiry_minutes = Column(Integer, nullable=False, default=15, server_default="15")
     enabled = Column(Boolean, nullable=False, default=True, server_default="true")
     created_at = Column(DateTime(timezone=True), server_default=func.now())

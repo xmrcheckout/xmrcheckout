@@ -4,6 +4,8 @@ import threading
 import time
 import unittest
 from datetime import datetime, timedelta, timezone
+from decimal import Decimal
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 from uuid import UUID, uuid4
 
@@ -11,6 +13,7 @@ import requests
 import uvicorn
 from fastapi import FastAPI
 from monero.seed import Seed
+from pydantic import ValidationError
 from sqlalchemy.engine import make_url
 
 from app import invoice_limits, payment_links, reconciler, routes, terminals
@@ -95,6 +98,16 @@ class TerminalIntegrationTests(unittest.TestCase):
             self.assertEqual(invoice.metadata_json["origin"], "terminal")
             self.assertIsNone(invoice.payment_link_id)
             self.assertLess(invoice.expires_at, before + timedelta(minutes=11))
+
+    def test_larger_sales_use_larger_confirmation_target(self):
+        data, auth = self.create_terminal(confirmation_target=0, large_sale_amount="0.1", large_sale_confirmation_target=10)
+        self.assertEqual((data["large_sale_amount"], data["large_sale_confirmation_target"]), ("0.1", 10))
+        self.assertEqual(self.sell(auth, amount="0.05").json()["confirmation_target"], 0)
+        self.assertEqual(self.sell(auth, amount="0.1").json()["confirmation_target"], 10)
+        cleared = requests.patch(self.base + f"/api/core/terminals/{data['id']}", headers=self.headers,
+                                 json={"name": "Front counter"}, timeout=10)
+        self.assertIsNone(cleared.json()["large_sale_amount"])
+        self.assertEqual(self.sell(auth, amount="0.1").json()["confirmation_target"], 0)
 
     def test_sales_do_not_use_public_payment_link_allowance(self):
         _, auth = self.create_terminal()
@@ -274,3 +287,33 @@ class TerminalInputTests(unittest.TestCase):
 
     def test_url_keeps_secret_in_fragment(self):
         self.assertRegex(terminals.terminal_url("xmrterm_abc"), r"/terminal#k=xmrterm_abc$")
+
+    def test_large_sale_settings_validation(self):
+        ok = terminals.TerminalSettings(name="Till", default_currency="eur", confirmation_target=1, large_sale_amount="50.5", large_sale_confirmation_target=10)
+        self.assertEqual((ok.large_sale_amount, ok.default_currency), (Decimal("50.5"), "EUR"))
+        self.assertEqual(terminals.TerminalSettings(name="Till").large_sale_confirmation_target, 10)
+        for changes in ({"default_currency": "EUR", "large_sale_amount": "50.123"}, {"large_sale_amount": "0"},
+                        {"large_sale_amount": "1", "confirmation_target": 3, "large_sale_confirmation_target": 2},
+                        {"large_sale_confirmation_target": 11}):
+            with self.assertRaises(ValidationError):
+                terminals.TerminalSettings(name="Till", **changes)
+
+    def test_sale_confirmation_target(self):
+        terminal = SimpleNamespace(id="t", default_currency="EUR", confirmation_target=0,
+                                   large_sale_amount=Decimal("50"), large_sale_confirmation_target=10)
+        target = terminals.sale_confirmation_target
+        self.assertEqual(target(SimpleNamespace(**{**vars(terminal), "large_sale_amount": None}), Decimal("500"), "EUR"), 0)
+        with patch.object(terminals, "get_xmr_rate", side_effect=AssertionError("same currency needs no rate")):
+            self.assertEqual(target(terminal, Decimal("49.99"), "EUR"), 0)
+            self.assertEqual(target(terminal, Decimal("50"), "EUR"), 10)
+        rates = {"EUR": Decimal("200"), "USD": Decimal("250")}
+        with patch.object(terminals, "get_xmr_rate", side_effect=lambda code: SimpleNamespace(rate=rates[code])):
+            self.assertEqual(target(terminal, Decimal("0.24"), "XMR"), 0)
+            self.assertEqual(target(terminal, Decimal("0.25"), "XMR"), 10)
+            self.assertEqual(target(terminal, Decimal("62"), "USD"), 0)
+            self.assertEqual(target(terminal, Decimal("62.50"), "USD"), 10)
+            xmr_terminal = SimpleNamespace(**{**vars(terminal), "default_currency": "XMR", "large_sale_amount": Decimal("1")})
+            self.assertEqual(target(xmr_terminal, Decimal("199"), "EUR"), 0)
+            self.assertEqual(target(xmr_terminal, Decimal("200"), "EUR"), 10)
+        with patch.object(terminals, "get_xmr_rate", side_effect=RuntimeError("no rate")):
+            self.assertEqual(target(terminal, Decimal("0.01"), "XMR"), 10)

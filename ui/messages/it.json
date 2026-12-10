@@ -30,12 +30,13 @@
     "passedRefresh": "La scadenza è passata. Aggiorna per controllare lo stato attuale della richiesta di pagamento.",
     "passedUnavailable": "La scadenza è passata. Stato non disponibile. Riprova per controllare lo stato attuale della richiesta di pagamento.",
     "passedChecking": "La scadenza è passata. Lo stato è in fase di verifica.",
-    "noscript": "Aggiorna la pagina per controllare lo stato attuale della richiesta di pagamento. La sola scadenza non determina lo stato della richiesta di pagamento."
+    "noscript": "La sola scadenza non determina lo stato della richiesta di pagamento."
   },
   "refresh": {
     "stopped": "Controlli automatici interrotti.",
     "expiredInterval": "Lo stato viene controllato ogni {seconds}s per eventuali rilevamenti successivi.",
     "interval": "Controllo ogni {seconds}s.",
+    "noscriptInterval": "Questa pagina si ricarica ogni {seconds}s se il browser lo consente. Puoi anche ricaricarla manualmente.",
     "retrievedHint": "Orario dell'ultima richiesta di stato riuscita, non dell'ultima osservazione sulla blockchain.",
     "retrieved": "Stato ottenuto:",
     "notRetrieved": "Lo stato non è ancora stato ottenuto.",
@@ -138,7 +139,6 @@
     "waitingConfirmations": "{confirmations}/{target} conferme. Non sono richiesti altri pagamenti. In attesa delle conferme.",
     "targetReached": "L'obiettivo di conferme è stato raggiunto. Non sono richiesti altri pagamenti.",
     "qrFailed": "Non è stato possibile generare il codice QR. Copia l'indirizzo di pagamento e l'importo esatto nel tuo portafoglio.",
-    "qrLoading": "Il codice QR è in caricamento. Puoi anche copiare l'indirizzo di pagamento e l'importo esatto nel tuo portafoglio.",
     "headingSeen": "Pagamento rilevato sulla rete. Non è ancora incluso in un blocco",
     "invoiceAmount": "Importo della richiesta di pagamento"
   },
@@ -321,7 +321,8 @@
     "demoMetaTitle": "Cassa demo",
     "demoSimulateSeen": "Simula pagamento rilevato",
     "demoSimulateConfirmed": "Simula conferma",
-    "demoSimulateExpired": "Simula scadenza"
+    "demoSimulateExpired": "Simula scadenza",
+    "noscript": "Il terminale richiede JavaScript. Attivalo su questa pagina per accettare pagamenti."
   },
   "error": {
     "eyebrow": "Errore",

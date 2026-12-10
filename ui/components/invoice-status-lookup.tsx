@@ -7,11 +7,14 @@ import { useI18n } from "./i18n-provider";
 
 type InvoiceStatusLookupProps = {
   initialValue?: string;
+  // Set by the /invoice page when the form was sent without JavaScript.
+  initialError?: string;
   compact?: boolean;
 };
 
 export default function InvoiceStatusLookup({
   initialValue = "",
+  initialError,
   compact = false,
 }: InvoiceStatusLookupProps) {
   const { t } = useI18n();
@@ -19,7 +22,7 @@ export default function InvoiceStatusLookup({
   const inputId = useId();
   const errorId = useId();
   const [invoiceId, setInvoiceId] = useState(initialValue);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(initialError ?? null);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -37,9 +40,12 @@ export default function InvoiceStatusLookup({
     router.push(`/invoice/${encodeURIComponent(id)}`);
   };
 
+  // Without JavaScript the form is sent to /invoice, which checks the value and redirects.
   return (
     <form
       className={`invoice-lookup grid gap-3 ${compact ? "text-sm" : "text-base"}`}
+      action="/invoice"
+      method="get"
       onSubmit={handleSubmit}
     >
       <label

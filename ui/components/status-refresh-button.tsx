@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { useI18n } from "./i18n-provider";
 import { useInvoiceRefresh } from "./invoice-status-auto-refresh";
@@ -16,6 +16,7 @@ export default function StatusRefreshButton({
 }: StatusRefreshButtonProps) {
   const { t } = useI18n();
   const router = useRouter();
+  const pathname = usePathname();
   const shared = useInvoiceRefresh();
   const [localPending, startTransition] = useTransition();
   const [requested, setRequested] = useState(false);
@@ -27,10 +28,11 @@ export default function StatusRefreshButton({
     else startTransition(() => router.refresh());
   };
 
+  const buttonClass = `inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-stroke bg-white/80 px-3 py-1 text-xs font-semibold text-ink transition hover:border-ink/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${className}`;
   return (
     <>
     <button
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-stroke bg-white/80 px-3 py-1 text-xs font-semibold text-ink transition hover:border-ink/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+      className={`js-only ${buttonClass}`}
       type="button"
       onClick={handleRefresh}
       disabled={isRefreshing}
@@ -51,6 +53,14 @@ export default function StatusRefreshButton({
       </svg>
       {isRefreshing ? t("refresh.refreshing") : label ?? t("refresh.refresh")}
     </button>
+    {/* Without JavaScript, reloading the page is the refresh. No icon: Tor
+        Browser's "Safest" level blocks SVG, and its empty space would push
+        the label off centre. */}
+    <noscript>
+      <a className={buttonClass} href={pathname}>
+        {label ?? t("refresh.refresh")}
+      </a>
+    </noscript>
     <span className="sr-only" role="status">
       {isRefreshing ? t("refresh.refreshingStatus") : requested ? t("refresh.finished") : ""}
     </span>

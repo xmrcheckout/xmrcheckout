@@ -30,12 +30,13 @@
     "passedRefresh": "Expiry time has passed. Refresh to check current invoice status.",
     "passedUnavailable": "Expiry time has passed. Status unavailable. Retry to check current invoice status.",
     "passedChecking": "Expiry time has passed. Status is being checked.",
-    "noscript": "Refresh the page to check current invoice status. The expiry time alone does not determine invoice status."
+    "noscript": "The expiry time alone does not determine invoice status."
   },
   "refresh": {
     "stopped": "Automatic checks stopped.",
     "expiredInterval": "Status checks every {seconds}s for any later detection.",
     "interval": "Checks every {seconds}s.",
+    "noscriptInterval": "This page reloads every {seconds} seconds if your browser allows it. You can also reload it yourself.",
     "retrievedHint": "Time of the successful status request, not the latest blockchain observation.",
     "retrieved": "Status retrieved:",
     "notRetrieved": "Status has not been retrieved yet.",
@@ -138,7 +139,6 @@
     "waitingConfirmations": "{confirmations}/{target} confirmations. No further payment is requested. Waiting for confirmations.",
     "targetReached": "The confirmation target has been reached. No further payment is requested.",
     "qrFailed": "QR code could not be generated. Copy the payment address and exact amount into your wallet.",
-    "qrLoading": "QR code is loading. You can also copy the payment address and exact amount into your wallet.",
     "headingSeen": "Payment seen on the network. It is not yet in a block",
     "invoiceAmount": "Invoice amount"
   },
@@ -321,7 +321,8 @@
     "demoMetaTitle": "Demo till",
     "demoSimulateSeen": "Simulate payment seen",
     "demoSimulateConfirmed": "Simulate confirmation",
-    "demoSimulateExpired": "Simulate expiry"
+    "demoSimulateExpired": "Simulate expiry",
+    "noscript": "The terminal needs JavaScript. Turn it on for this page to take payments."
   },
   "error": {
     "eyebrow": "Error",

@@ -4,7 +4,7 @@ import {
   createContext, useCallback, useContext, useEffect, useRef, useState,
   useTransition, type ReactNode,
 } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useI18n } from "./i18n-provider";
 import Timestamp from "./timestamp";
 import type { InvoiceStatus } from "../lib/invoice-status";
@@ -20,6 +20,11 @@ const RefreshContext = createContext<{
 } | null>(null);
 
 export const useInvoiceRefresh = () => useContext(RefreshContext);
+
+// Without JavaScript the page reloads itself this often while the status can still change.
+export const NOSCRIPT_REFRESH_SECONDS = 30;
+
+const checksStopped = (status?: string) => status === "confirmed" || status === "invalid";
 
 type InvoiceStatusAutoRefreshProps = {
   children: ReactNode;
@@ -57,13 +62,15 @@ export default function InvoiceStatusAutoRefresh({
   }, [pending]);
 
   useEffect(() => {
-    if (status === "confirmed" || status === "invalid") return;
+    if (checksStopped(status)) return;
     const interval = setInterval(refresh, intervalMs);
     return () => clearInterval(interval);
   }, [intervalMs, refresh, status]);
 
   return (
     <RefreshContext.Provider value={{ refresh, pending, retrievedAt: lastRetrievedAt, error, intervalMs, statusMessage, status }}>
+      {/* Browsers ignore this when JavaScript runs, so only buyers without it get full reloads. */}
+      {checksStopped(status) ? null : <noscript><meta httpEquiv="refresh" content={String(NOSCRIPT_REFRESH_SECONDS)} /></noscript>}
       {children}
     </RefreshContext.Provider>
   );
@@ -72,21 +79,28 @@ export default function InvoiceStatusAutoRefresh({
 export function InvoiceRefreshFeedback({ className = "mx-auto mb-4 max-w-4xl text-sm text-ink-soft" }: { className?: string }) {
   const state = useInvoiceRefresh();
   const { t } = useI18n();
+  const pathname = usePathname();
   if (!state) return null;
+  const stopped = checksStopped(state.status);
+  const retryClass = "mt-2 min-h-11 rounded-full border border-stroke px-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink";
   return (
     <div className={className}>
-      <p>{state.status === "confirmed" || state.status === "invalid"
+      <p className={stopped ? undefined : "js-only"}>{stopped
         ? t("refresh.stopped")
         : state.status === "expired"
           ? t("refresh.expiredInterval", { seconds: state.intervalMs / 1000 })
           : t("refresh.interval", { seconds: state.intervalMs / 1000 })}</p>
+      {stopped ? null : <noscript><p>{t("refresh.noscriptInterval", { seconds: NOSCRIPT_REFRESH_SECONDS })}</p></noscript>}
       <p title={t("refresh.retrievedHint")}>
         {state.retrievedAt ? <>{t("refresh.retrieved")} <Timestamp value={state.retrievedAt} />.</> : t("refresh.notRetrieved")}
       </p>
       <p role="status" aria-live="polite" aria-atomic="true" className={state.error ? "mt-2 text-red-700" : "sr-only"}>
         {state.error ? state.retrievedAt ? t("refresh.errorWithLast") : t("refresh.error") : state.statusMessage}
       </p>
-      {state.error ? <button type="button" className="mt-2 min-h-11 rounded-full border border-stroke px-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink" onClick={state.refresh} disabled={state.pending} aria-busy={state.pending}>{state.pending ? t("refresh.refreshing") : t("refresh.retry")}</button> : null}
+      {state.error ? <>
+        <button type="button" className={`js-only ${retryClass}`} onClick={state.refresh} disabled={state.pending} aria-busy={state.pending}>{state.pending ? t("refresh.refreshing") : t("refresh.retry")}</button>
+        <noscript><a href={pathname} className={`inline-flex items-center ${retryClass}`}>{t("refresh.retry")}</a></noscript>
+      </> : null}
     </div>
   );
 }

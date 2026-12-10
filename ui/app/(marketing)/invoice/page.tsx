@@ -1,9 +1,11 @@
-import { publicPageMetadata } from "../../../lib/site-metadata";
+import { publicPageMetadata, siteOrigin } from "../../../lib/site-metadata";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 import InvoiceStatusLookup from "../../../components/invoice-status-lookup";
 import PageIntroBand from "../../../components/page-intro-band";
 import { getI18n } from "../../../lib/i18n/server";
+import { invoiceLookupId } from "../../../lib/invoice-display";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
@@ -16,8 +18,18 @@ const statusPath = [
   { key: "confirmed", dotClass: "bg-sage" },
 ] as const;
 
-export default async function InvoiceStatusPage() {
+export default async function InvoiceStatusPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ invoice_id?: string | string[] }>;
+}) {
   const { t } = await getI18n();
+  // The lookup form lands here when it is sent without JavaScript.
+  const { invoice_id: submitted } = await searchParams;
+  const value = Array.isArray(submitted) ? submitted[0] : submitted;
+  const id = value === undefined ? null : invoiceLookupId(value, siteOrigin);
+  if (id) redirect(`/invoice/${encodeURIComponent(id)}`);
+  const lookupError = value === undefined ? undefined : t(value.trim() ? "lookup.invalid" : "lookup.empty");
   return (
     <main id="main-content" tabIndex={-1} className="px-[6vw] pb-20 pt-8 text-ink">
       <div className="mx-auto w-full max-w-7xl">
@@ -50,7 +62,7 @@ export default async function InvoiceStatusPage() {
               {t("lookupPage.publicNote")}
             </p>
             <div className="mt-6">
-              <InvoiceStatusLookup />
+              <InvoiceStatusLookup initialValue={value ?? ""} initialError={lookupError} />
             </div>
           </section>
 

@@ -30,12 +30,13 @@
     "passedRefresh": "Die Ablaufzeit ist überschritten. Aktualisieren Sie, um den aktuellen Rechnungsstatus zu prüfen.",
     "passedUnavailable": "Die Ablaufzeit ist überschritten. Status nicht verfügbar. Versuchen Sie es erneut, um den aktuellen Rechnungsstatus zu prüfen.",
     "passedChecking": "Die Ablaufzeit ist überschritten. Der Status wird geprüft.",
-    "noscript": "Aktualisieren Sie die Seite, um den aktuellen Rechnungsstatus zu prüfen. Die Ablaufzeit allein bestimmt den Rechnungsstatus nicht."
+    "noscript": "Die Ablaufzeit allein bestimmt den Rechnungsstatus nicht."
   },
   "refresh": {
     "stopped": "Automatische Prüfungen angehalten.",
     "expiredInterval": "Der Status wird alle {seconds} s auf spätere Erkennungen geprüft.",
     "interval": "Prüfung alle {seconds} s.",
+    "noscriptInterval": "Diese Seite wird alle {seconds} s neu geladen, sofern Ihr Browser es zulässt. Sie können sie auch selbst neu laden.",
     "retrievedHint": "Zeitpunkt der erfolgreichen Statusabfrage, nicht der letzten Beobachtung in der Blockchain.",
     "retrieved": "Status abgerufen:",
     "notRetrieved": "Der Status wurde noch nicht abgerufen.",
@@ -138,7 +139,6 @@
     "waitingConfirmations": "{confirmations}/{target} Bestätigungen. Es wird keine weitere Zahlung angefordert. Warte auf Bestätigungen.",
     "targetReached": "Das Bestätigungsziel ist erreicht. Es wird keine weitere Zahlung angefordert.",
     "qrFailed": "Der QR-Code konnte nicht erzeugt werden. Kopieren Sie die Zahlungsadresse und den genauen Betrag in Ihre Wallet.",
-    "qrLoading": "Der QR-Code wird geladen. Sie können die Zahlungsadresse und den genauen Betrag auch in Ihre Wallet kopieren.",
     "headingSeen": "Zahlung im Netzwerk gesehen. Sie ist noch nicht in einem Block",
     "invoiceAmount": "Rechnungsbetrag"
   },
@@ -321,7 +321,8 @@
     "demoMetaTitle": "Demo-Kasse",
     "demoSimulateSeen": "Erkannte Zahlung simulieren",
     "demoSimulateConfirmed": "Bestätigung simulieren",
-    "demoSimulateExpired": "Ablauf simulieren"
+    "demoSimulateExpired": "Ablauf simulieren",
+    "noscript": "Das Terminal benötigt JavaScript. Aktivieren Sie es für diese Seite, um Zahlungen anzunehmen."
   },
   "error": {
     "eyebrow": "Fehler",

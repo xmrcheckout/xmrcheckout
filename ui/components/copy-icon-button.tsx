@@ -45,10 +45,10 @@ export default function CopyIconButton({
         aria-label={label}
         title={copied ? t("common.copied") : label}
         onClick={handleCopy}
-        className={
+        className={`js-only ${
           className ??
           "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-stroke bg-white/80 text-ink-soft transition hover:border-ink/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 print:hidden"
-        }
+        }`}
       >
         {copied ? (
           <svg

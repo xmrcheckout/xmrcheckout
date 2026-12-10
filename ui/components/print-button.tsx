@@ -12,10 +12,10 @@ export default function PrintButton({ className }: PrintButtonProps) {
     <button
       type="button"
       onClick={() => window.print()}
-      className={
+      className={`js-only ${
         className ??
         "inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-stroke bg-white px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 print:hidden"
-      }
+      }`}
     >
       <svg
         aria-hidden="true"

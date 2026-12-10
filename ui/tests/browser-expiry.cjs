@@ -41,7 +41,8 @@ async function noOverflow(page, label) {
               if (width <= 768) assert.ok(e.y + e.height <= q.y, 'expiry precedes QR');
               assert.equal(await expiry.evaluate(e => getComputedStyle(e).animationName), 'none');
             } else {
-              assert.match(await expiry.innerText(), /Refresh the page/);
+              assert.match(await expiry.innerText(), /does not determine invoice status/);
+              assert.match(await page.locator('body').innerText(), /reloads every 30 seconds/);
               assert.equal(await page.locator('a[href^="monero:"]').count(), 1);
             }
             await noOverflow(page, `${path} ${width} ${locale} JS=${javaScriptEnabled}`);

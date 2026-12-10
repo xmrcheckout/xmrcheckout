@@ -57,6 +57,8 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={`${spaceGrotesk.variable} ${crimsonPro.variable}`}>
       <body>
+        {/* Controls that only work with JavaScript (copy, print, in-place refresh) carry js-only. */}
+        <noscript><style>{".js-only{display:none!important}"}</style></noscript>
         <a className="skip-link" href="#main-content">{t("site.skipLink")}</a>
         <I18nProvider locale={locale} messages={getCatalog(locale)}>
           {children}

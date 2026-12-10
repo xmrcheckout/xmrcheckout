@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import QRCode from "qrcode";
+import { useMemo } from "react";
 
 import InvoiceExpiry from "./invoice-expiry";
 import { InvoiceRefreshFeedback } from "./invoice-status-auto-refresh";
@@ -15,6 +14,7 @@ import {
   formatXmrAmount,
 } from "../lib/formatting";
 import { useXmrUsdRate } from "../lib/use-xmr-usd-rate";
+import { buildMoneroUri, paymentQrDataUrl } from "../lib/payment-qr";
 import { fill } from "../lib/i18n/rich";
 import { useI18n } from "./i18n-provider";
 import {
@@ -49,12 +49,6 @@ type InvoicePaymentDetailsProps = {
   quote?: InvoiceFiatQuote | null;
 };
 
-const buildMoneroUri = (address: string, amount: string) => {
-  const params = new URLSearchParams();
-  params.set("tx_amount", amount);
-  return `monero:${address}?${params.toString()}`;
-};
-
 export default function InvoicePaymentDetails({
   address,
   amount,
@@ -72,8 +66,6 @@ export default function InvoicePaymentDetails({
   quote = null,
 }: InvoicePaymentDetailsProps) {
   const { locale, t } = useI18n();
-  const [qrFailed, setQrFailed] = useState(false);
-  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const {
     rate: usdRate,
     updatedAt: usdRateUpdatedAt,
@@ -103,6 +95,10 @@ export default function InvoicePaymentDetails({
     () => buildMoneroUri(address, formattedAmount),
     [address, formattedAmount],
   );
+  const qrDataUrl = useMemo(
+    () => paymentQrDataUrl(uri, (qrLogoMode ?? "monero") !== "none"),
+    [uri, qrLogoMode],
+  );
   const amountValue = useMemo(() => {
     const parsed = Number.parseFloat(requestedAmount);
     return Number.isFinite(parsed) ? parsed : null;
@@ -119,53 +115,12 @@ export default function InvoicePaymentDetails({
     return formatUsdAmount(usdRate * amountValue, locale);
   }, [quote, usdRate, amountValue, locale]);
 
-  useEffect(() => {
-    let active = true;
-    const size = 200;
-    const canvas = document.createElement("canvas");
-    QRCode.toCanvas(canvas, uri, {
-      margin: 1,
-      width: size,
-      errorCorrectionLevel: "H",
-    })
-      .then(() => {
-        const context = canvas.getContext("2d");
-        if (!context) {
-          return null;
-        }
-        const mode = qrLogoMode ?? "monero";
-        const wantsLogo = mode !== "none";
-        if (wantsLogo) {
-          const blankSize = Math.round(size * 0.28);
-          const blankOffset = Math.round((size - blankSize) / 2);
-          context.fillStyle = "#ffffff";
-          context.fillRect(blankOffset, blankOffset, blankSize, blankSize);
-        }
-        return canvas.toDataURL();
-      })
-      .then((url) => {
-        if (active) {
-          setQrDataUrl(url ?? null);
-          setQrFailed(!url);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setQrDataUrl(null);
-          setQrFailed(true);
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [uri, qrLogoMode]);
-
   const resolvedQrLogoMode = qrLogoMode ?? "monero";
   const resolvedLogoSrc =
     resolvedQrLogoMode === "custom"
       ? qrLogoDataUrl
       : resolvedQrLogoMode === "monero"
-        ? "/monero-logo.svg"
+        ? "/monero-logo.png" // PNG, not SVG: Tor Browser's "Safest" level blocks SVG images.
         : null;
   const estimateSourceLabel =
     usdRateSource === "coingecko"
@@ -307,7 +262,7 @@ export default function InvoicePaymentDetails({
                   <CopyIconButton value={address} label={t("pay.copyAddress")} />
                 ) : null}
               </div>
-              <p className="mt-3 break-all bg-sand/60 px-3 py-3 font-mono text-xs leading-relaxed text-ink sm:text-sm">
+              <p className="mt-3 select-all break-all bg-sand/60 px-3 py-3 font-mono text-xs leading-relaxed text-ink sm:text-sm">
                 {address}
               </p>
             </div>
@@ -323,7 +278,7 @@ export default function InvoicePaymentDetails({
                   <p className="text-xs font-semibold text-ink-soft">URI</p>
                   <CopyIconButton value={uri} label={t("pay.copyUri")} />
                 </div>
-                <p className="break-all bg-sand/60 px-3 py-3 font-mono text-xs leading-relaxed text-ink">
+                <p className="select-all break-all bg-sand/60 px-3 py-3 font-mono text-xs leading-relaxed text-ink">
                   {uri}
                 </p>
 
@@ -340,7 +295,7 @@ export default function InvoicePaymentDetails({
             <>
               <div className="relative mt-4 aspect-square w-[220px] max-w-full border border-stroke bg-white p-2 shadow-soft sm:w-[240px]">
                 <Image
-                  className="h-full w-full bg-white"
+                  className="h-full w-full bg-white [image-rendering:pixelated]"
                   src={qrDataUrl}
                   alt={t("pay.qrAlt")}
                   width={240}
@@ -355,7 +310,7 @@ export default function InvoicePaymentDetails({
                         alt={t("pay.qrLogoAlt")}
                         width={32}
                         height={32}
-                        unoptimized={resolvedQrLogoMode === "custom"}
+                        unoptimized
                       />
                     </span>
                   </div>
@@ -373,9 +328,7 @@ export default function InvoicePaymentDetails({
                   ? t("pay.waitingConfirmations", { confirmations, target: confirmationTarget })
                   : status === "confirmed"
                     ? t("pay.targetReached")
-                    : qrFailed
-                      ? t("pay.qrFailed")
-                      : t("pay.qrLoading")}
+                    : t("pay.qrFailed")}
             </p>
           ) : null}
 

@@ -30,12 +30,13 @@
     "passedRefresh": "La hora de vencimiento ya pasó. Actualiza para ver el estado actual de la factura.",
     "passedUnavailable": "La hora de vencimiento ya pasó. Estado no disponible. Reintenta para ver el estado actual de la factura.",
     "passedChecking": "La hora de vencimiento ya pasó. Se está comprobando el estado.",
-    "noscript": "Actualiza la página para ver el estado actual de la factura. La hora de vencimiento por sí sola no determina el estado de la factura."
+    "noscript": "La hora de vencimiento por sí sola no determina el estado de la factura."
   },
   "refresh": {
     "stopped": "Las comprobaciones automáticas se detuvieron.",
     "expiredInterval": "El estado se comprueba cada {seconds} s por si se detecta un pago posterior.",
     "interval": "Se comprueba cada {seconds} s.",
+    "noscriptInterval": "Esta página se recarga cada {seconds} s si tu navegador lo permite. También puedes recargarla manualmente.",
     "retrievedHint": "Hora de la última consulta de estado correcta, no de la última observación de la cadena de bloques.",
     "retrieved": "Estado consultado:",
     "notRetrieved": "Todavía no se ha consultado el estado.",
@@ -138,7 +139,6 @@
     "waitingConfirmations": "{confirmations}/{target} confirmaciones. No se solicita ningún pago más. Esperando confirmaciones.",
     "targetReached": "Se alcanzó el número de confirmaciones requerido. No se solicita ningún pago más.",
     "qrFailed": "No se pudo generar el código QR. Copia la dirección de pago y el importe exacto en tu billetera.",
-    "qrLoading": "El código QR se está cargando. También puedes copiar la dirección de pago y el importe exacto en tu billetera.",
     "headingSeen": "Pago visto en la red. Todavía no está en un bloque",
     "invoiceAmount": "Importe de la factura"
   },
@@ -321,7 +321,8 @@
     "demoMetaTitle": "Caja de demostración",
     "demoSimulateSeen": "Simular pago detectado",
     "demoSimulateConfirmed": "Simular confirmación",
-    "demoSimulateExpired": "Simular vencimiento"
+    "demoSimulateExpired": "Simular vencimiento",
+    "noscript": "El terminal necesita JavaScript. Actívalo en esta página para cobrar."
   },
   "error": {
     "eyebrow": "Error",

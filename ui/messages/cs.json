@@ -30,12 +30,13 @@
     "passedRefresh": "Doba platnosti uplynula. Obnovte stránku a zkontrolujte aktuální stav platební výzvy.",
     "passedUnavailable": "Doba platnosti uplynula. Stav není k dispozici. Zkuste to znovu a zkontrolujte aktuální stav platební výzvy.",
     "passedChecking": "Doba platnosti uplynula. Stav se ověřuje.",
-    "noscript": "Obnovte stránku a zkontrolujte aktuální stav platební výzvy. Samotná doba platnosti o stavu platební výzvy nerozhoduje."
+    "noscript": "Samotná doba platnosti o stavu platební výzvy nerozhoduje."
   },
   "refresh": {
     "stopped": "Automatická kontrola zastavena.",
     "expiredInterval": "Stav se kontroluje každých {seconds} s kvůli případné pozdější detekci.",
     "interval": "Kontrola každých {seconds} s.",
+    "noscriptInterval": "Stránka se znovu načítá každých {seconds} s, pokud to prohlížeč dovolí. Můžete ji také obnovit ručně.",
     "retrievedHint": "Čas úspěšného dotazu na stav, nikoli posledního pozorování na blockchainu.",
     "retrieved": "Stav načten:",
     "notRetrieved": "Stav zatím nebyl načten.",
@@ -140,7 +141,6 @@
     "waitingConfirmations": "Potvrzení: {confirmations}/{target}. Žádná další platba není požadována. Čeká se na potvrzení.",
     "targetReached": "Požadovaného počtu potvrzení bylo dosaženo. Žádná další platba není požadována.",
     "qrFailed": "QR kód se nepodařilo vytvořit. Zkopírujte platební adresu a přesnou částku do peněženky.",
-    "qrLoading": "QR kód se načítá. Platební adresu a přesnou částku můžete také zkopírovat do peněženky.",
     "headingSeen": "Platba zaznamenána v síti. Zatím není zahrnuta v bloku",
     "invoiceAmount": "Částka platební výzvy"
   },
@@ -327,7 +327,8 @@
     "demoMetaTitle": "Ukázková pokladna",
     "demoSimulateSeen": "Simulovat zjištěnou platbu",
     "demoSimulateConfirmed": "Simulovat potvrzení",
-    "demoSimulateExpired": "Simulovat vypršení"
+    "demoSimulateExpired": "Simulovat vypršení",
+    "noscript": "Terminál vyžaduje JavaScript. Zapněte ho pro tuto stránku, abyste mohli přijímat platby."
   },
   "error": {
     "eyebrow": "Chyba",

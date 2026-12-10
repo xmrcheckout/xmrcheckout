@@ -30,12 +30,13 @@
     "passedRefresh": "已过过期时间。请刷新以查看账单的当前状态。",
     "passedUnavailable": "已过过期时间。状态不可用。请重试以查看账单的当前状态。",
     "passedChecking": "已过过期时间。正在检查状态。",
-    "noscript": "请刷新页面以查看账单的当前状态。仅凭过期时间并不能决定账单状态。"
+    "noscript": "仅凭过期时间并不能决定账单状态。"
   },
   "refresh": {
     "stopped": "自动检查已停止。",
     "expiredInterval": "每 {seconds} 秒检查一次状态，以发现之后检测到的付款。",
     "interval": "每 {seconds} 秒检查一次。",
+    "noscriptInterval": "如果浏览器允许，此页面每 {seconds} 秒会重新加载一次。你也可以手动重新加载。",
     "retrievedHint": "这是状态请求成功的时间，而不是最近一次区块链观测的时间。",
     "retrieved": "状态获取时间：",
     "notRetrieved": "尚未获取状态。",
@@ -137,7 +138,6 @@
     "waitingConfirmations": "{confirmations}/{target} 个确认。无需再付款。正在等待确认。",
     "targetReached": "已达到确认目标。无需再付款。",
     "qrFailed": "无法生成二维码。请将付款地址和准确金额复制到你的钱包中。",
-    "qrLoading": "二维码正在加载。你也可以将付款地址和准确金额复制到你的钱包中。",
     "headingSeen": "已在网络上看到付款。它尚未被打包进区块",
     "invoiceAmount": "账单金额"
   },
@@ -318,7 +318,8 @@
     "demoMetaTitle": "演示收银台",
     "demoSimulateSeen": "模拟检测到付款",
     "demoSimulateConfirmed": "模拟确认",
-    "demoSimulateExpired": "模拟过期"
+    "demoSimulateExpired": "模拟过期",
+    "noscript": "收款终端需要 JavaScript。请为此页面启用它以接收付款。"
   },
   "error": {
     "eyebrow": "错误",

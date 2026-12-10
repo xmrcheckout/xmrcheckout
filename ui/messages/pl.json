@@ -30,12 +30,13 @@
     "passedRefresh": "Termin ważności minął. Odśwież, aby sprawdzić bieżący status prośby o płatność.",
     "passedUnavailable": "Termin ważności minął. Status niedostępny. Spróbuj ponownie, aby sprawdzić bieżący status prośby o płatność.",
     "passedChecking": "Termin ważności minął. Status jest sprawdzany.",
-    "noscript": "Odśwież stronę, aby sprawdzić bieżący status prośby o płatność. Sam termin ważności nie przesądza o statusie prośby o płatność."
+    "noscript": "Sam termin ważności nie przesądza o statusie prośby o płatność."
   },
   "refresh": {
     "stopped": "Automatyczne sprawdzanie zatrzymane.",
     "expiredInterval": "Status jest sprawdzany co {seconds} s na wypadek późniejszego wykrycia.",
     "interval": "Sprawdzanie co {seconds} s.",
+    "noscriptInterval": "Ta strona odświeża się co {seconds} s, jeśli przeglądarka na to pozwala. Możesz też odświeżyć ją samodzielnie.",
     "retrievedHint": "Czas ostatniego udanego zapytania o status, a nie ostatniej obserwacji w blockchainie.",
     "retrieved": "Status pobrano:",
     "notRetrieved": "Status nie został jeszcze pobrany.",
@@ -140,7 +141,6 @@
     "waitingConfirmations": "Potwierdzenia: {confirmations}/{target}. Dalsza płatność nie jest wymagana. Oczekiwanie na potwierdzenia.",
     "targetReached": "Osiągnięto wymaganą liczbę potwierdzeń. Dalsza płatność nie jest wymagana.",
     "qrFailed": "Nie udało się wygenerować kodu QR. Skopiuj adres płatności i dokładną kwotę do swojego portfela.",
-    "qrLoading": "Kod QR się wczytuje. Możesz też skopiować adres płatności i dokładną kwotę do swojego portfela.",
     "headingSeen": "Płatność zauważona w sieci. Nie jest jeszcze w bloku",
     "invoiceAmount": "Kwota prośby o płatność"
   },
@@ -327,7 +327,8 @@
     "demoMetaTitle": "Kasa demo",
     "demoSimulateSeen": "Symuluj wykrycie płatności",
     "demoSimulateConfirmed": "Symuluj potwierdzenie",
-    "demoSimulateExpired": "Symuluj wygaśnięcie"
+    "demoSimulateExpired": "Symuluj wygaśnięcie",
+    "noscript": "Terminal wymaga JavaScriptu. Włącz go dla tej strony, aby przyjmować płatności."
   },
   "error": {
     "eyebrow": "Błąd",

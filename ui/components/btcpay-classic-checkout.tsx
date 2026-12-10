@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
-import QRCode from "qrcode";
+import { useEffect, useMemo } from "react";
 
 import InvoiceExpiry from "./invoice-expiry";
 import { InvoiceRefreshFeedback } from "./invoice-status-auto-refresh";
@@ -10,6 +9,7 @@ import CopyIconButton from "./copy-icon-button";
 import StatusBadge, { type StatusTone } from "./status-badge";
 import { formatXmrAmount } from "../lib/formatting";
 import { safeHttpUrl } from "../lib/linkify";
+import { buildMoneroUri, paymentQrDataUrl } from "../lib/payment-qr";
 import {
   hasPartialAmount,
   invoiceStatusLabel,
@@ -48,12 +48,6 @@ type BtcpayClassicCheckoutProps = {
   orderNumber: string | null;
   qrLogoMode?: "monero" | "none" | "custom" | null;
   qrLogoDataUrl?: string | null;
-};
-
-const buildMoneroUri = (address: string, amount: string) => {
-  const params = new URLSearchParams();
-  params.set("tx_amount", amount);
-  return `monero:${address}?${params.toString()}`;
 };
 
 const formatFiatAmount = (value: string, currency: string, locale: string) => {
@@ -136,8 +130,6 @@ export default function BtcpayClassicCheckout({
   const { locale, t } = useI18n();
   // The link comes from invoice metadata: only a plain web link may leave this page.
   const redirectUrl = safeHttpUrl(storedRedirectUrl);
-  const [qrFailed, setQrFailed] = useState(false);
-  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
   const hasPartial = hasPartialAmount(amountPaidXmr, amountRemainingXmr);
   const isPartiallyPaid = status === "partially_paid" && hasPartial;
   const formattedAmount = useMemo(
@@ -159,6 +151,10 @@ export default function BtcpayClassicCheckout({
   const uri = useMemo(
     () => buildMoneroUri(address, formattedRequestedAmount),
     [address, formattedRequestedAmount],
+  );
+  const qrDataUrl = useMemo(
+    () => paymentQrDataUrl(uri, (qrLogoMode ?? "monero") !== "none"),
+    [uri, qrLogoMode],
   );
   const totalFiat =
     btcpayAmount && btcpayCurrency && btcpayCurrency !== "XMR"
@@ -185,54 +181,13 @@ export default function BtcpayClassicCheckout({
     };
   }, [redirectAutomatically, redirectUrl, status]);
 
-  useEffect(() => {
-    let active = true;
-    const size = 260;
-    const canvas = document.createElement("canvas");
-    QRCode.toCanvas(canvas, uri, {
-      margin: 1,
-      width: size,
-      errorCorrectionLevel: "H",
-    })
-      .then(() => {
-        const context = canvas.getContext("2d");
-        if (!context) {
-          return null;
-        }
-        const mode = qrLogoMode ?? "monero";
-        const wantsLogo = mode !== "none";
-        if (wantsLogo) {
-          const blankSize = Math.round(size * 0.28);
-          const blankOffset = Math.round((size - blankSize) / 2);
-          context.fillStyle = "#ffffff";
-          context.fillRect(blankOffset, blankOffset, blankSize, blankSize);
-        }
-        return canvas.toDataURL();
-      })
-      .then((url) => {
-        if (active) {
-          setQrDataUrl(url ?? null);
-          setQrFailed(!url);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setQrDataUrl(null);
-          setQrFailed(true);
-        }
-      });
-    return () => {
-      active = false;
-    };
-  }, [uri, qrLogoMode]);
-
   const canSendPayment = status === "pending" || status === "partially_paid";
   const resolvedQrLogoMode = qrLogoMode ?? "monero";
   const resolvedLogoSrc =
     resolvedQrLogoMode === "custom"
       ? qrLogoDataUrl
       : resolvedQrLogoMode === "monero"
-        ? "/monero-logo.svg"
+        ? "/monero-logo.png" // PNG, not SVG: Tor Browser's "Safest" level blocks SVG images.
         : null;
   const statusTone: StatusTone = invoiceStatusTones[status];
   const statusLabel = invoiceStatusLabel(
@@ -378,7 +333,7 @@ export default function BtcpayClassicCheckout({
         {canSendPayment && qrDataUrl ? (
           <div className="relative aspect-square w-[240px] max-w-full border border-stroke bg-white p-2 shadow-soft sm:w-[260px]">
             <Image
-              className="h-full w-full"
+              className="h-full w-full [image-rendering:pixelated]"
               src={qrDataUrl}
               alt={t("pay.qrAlt")}
               width={260}
@@ -393,7 +348,7 @@ export default function BtcpayClassicCheckout({
                     alt={t("pay.qrLogoAlt")}
                     width={38}
                     height={38}
-                    unoptimized={resolvedQrLogoMode === "custom"}
+                    unoptimized
                   />
                 </span>
               </div>
@@ -402,9 +357,7 @@ export default function BtcpayClassicCheckout({
         ) : status !== "expired" && status !== "invalid" ? (
           <p className="rounded-xl border border-stroke bg-cream/70 px-4 py-3 text-sm font-semibold text-ink-soft">
             {canSendPayment
-              ? qrFailed
-                ? t("pay.qrFailed")
-                : t("pay.qrLoading")
+              ? t("pay.qrFailed")
               : status === "payment_detected"
                 ? t("pay.waitingConfirmations", { confirmations, target: confirmationTarget })
                 : statusMessage(status, confirmationTarget, hasPartial, t)}
@@ -419,7 +372,7 @@ export default function BtcpayClassicCheckout({
               <p className="text-xs font-semibold text-ink-soft">{t("classic.address")}</p>
               <CopyIconButton value={address} label={t("pay.copyAddress")} />
             </div>
-            <p className="mt-3 break-all bg-sand/60 px-3 py-3 font-mono text-xs leading-relaxed text-ink">
+            <p className="mt-3 select-all break-all bg-sand/60 px-3 py-3 font-mono text-xs leading-relaxed text-ink">
               {address}
             </p>
           </>

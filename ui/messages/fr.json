@@ -30,12 +30,13 @@
     "passedRefresh": "La date d’expiration est passée. Actualisez pour vérifier le statut actuel de la facture.",
     "passedUnavailable": "La date d’expiration est passée. Statut indisponible. Réessayez pour vérifier le statut actuel de la facture.",
     "passedChecking": "La date d’expiration est passée. Le statut est en cours de vérification.",
-    "noscript": "Actualisez la page pour vérifier le statut actuel de la facture. La date d’expiration seule ne détermine pas le statut de la facture."
+    "noscript": "La date d’expiration seule ne détermine pas le statut de la facture."
   },
   "refresh": {
     "stopped": "Vérifications automatiques arrêtées.",
     "expiredInterval": "Le statut est vérifié toutes les {seconds} s pour toute détection ultérieure.",
     "interval": "Vérification toutes les {seconds} s.",
+    "noscriptInterval": "Cette page se recharge toutes les {seconds} s si votre navigateur le permet. Vous pouvez aussi la recharger vous-même.",
     "retrievedHint": "Heure de la dernière requête de statut réussie, et non de la dernière observation sur la blockchain.",
     "retrieved": "Statut récupéré :",
     "notRetrieved": "Le statut n’a pas encore été récupéré.",
@@ -138,7 +139,6 @@
     "waitingConfirmations": "{confirmations}/{target} confirmations. Aucun autre paiement n’est demandé. En attente des confirmations.",
     "targetReached": "L’objectif de confirmations est atteint. Aucun autre paiement n’est demandé.",
     "qrFailed": "Le QR code n’a pas pu être généré. Copiez l’adresse de paiement et le montant exact dans votre portefeuille.",
-    "qrLoading": "Le QR code est en cours de chargement. Vous pouvez aussi copier l’adresse de paiement et le montant exact dans votre portefeuille.",
     "headingSeen": "Paiement vu sur le réseau. Il n’est pas encore dans un bloc",
     "invoiceAmount": "Montant de la facture"
   },
@@ -321,7 +321,8 @@
     "demoMetaTitle": "Caisse de démo",
     "demoSimulateSeen": "Simuler un paiement détecté",
     "demoSimulateConfirmed": "Simuler la confirmation",
-    "demoSimulateExpired": "Simuler l’expiration"
+    "demoSimulateExpired": "Simuler l’expiration",
+    "noscript": "Le terminal nécessite JavaScript. Activez-le pour cette page afin d’accepter des paiements."
   },
   "error": {
     "eyebrow": "Erreur",

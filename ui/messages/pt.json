@@ -30,12 +30,13 @@
     "passedRefresh": "O prazo de expiração já passou. Atualize para verificar o status atual da fatura.",
     "passedUnavailable": "O prazo de expiração já passou. Status indisponível. Tente novamente para verificar o status atual da fatura.",
     "passedChecking": "O prazo de expiração já passou. O status está sendo verificado.",
-    "noscript": "Atualize a página para verificar o status atual da fatura. O prazo de expiração, por si só, não determina o status da fatura."
+    "noscript": "O prazo de expiração, por si só, não determina o status da fatura."
   },
   "refresh": {
     "stopped": "Verificações automáticas interrompidas.",
     "expiredInterval": "O status é verificado a cada {seconds}s caso haja alguma detecção posterior.",
     "interval": "Verifica a cada {seconds}s.",
+    "noscriptInterval": "Esta página é recarregada a cada {seconds}s se o seu navegador permitir. Você também pode recarregá-la manualmente.",
     "retrievedHint": "Horário da última consulta de status bem-sucedida, não da última observação na blockchain.",
     "retrieved": "Status obtido:",
     "notRetrieved": "O status ainda não foi obtido.",
@@ -138,7 +139,6 @@
     "waitingConfirmations": "{confirmations}/{target} confirmações. Nenhum pagamento adicional é solicitado. Aguardando confirmações.",
     "targetReached": "A meta de confirmações foi atingida. Nenhum pagamento adicional é solicitado.",
     "qrFailed": "Não foi possível gerar o QR code. Copie o endereço de pagamento e o valor exato para a sua carteira.",
-    "qrLoading": "O QR code está carregando. Você também pode copiar o endereço de pagamento e o valor exato para a sua carteira.",
     "headingSeen": "Pagamento visto na rede. Ele ainda não está em um bloco",
     "invoiceAmount": "Valor da fatura"
   },
@@ -321,7 +321,8 @@
     "demoMetaTitle": "Caixa de demonstração",
     "demoSimulateSeen": "Simular pagamento detectado",
     "demoSimulateConfirmed": "Simular confirmação",
-    "demoSimulateExpired": "Simular expiração"
+    "demoSimulateExpired": "Simular expiração",
+    "noscript": "O terminal precisa de JavaScript. Ative-o nesta página para receber pagamentos."
   },
   "error": {
     "eyebrow": "Erro",

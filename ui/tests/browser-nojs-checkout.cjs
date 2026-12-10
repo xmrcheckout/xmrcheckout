@@ -68,7 +68,17 @@ const visible = (locator) => locator.filter({ visible: true });
       assert.equal(await retry.getAttribute('href'), path);
       assert.equal(await visible(page.locator('body button:not([type=submit])')).count(), 0, `${path} dead buttons`);
     }
-    await fixture({ invoiceTransportFailure: false });
+    // The receipt hides Print and Copy, and its Retry is a link too.
+    const receipt = `/i/${id}/receipt`;
+    await page.goto(base + receipt);
+    const retry = visible(page.getByRole('link', { name: 'Retry', exact: true }));
+    assert.equal(await retry.getAttribute('href'), receipt, 'receipt retry link');
+    assert.equal(await visible(page.locator('body button:not([type=submit])')).count(), 0, 'receipt error dead buttons');
+    await fixture({ invoiceTransportFailure: false, invoiceStatus: 'confirmed' });
+    await page.goto(base + receipt);
+    await page.getByRole('heading', { level: 1 }).first().waitFor();
+    assert.equal(await visible(page.locator('body button:not([type=submit])')).count(), 0, 'receipt dead buttons');
+    await fixture({ invoiceStatus: 'pending' });
 
     // Invoice lookup works as a plain form.
     await page.goto(`${base}/invoice?invoice_id=${id}`);
@@ -115,6 +125,13 @@ const visible = (locator) => locator.filter({ visible: true });
     await live.getByRole('textbox').fill(id);
     await live.getByRole('button', { name: 'Check status' }).click();
     await live.waitForURL(`${base}/invoice/${id}`);
+    await live.getByAltText('Payment request QR', { exact: true }).waitFor();
+    // React renders <noscript> empty in the browser, so in-app navigation adds no reload tag.
+    assert.equal(await live.locator('meta[http-equiv=refresh]').count(), 0, 'no reload tag after in-app navigation');
+    await fixture({ invoiceStatus: 'confirmed' });
+    await live.goto(base + receipt);
+    await visible(live.getByRole('button', { name: 'Print' })).waitFor();
+    await fixture({ invoiceStatus: 'pending' });
     assert.deepEqual(errors, [], 'no hydration errors');
     await on.close();
     console.log('PASS with JavaScript');

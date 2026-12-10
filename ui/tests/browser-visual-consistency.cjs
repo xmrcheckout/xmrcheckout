@@ -14,7 +14,7 @@ const paths = ['/guides/self-hosted-monero-checkout', '/guides/monero-payment-ap
         for (const path of paths) {
           await page.goto(base + path, { waitUntil: 'networkidle' });
           const contents = page.locator('main nav');
-          assert.equal(await contents.locator('ol').count(), 1, 'Contents use an ordered list');
+          assert.equal(await contents.locator('ul').count(), 1, 'Contents use one unnumbered list');
           const links = contents.getByRole('link');
           const count = await links.count();
           assert.ok(count >= 4);
@@ -26,14 +26,14 @@ const paths = ['/guides/self-hosted-monero-checkout', '/guides/monero-payment-ap
           }
           await links.first().focus();
           await page.keyboard.press('Enter');
-          assert.match(page.url(), /#/);
+          await page.waitForURL(/#/);
           assert.equal(await page.locator('main h1, main h2, main h3').evaluateAll(headings => headings.some(heading => /[.。]$/.test(heading.textContent.trim()))), false, 'Headings omit sentence-ending periods');
           const language = page.getByRole('combobox').last();
           assert.ok((await language.boundingBox()).height >= 44);
           await page.evaluate(() => document.documentElement.style.fontSize = '200%');
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${locale} ${path} fits at ${width}`);
         }
-        console.log('Numbered guide navigation, touch targets and enlarged text passed:', locale, width);
+        console.log('Guide navigation, touch targets and enlarged text passed:', locale, width);
       }
     }
     await context.close();

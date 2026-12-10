@@ -60,6 +60,11 @@ through the API and [webhooks](#webhooks). A BTCPay-compatible API is also
 available for existing integrations; see the
 [integration recipes](https://xmrcheckout.com/docs/integrations).
 
+The hosted payment page also works with JavaScript turned off, for example in
+Tor Browser on its Safest setting: the QR code, address and amount show, and
+the page reloads every 30 seconds to update the status. The terminal and
+dashboard need JavaScript.
+
 ### Reusable payment links
 
 Sell an item or take donations from a link or button on your website, without

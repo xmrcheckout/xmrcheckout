@@ -1,4 +1,4 @@
-import { publicPageMetadata } from "../../../../lib/site-metadata";
+import { publicPageMetadata, siteOrigin } from "../../../../lib/site-metadata";
 import GuideContents from "../../../../components/guide-contents";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -12,6 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
   return publicPageMetadata({ title: t("guides.api.metaTitle"), description: t("guides.api.metaDescription"), path: "/guides/monero-payment-api-webhooks", locale, type: "article" });
 }
+
+const apiBaseUrl = `${siteOrigin}/api/core`;
 
 const mono = (text: string) => <span className="font-mono text-ink">{text}</span>;
 
@@ -77,7 +79,7 @@ export default async function ApiWebhookGuidePage() {
               {t("guides.api.createText")}
             </p>
             <pre className={codeClass} tabIndex={0} role="region" aria-label={t("guides.api.commandExample")}>
-              <code>{`curl -sS -X POST "$XMRCHECKOUT_API_BASE_URL/invoices" \\\n  -H "Authorization: ApiKey $XMRCHECKOUT_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\n    "amount_xmr": "0.125",\n    "confirmation_target": 2,\n    "metadata": { "order_id": "ORDER-1234" }\n  }'`}</code>
+              <code>{`curl -sS -X POST "${apiBaseUrl}/invoices" \\\n  -H "Authorization: ApiKey $XMRCHECKOUT_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\n    "amount_xmr": "0.125",\n    "confirmation_target": 2,\n    "metadata": { "order_id": "ORDER-1234" }\n  }'`}</code>
             </pre>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
               {t("guides.api.createNote")}
@@ -93,7 +95,7 @@ export default async function ApiWebhookGuidePage() {
               {t("guides.api.statusBody")}
             </p>
             <pre className={codeClass} tabIndex={0} role="region" aria-label={t("guides.api.commandExample")}>
-              <code>{`curl -sS "$XMRCHECKOUT_API_BASE_URL/public/invoice/$INVOICE_ID"`}</code>
+              <code>{`curl -sS "${apiBaseUrl}/public/invoice/$INVOICE_ID"`}</code>
             </pre>
             <p className="mt-4 text-sm leading-relaxed text-ink-soft">
               {t("guides.api.statusNote")}

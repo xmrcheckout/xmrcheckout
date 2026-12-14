@@ -1964,7 +1964,6 @@
       "store2": "Возвращённый <code>invoice.id</code>",
       "receiptNote": "Данные вебхуков содержат <code>receipt_url</code>. XMR Checkout не пишет покупателям; если хотите, чтобы покупатели получали квитанцию, отправляйте ссылку на неё из своей системы.",
       "envSecret": "Используется для проверки заголовка <code>X-Webhook-Secret</code> в доставках вебхуков.",
-      "envBase": "Публичный базовый URL, включая <code>/api/core</code>:",
       "btcpayStoreId": "ID магазина: возвращается в ответе на вход или через <code>GET /api/v1/stores</code>. Вызов stores возвращает один магазин (по одному на основной адрес); используйте поле <code>id</code>.",
       "serverUrl": "URL сервера:",
       "pluginAppends": "(плагин добавляет <code>/api/v1</code>).",

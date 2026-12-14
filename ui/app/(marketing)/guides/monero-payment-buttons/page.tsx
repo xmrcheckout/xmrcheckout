@@ -1,4 +1,4 @@
-import { publicPageMetadata } from "../../../../lib/site-metadata";
+import { publicPageMetadata, siteOrigin } from "../../../../lib/site-metadata";
 import GuideContents from "../../../../components/guide-contents";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,8 +44,8 @@ const sectionBlocks = (nodes: Record<string, ReactNode>): Record<string, GuideBl
 export default async function PaymentButtonsGuide() {
   const { t } = await getI18n();
   const blocks = sectionBlocks({
-    buttonCode: <CopyCodeBlock className={codeClass}>{paymentButtonHtml("https://checkout.example/pay/YOUR_PUBLIC_TOKEN")}</CopyCodeBlock>,
-    donationCode: <CopyCodeBlock className={codeClass}>{paymentButtonHtml("https://checkout.example/pay/YOUR_DONATION_LINK_TOKEN", { text: t(`${k}.donateButton`), sub: DEFAULT_BUTTON_SUB, theme: "dark" })}</CopyCodeBlock>,
+    buttonCode: <CopyCodeBlock className={codeClass}>{paymentButtonHtml(`${siteOrigin}/pay/YOUR_PUBLIC_TOKEN`)}</CopyCodeBlock>,
+    donationCode: <CopyCodeBlock className={codeClass}>{paymentButtonHtml(`${siteOrigin}/pay/YOUR_DONATION_LINK_TOKEN`, { text: t(`${k}.donateButton`), sub: DEFAULT_BUTTON_SUB, theme: "dark" })}</CopyCodeBlock>,
   });
   return <main id="main-content" tabIndex={-1} className="reference-page px-[6vw] pb-20 pt-8 text-ink"><div className="mx-auto w-full max-w-5xl">
     <PageIntroBand eyebrow={t(`${k}.eyebrow`)} id="payment-buttons-title" title={t(`${k}.title`)} description={<p>{t(`${k}.intro`)}</p>} />

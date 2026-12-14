@@ -1934,7 +1934,6 @@
       "store2": "L’<code>invoice.id</code> renvoyé",
       "receiptNote": "Les charges utiles des webhooks incluent <code>receipt_url</code>. XMR Checkout n’envoie pas d’e-mails aux clients ; envoyez le lien du reçu depuis votre propre système si vous souhaitez que vos clients le reçoivent.",
       "envSecret": "Sert à vérifier l’en-tête <code>X-Webhook-Secret</code> des envois de webhooks.",
-      "envBase": "URL de base publique, incluant <code>/api/core</code> :",
       "btcpayStoreId": "Identifiant de boutique : renvoyé par la réponse de connexion ou via <code>GET /api/v1/stores</code>. L’appel des boutiques renvoie une seule boutique (une par adresse principale) ; utilisez le champ <code>id</code>.",
       "serverUrl": "URL du serveur :",
       "pluginAppends": "(l’extension ajoute <code>/api/v1</code>).",

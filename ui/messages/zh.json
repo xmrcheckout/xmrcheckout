@@ -1919,7 +1919,6 @@
       "store2": "返回的 <code>invoice.id</code>",
       "receiptNote": "Webhook 负载包含 <code>receipt_url</code>。XMR Checkout 不会给顾客发送电子邮件；如果你希望顾客收到收据，请从你自己的系统发送收据链接。",
       "envSecret": "用于验证 Webhook 投递中的 <code>X-Webhook-Secret</code> 请求头。",
-      "envBase": "公开的基础 URL，包含 <code>/api/core</code>：",
       "btcpayStoreId": "商店 ID：由登录响应返回，或通过 <code>GET /api/v1/stores</code> 获取。商店接口返回单个商店（每个主地址一个）；请使用 <code>id</code> 字段。",
       "serverUrl": "服务器 URL：",
       "pluginAppends": "（插件会自动附加 <code>/api/v1</code>）。",

@@ -993,8 +993,8 @@ Content-Type: application/json
             <p className="mt-3">{t("docs.response201")}</p>
             <CopyCodeBlock className={codeBlockClass}><code>{`{
   "id": "00000000-0000-4000-8000-000000000001",
-  "url": "https://checkout.example/pay/YOUR_PUBLIC_TOKEN",
-  "action_url": "https://checkout.example/api/core/public/payment-links/YOUR_PUBLIC_TOKEN/invoices"
+  "url": "${normalizedSiteUrl}/pay/YOUR_PUBLIC_TOKEN",
+  "action_url": "${normalizedSiteUrl}/api/core/public/payment-links/YOUR_PUBLIC_TOKEN/invoices"
 }`}</code></CopyCodeBlock>
             <p className="mt-3">{t("docs.allowanceRead")}</p>
             <CopyCodeBlock className={codeBlockClass}><code>{`{
@@ -1011,7 +1011,7 @@ Content-Type: application/x-www-form-urlencoded
 Content-Length: 0
 
 HTTP/1.1 303 See Other
-Location: https://checkout.example/invoice/NEW_INVOICE_ID`}</code></CopyCodeBlock>
+Location: ${normalizedSiteUrl}/invoice/NEW_INVOICE_ID`}</code></CopyCodeBlock>
             <p className="mt-3">{t("docs.onFailure")}</p>
             <p className="mt-3">{t("docs.links.editing")}</p>
           </details>
@@ -1044,7 +1044,7 @@ Content-Type: application/json
   "id": "00000000-0000-4000-8000-000000000002",
   "name": "Front counter",
   "enabled": true,
-  "url": "https://checkout.example/terminal#k=xmrterm_YOUR_TERMINAL_KEY"
+  "url": "${normalizedSiteUrl}/terminal#k=xmrterm_YOUR_TERMINAL_KEY"
 }`}</code></CopyCodeBlock>
             <p className="mt-3">{t("docs.terminals.sale")}</p>
             <CopyCodeBlock className={codeBlockClass}><code>{`POST /api/core/terminal/invoices
@@ -1066,7 +1066,7 @@ Content-Type: application/json
   "confirmation_target": 0,
   "expires_at": "2026-11-07T12:15:00Z",
   "note": "Table 4",
-  "invoice_url": "https://checkout.example/invoice/00000000-0000-4000-8000-000000000003"
+  "invoice_url": "${normalizedSiteUrl}/invoice/00000000-0000-4000-8000-000000000003"
 }`}</code></CopyCodeBlock>
             <p className="mt-3">{t("docs.terminals.polling")}</p>
           </details>

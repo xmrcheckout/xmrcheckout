@@ -1964,7 +1964,6 @@
       "store2": "Vrácené <code>invoice.id</code>",
       "receiptNote": "Obsah webhooků zahrnuje <code>receipt_url</code>. XMR Checkout zákazníkům neposílá e-maily; pokud chcete, aby zákazníci odkaz na potvrzení o platbě dostali, pošlete ho z vlastního systému.",
       "envSecret": "Slouží k ověření hlavičky <code>X-Webhook-Secret</code> u doručení webhooků.",
-      "envBase": "Veřejná základní URL včetně <code>/api/core</code>:",
       "btcpayStoreId": "ID obchodu: vrací ho odpověď přihlášení nebo <code>GET /api/v1/stores</code>. Volání obchodů vrací jeden obchod (jeden na primární adresu); použijte pole <code>id</code>.",
       "serverUrl": "URL serveru:",
       "pluginAppends": "(plugin připojí <code>/api/v1</code>).",

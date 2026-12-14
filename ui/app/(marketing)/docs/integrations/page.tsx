@@ -190,17 +190,6 @@ export default async function IntegrationsPage() {
                   {rich(t("docs.integrations.envSecret"), { code: mono })}
                 </dd>
               </div>
-              <div className="py-4">
-                <dt className="break-all font-mono text-xs font-semibold text-ink">
-                  XMRCHECKOUT_API_BASE_URL
-                </dt>
-                <dd className="mt-1 break-words text-ink-soft">
-                  {rich(t("docs.integrations.envBase"), { code: mono })}{" "}
-                  <span className="break-all font-mono text-ink">
-                    {publicApiBaseUrl}
-                  </span>
-                </dd>
-              </div>
             </dl>
           </div>
         </section>
@@ -274,10 +263,9 @@ export default async function IntegrationsPage() {
           </div>
           <CopyCodeBlock className={codeBlockClass}>
             <code>{`# Verify compatibility endpoints
-export XMRCHECKOUT_BTCPAY_URL="${normalizedSiteUrl}/api/v1"
 export XMRCHECKOUT_API_KEY="xmrcheckout_..."
 
-curl -sS "$XMRCHECKOUT_BTCPAY_URL/stores" \\
+curl -sS "${normalizedSiteUrl}/api/v1/stores" \\
   -H "Authorization: token $XMRCHECKOUT_API_KEY"`}</code>
           </CopyCodeBlock>
           </details>
@@ -306,10 +294,9 @@ curl -sS "$XMRCHECKOUT_BTCPAY_URL/stores" \\
           <div className="grid gap-4">
             <CopyCodeBlock className={codeBlockClass}>
               <code>{`# 1) Create invoice
-export XMRCHECKOUT_API_BASE_URL="${publicApiBaseUrl}"
 export XMRCHECKOUT_API_KEY="xmrcheckout_..."
 
-curl -sS -X POST "$XMRCHECKOUT_API_BASE_URL/invoices" \\
+curl -sS -X POST "${publicApiBaseUrl}/invoices" \\
   -H "Authorization: ApiKey $XMRCHECKOUT_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -321,7 +308,7 @@ curl -sS -X POST "$XMRCHECKOUT_API_BASE_URL/invoices" \\
 
             <CopyCodeBlock className={codeBlockClass}>
               <code>{`# 1b) Create invoice from fiat (non-binding conversion)
-curl -sS -X POST "$XMRCHECKOUT_API_BASE_URL/invoices" \\
+curl -sS -X POST "${publicApiBaseUrl}/invoices" \\
   -H "Authorization: ApiKey $XMRCHECKOUT_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
@@ -336,7 +323,7 @@ curl -sS -X POST "$XMRCHECKOUT_API_BASE_URL/invoices" \\
               <code>{`# 2) Poll public status (no auth)
 export INVOICE_ID="uuid-from-response"
 
-curl -sS "$XMRCHECKOUT_API_BASE_URL/public/invoice/$INVOICE_ID"`}</code>
+curl -sS "${publicApiBaseUrl}/public/invoice/$INVOICE_ID"`}</code>
             </CopyCodeBlock>
           </div>
           </details>
@@ -365,7 +352,7 @@ curl -sS "$XMRCHECKOUT_API_BASE_URL/public/invoice/$INVOICE_ID"`}</code>
           <div className="grid gap-4">
             <CopyCodeBlock className={codeBlockClass}>
               <code>{`// create-invoice.mjs
-const API_BASE_URL = process.env.XMRCHECKOUT_API_BASE_URL;
+const API_BASE_URL = "${publicApiBaseUrl}";
 const API_KEY = process.env.XMRCHECKOUT_API_KEY;
 
 export async function createInvoice({ amountXmr, orderId }) {
@@ -451,7 +438,7 @@ app.listen(3001, () => {
               <code>{`<?php
 // create_invoice.php
 
-$apiBaseUrl = getenv("XMRCHECKOUT_API_BASE_URL");
+$apiBaseUrl = "${publicApiBaseUrl}";
 $apiKey = getenv("XMRCHECKOUT_API_KEY");
 
 $payload = json_encode([
@@ -535,7 +522,7 @@ http_response_code(204);`}</code>
 import os
 import requests
 
-api_base_url = os.environ["XMRCHECKOUT_API_BASE_URL"].rstrip("/")
+api_base_url = "${publicApiBaseUrl}"
 api_key = os.environ["XMRCHECKOUT_API_KEY"]
 
 response = requests.post(
@@ -615,7 +602,6 @@ import (
   "io"
   "net/http"
   "os"
-  "strings"
   "time"
 )
 
@@ -629,7 +615,7 @@ type invoiceResponse struct {
 }
 
 func main() {
-  apiBaseURL := strings.TrimRight(os.Getenv("XMRCHECKOUT_API_BASE_URL"), "/")
+  apiBaseURL := "${publicApiBaseUrl}"
   apiKey := os.Getenv("XMRCHECKOUT_API_KEY")
 
   payload := map[string]any{

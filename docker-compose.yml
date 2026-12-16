@@ -296,7 +296,7 @@ services:
     <<: *runtime-security
     build:
       context: ./ui
-      # Fetch the current node:24-alpine on every build so Node security releases are picked up.
+      # Fetch the newest build of the pinned Node image (ui/Dockerfile) so Alpine fixes are picked up.
       pull: true
       args:
         DONATION_LINK: ${DONATION_LINK:-}

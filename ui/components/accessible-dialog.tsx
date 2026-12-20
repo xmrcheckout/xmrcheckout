@@ -134,7 +134,7 @@ export default function AccessibleDialog({
       />
       <div
         ref={panelRef}
-        className={`relative w-full overflow-y-auto rounded-t-[1.2rem] border border-ink/20 bg-cream shadow-deep sm:rounded-surface ${panelClassName}`}
+        className={`relative w-full overflow-y-auto rounded-t-surface border border-ink/20 bg-cream shadow-deep sm:rounded-surface ${panelClassName}`}
         id={id}
         role="dialog"
         aria-modal="true"

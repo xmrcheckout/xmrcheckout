@@ -24,7 +24,7 @@ export default function DetailTabs({ tabs, labelledBy }: { tabs: DetailTab[]; la
       {tabs.map((tab, index) => {
         const selected = tab.id === active;
         return <button key={tab.id} ref={element => { buttons.current[index] = element; }} type="button" role="tab" id={`${prefix}-${tab.id}-tab`} aria-controls={`${prefix}-${tab.id}-panel`} aria-selected={selected} tabIndex={selected ? 0 : -1} onClick={() => setActive(tab.id)} onKeyDown={event => onKeyDown(event, index)}
-          className={`min-h-11 rounded-full border px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 ${selected ? "border-ink bg-ink text-cream" : "border-stroke text-ink hover:border-ink/30"}`}>{tab.label}</button>;
+          className={`min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 ${selected ? "border-ink bg-ink text-cream" : "border-stroke text-ink hover:border-ink/30"}`}>{tab.label}</button>;
       })}
     </div>
     {tabs.map(tab => <div key={tab.id} role="tabpanel" id={`${prefix}-${tab.id}-panel`} aria-labelledby={`${prefix}-${tab.id}-tab`} hidden={tab.id !== active} tabIndex={0} className="min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50">{tab.content}</div>)}

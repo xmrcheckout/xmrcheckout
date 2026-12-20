@@ -48,8 +48,8 @@
     container.style.position = "relative";
     container.style.width = "min(92vw, 520px)";
     container.style.height = "min(86vh, 720px)";
-    container.style.background = "#f8f2e9";
-    container.style.borderRadius = "20px";
+    container.style.background = "#ffffff";
+    container.style.borderRadius = "10px";
     container.style.boxShadow = "0 24px 50px rgba(16, 18, 23, 0.35)";
     container.style.overflow = "hidden";
 

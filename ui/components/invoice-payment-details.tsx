@@ -199,7 +199,7 @@ export default function InvoicePaymentDetails({
 
           {canSendPayment ? (
               <a
-                className="mt-4 min-h-11 inline-flex w-full items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+                className="mt-4 min-h-11 inline-flex w-full items-center justify-center rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
                 href={uri}
               >
                 {t("pay.openWallet")}

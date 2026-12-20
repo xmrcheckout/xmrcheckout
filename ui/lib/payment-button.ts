@@ -35,8 +35,8 @@ export function buttonWidth(text: string, sub: string) {
 }
 
 const themes = {
-  dark: { frame: '<rect width="WIDTH" height="80" rx="40" fill="#101217"/>', primary: "#f8f2e9", secondary: "#f1e5d2" },
-  light: { frame: '<rect x="1" y="1" width="INNER" height="78" rx="39" fill="#f8f2e9" stroke="#101217" stroke-width="2"/>', primary: "#101217", secondary: "#3d3a36" },
+  dark: { frame: '<rect width="WIDTH" height="80" rx="12" fill="#101217"/>', primary: "#ffffff", secondary: "#e4e4e7" },
+  light: { frame: '<rect x="1" y="1" width="INNER" height="78" rx="11" fill="#ffffff" stroke="#101217" stroke-width="2"/>', primary: "#101217", secondary: "#3f3f46" },
 } as const;
 
 // Builds the button graphic. logoHref is the data URI of the round Monero logo.

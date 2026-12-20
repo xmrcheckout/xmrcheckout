@@ -89,7 +89,7 @@ export default function AutomaticPaymentLink({ token, actionUrl }: { token: stri
     };
   }, [token, actionUrl, retry, t]);
 
-  const buttonClass = "inline-flex min-h-11 items-center rounded-full border border-stroke px-5 py-3 font-semibold disabled:opacity-50";
+  const buttonClass = "inline-flex min-h-11 items-center rounded-xl border border-stroke px-5 py-3 font-semibold disabled:opacity-50";
   return <section aria-label={t("autoLink.label")} className="grid gap-4">
     {phase !== "fallback" ? <style>{".automatic-review { display: none; }"}</style> : <p>{t("autoLink.fallback")}</p>}
     {phase === "creating" || phase === "error" ? <p role="status">{message}</p> : null}

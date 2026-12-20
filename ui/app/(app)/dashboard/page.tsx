@@ -483,16 +483,15 @@ export default async function DashboardPage({
   });
   const reconcilerStatusBadge = reconcilerBadge(systemStatus, t);
   const subTabBaseClass =
-    "inline-flex items-center rounded-full border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink-soft transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2";
+    "inline-flex items-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink-soft transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2";
   const subTabActiveClass =
-    "border-ink bg-ink text-cream shadow-[0_6px_14px_rgba(16,18,23,0.12)]";
+    "border-ink bg-ink text-cream";
   const overviewMetrics = [
     {
       title: t("dashboard.page.invoicesToday"),
       value: invoicesTodayCount.toString(),
       detail: t("dashboard.page.invoicesTodayDetail"),
       href: "/dashboard?tab=invoices",
-      accentClass: "border-t-clay",
       valueClass: "text-clay",
     },
     {
@@ -500,7 +499,6 @@ export default async function DashboardPage({
       value: awaitingConfirmationCount.toString(),
       detail: t("dashboard.page.awaitingDetail"),
       href: "/dashboard?tab=invoices&status=payment_detected",
-      accentClass: "border-t-monero",
       valueClass: "text-monero",
     },
     {
@@ -508,7 +506,6 @@ export default async function DashboardPage({
       value: partiallyPaidCount.toString(),
       detail: t("dashboard.page.partialDetail"),
       href: "/dashboard?tab=invoices&status=partially_paid",
-      accentClass: "border-t-amber-400",
       valueClass: "text-amber-900",
     },
     {
@@ -516,7 +513,6 @@ export default async function DashboardPage({
       value: confirmedCount.toString(),
       detail: t("dashboard.page.confirmedDetail"),
       href: "/dashboard?tab=invoices&status=confirmed",
-      accentClass: "border-t-sage",
       valueClass: "text-sage",
     },
     {
@@ -524,7 +520,6 @@ export default async function DashboardPage({
       value: failedWebhookCount.toString(),
       detail: t("dashboard.page.webhookIssuesDetail"),
       href: "/dashboard?tab=webhooks&webhook_tab=history",
-      accentClass: "border-t-red-500",
       valueClass: "text-red-700",
     },
   ];
@@ -568,10 +563,6 @@ export default async function DashboardPage({
               <header className="flex flex-wrap items-end justify-between gap-5 border-b border-stroke pb-6">
                 <div className="max-w-2xl">
                   <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                    <span
-                      className="h-2 w-2 rounded-full bg-clay"
-                      aria-hidden="true"
-                    />
                     {t("dashboard.page.navOverview")}
                   </p>
                   <h1
@@ -582,7 +573,7 @@ export default async function DashboardPage({
                   </h1>
                 </div>
                 <Link
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-ink px-4 py-2 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ink bg-ink px-4 py-2 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
                   href="/dashboard?tab=invoices"
                 >
                   {t("dashboard.page.openInvoices")}
@@ -596,7 +587,7 @@ export default async function DashboardPage({
                 {overviewMetrics.map((item) => (
                   <Link
                     key={item.title}
-                    className={`rounded-surface border border-stroke border-t-4 bg-white/70 p-5 shadow-soft transition hover:border-ink/40 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 ${item.accentClass}`}
+                    className="rounded-surface border border-stroke bg-white/70 p-5 shadow-soft transition hover:border-ink/40 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
                     href={item.href}
                   >
                     <p className="text-sm font-semibold text-ink-soft">
@@ -818,10 +809,6 @@ export default async function DashboardPage({
             >
               <header className="border-b border-stroke pb-6">
                 <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                  <span
-                    className="h-2 w-2 rounded-full bg-clay"
-                    aria-hidden="true"
-                  />
                   {t("dashboard.page.navProfile")}
                 </p>
                 <h1
@@ -912,10 +899,6 @@ export default async function DashboardPage({
             >
               <header className="border-b border-stroke pb-6">
                 <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                  <span
-                    className="h-2 w-2 rounded-full bg-clay"
-                    aria-hidden="true"
-                  />
                   {t("dashboard.page.navWebhooks")}
                 </p>
                 <h1

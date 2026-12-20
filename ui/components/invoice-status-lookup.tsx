@@ -49,7 +49,7 @@ export default function InvoiceStatusLookup({
       onSubmit={handleSubmit}
     >
       <label
-        className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft"
+        className="text-sm font-semibold text-ink-soft"
         htmlFor={inputId}
       >
         {t("lookup.label")}
@@ -70,7 +70,7 @@ export default function InvoiceStatusLookup({
           required
         />
         <button
-          className="inline-flex min-h-12 items-center justify-center rounded-full bg-ink px-5 py-3 text-sm font-semibold text-cream shadow-[0_8px_18px_rgba(16,18,23,0.14)] transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+          className="inline-flex min-h-12 items-center justify-center rounded-xl bg-ink px-5 py-3 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
           type="submit"
         >
           {t("lookup.submit")}

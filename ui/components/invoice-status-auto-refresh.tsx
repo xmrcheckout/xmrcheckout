@@ -82,7 +82,7 @@ export function InvoiceRefreshFeedback({ className = "mx-auto mb-4 max-w-4xl tex
   const pathname = usePathname();
   if (!state) return null;
   const stopped = checksStopped(state.status);
-  const retryClass = "mt-2 min-h-11 rounded-full border border-stroke px-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink";
+  const retryClass = "mt-2 min-h-11 rounded-xl border border-stroke px-4 font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink";
   return (
     <div className={className}>
       <p className={stopped ? undefined : "js-only"}>{stopped

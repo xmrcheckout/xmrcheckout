@@ -46,10 +46,6 @@ export default async function InvoiceStatusPage({
             aria-labelledby="lookup-title"
           >
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              <span
-                className="h-2 w-2 rounded-full bg-clay"
-                aria-hidden="true"
-              />
               {t("lookupPage.publicLookup")}
             </p>
             <h2
@@ -72,10 +68,6 @@ export default async function InvoiceStatusPage({
           >
             <div className="border-b border-stroke bg-sand/50 px-5 py-4 sm:px-6">
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <span
-                  className="h-2 w-2 rounded-full bg-clay"
-                  aria-hidden="true"
-                />
                 {t("lookupPage.exampleStatus")}
               </p>
               <h2

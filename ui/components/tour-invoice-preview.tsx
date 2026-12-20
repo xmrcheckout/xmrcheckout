@@ -41,7 +41,6 @@ export default function TourInvoicePreview({
       <header className="flex flex-wrap items-end justify-between gap-5 border-b border-stroke pb-6">
         <div className="max-w-2xl">
           <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <span className="h-2 w-2 rounded-full bg-clay" aria-hidden="true" />
             {t("demo.invoice.view")}
           </p>
           <h1
@@ -55,7 +54,7 @@ export default function TourInvoicePreview({
           </p>
         </div>
         <Link
-          className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-ink px-4 py-2 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+          className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ink bg-ink px-4 py-2 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
           href="/tour?tab=invoices"
         >
           {t("demo.invoice.back")}

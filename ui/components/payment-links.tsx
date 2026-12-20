@@ -73,7 +73,7 @@ export async function PaymentLinksView({ links, usage, addressStatus, target, se
     {saved && !selectedId ? <p role="status" className="border-l-2 border-clay bg-clay/5 px-4 py-3 text-sm">{t("dashboard.paymentLinkActions.saved")}</p> : null}
 
     <details className="rounded-2xl open:border open:border-stroke open:p-5">
-      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded-full bg-ink px-5 py-2 font-semibold text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">{t("paymentLinks.create")}</summary>
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded-xl bg-ink px-5 py-2 font-semibold text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">{t("paymentLinks.create")}</summary>
       <div className="mt-5 grid gap-4">
         <p className="text-sm text-ink-soft">{t("paymentLinks.donationTip")}</p>
         <PaymentLinkEditor currencies={currencies} defaultTarget={target} mode={mode} />
@@ -84,7 +84,7 @@ export async function PaymentLinksView({ links, usage, addressStatus, target, se
       <h2 id="payment-links-list-title" className="font-sans text-xl font-semibold">{t("paymentLinks.yourLinks")}</h2>
       {links.length === 0 ? <p>{t("paymentLinks.none")}</p> : <table className="block w-full min-w-0 text-left sm:table">
         <thead className="sr-only sm:not-sr-only sm:table-header-group">
-          <tr className="border-b border-stroke text-xs uppercase tracking-[0.06em] text-ink-soft">
+          <tr className="border-b border-stroke text-xs uppercase tracking-[0.06em] text-ink-soft break-normal">
             <th scope="col" className="sm:px-3 sm:py-2">{t("paymentLinks.colTitle")}</th>
             <th scope="col" className="sm:px-3 sm:py-2">{t("paymentLinks.colPrice")}</th>
             <th scope="col" className="sm:px-3 sm:py-2">{t("paymentLinks.colStatus")}</th>
@@ -102,13 +102,13 @@ export async function PaymentLinksView({ links, usage, addressStatus, target, se
             <td data-label={t("paymentLinks.colLink")} className={cell}>
               <span className="inline-flex items-center gap-2 align-middle">
                 <CopyIconButton value={link.url} label={t("paymentLinks.copyLink", { title: link.title })} />
-                <a href={tour ? "/tour?tab=invoice" : link.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-stroke bg-white/80 text-ink-soft transition hover:border-ink/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2" aria-label={t("paymentLinks.openLink", { title: link.title })} title={t("paymentLinks.openLink", { title: link.title })}>
+                <a href={tour ? "/tour?tab=invoice" : link.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stroke bg-white/80 text-ink-soft transition hover:border-ink/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2" aria-label={t("paymentLinks.openLink", { title: link.title })} title={t("paymentLinks.openLink", { title: link.title })}>
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </a>
               </span>
             </td>
             <td className="block whitespace-nowrap pt-2 sm:table-cell sm:px-3 sm:py-3 sm:text-right sm:align-middle">
-              <Link className="inline-flex min-h-11 items-center rounded-full border border-stroke px-4 py-2 text-sm font-semibold transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50" href={detailHref(mode, link.id)} aria-label={t("paymentLinks.manageLabel", { title: link.title })}>{t("paymentLinks.manage")}</Link>
+              <Link className="inline-flex min-h-11 items-center rounded-xl border border-stroke px-4 py-2 text-sm font-semibold transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50" href={detailHref(mode, link.id)} aria-label={t("paymentLinks.manageLabel", { title: link.title })}>{t("paymentLinks.manage")}</Link>
             </td>
           </tr>)}
         </tbody>

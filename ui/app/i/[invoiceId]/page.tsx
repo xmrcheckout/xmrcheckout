@@ -148,10 +148,6 @@ export default async function BtcpayModalInvoicePage({
         <section className="w-full max-w-lg overflow-hidden rounded-surface border border-stroke bg-card shadow-card">
           <header className="bg-ink px-6 py-5 text-cream">
             <p className="flex items-center gap-2 text-sm font-semibold text-cream/70">
-              <span
-                className="h-2.5 w-2.5 rounded-full bg-monero"
-                aria-hidden="true"
-              />
               {t("checkout.eyebrow")}
             </p>
             <h1 className="mt-2 text-2xl font-semibold">{t("checkout.statusUnavailable")}</h1>
@@ -213,10 +209,6 @@ export default async function BtcpayModalInvoicePage({
           <div className="flex flex-wrap items-start justify-between gap-3 px-1">
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <span
-                  className="h-2.5 w-2.5 rounded-full bg-monero"
-                  aria-hidden="true"
-                />
                 {t("checkout.eyebrow")}
               </p>
               <h1 className="mt-1 font-sans text-xl font-semibold text-ink">
@@ -254,10 +246,6 @@ export default async function BtcpayModalInvoicePage({
           <div className="mb-4 flex flex-wrap items-start justify-between gap-3 px-1">
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <span
-                  className="h-2.5 w-2.5 rounded-full bg-monero"
-                  aria-hidden="true"
-                />
                 {t("checkout.eyebrow")}
               </p>
               <h1 className="mt-1 font-sans text-xl font-semibold text-ink">
@@ -335,7 +323,7 @@ export default async function BtcpayModalInvoicePage({
             {checkoutContinueAvailable ? (
               <div className="border-t border-stroke bg-sand/50 px-5 py-4">
                 <a
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
                   href={`/api/core/public/invoice/${encodeURIComponent(invoiceId)}/continue`}
                   rel="noreferrer"
                 >
@@ -350,8 +338,8 @@ export default async function BtcpayModalInvoicePage({
               <a
                 className={
                   checkoutContinueAvailable
-                    ? "inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
-                    : "inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+                    ? "inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+                    : "inline-flex min-h-11 items-center justify-center rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
                 }
                 href={receiptHref}
               >
@@ -359,7 +347,7 @@ export default async function BtcpayModalInvoicePage({
               </a>
               {isBtcpayInvoice && returnUrl ? (
                 <a
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
                   href={returnUrl}
                   target="_top"
                   rel="noreferrer"
@@ -372,7 +360,7 @@ export default async function BtcpayModalInvoicePage({
           {(invoice.status === "expired" || invoice.status === "invalid") && isBtcpayInvoice && returnUrl ? (
             <div className="mt-6 grid gap-3">
               <a
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
                 href={returnUrl}
                 target="_top"
                 rel="noreferrer"

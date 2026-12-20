@@ -68,7 +68,7 @@ export default async function IntegrationsPage() {
 
         <div className="mt-5">
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
             href="/docs"
           >
             {t("docs.integrations.backToDocs")}
@@ -114,10 +114,6 @@ export default async function IntegrationsPage() {
           <div className="overflow-hidden rounded-surface border border-stroke bg-card shadow-soft">
             <div className="px-5 py-5 sm:px-6">
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <span
-                  className="h-2.5 w-2.5 rounded-full bg-clay"
-                  aria-hidden="true"
-                />
                 {t("docs.integrations.requestPath")}
               </p>
               <h2 className="mt-1 font-sans text-2xl font-semibold">
@@ -166,7 +162,7 @@ export default async function IntegrationsPage() {
             </div>
           </div>
 
-          <div className={`${sectionCardClass} border-t-4 border-t-clay`}>
+          <div className={sectionCardClass}>
             <h2 className="font-sans text-2xl font-semibold">
               {t("docs.integrations.envTitle")}
             </h2>
@@ -207,10 +203,10 @@ export default async function IntegrationsPage() {
           <details className="group grid gap-6 rounded-surface border border-stroke bg-card p-4 shadow-soft sm:p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl border border-stroke bg-white/70 px-4 py-3 font-sans font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
               <span>{t("docs.integrations.viewSetup")}</span>
-              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:hidden">
+              <span className="shrink-0 text-sm font-semibold text-ink-soft group-open:hidden">
                 {t("docs.integrations.expand")}
               </span>
-              <span className="hidden shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:inline">
+              <span className="hidden shrink-0 text-sm font-semibold text-ink-soft group-open:inline">
                 {t("docs.integrations.collapse")}
               </span>
             </summary>
@@ -245,7 +241,7 @@ export default async function IntegrationsPage() {
                 </li>
               </ol>
             </div>
-            <div className={`${sectionCardClass} border-t-4 border-t-sage`}>
+            <div className={sectionCardClass}>
               <h3 className="font-sans font-semibold text-xl">
                 {t("docs.integrations.behaviorNotes")}
               </h3>
@@ -284,10 +280,10 @@ curl -sS "${normalizedSiteUrl}/api/v1/stores" \\
           <details className="group grid gap-4 rounded-surface border border-stroke bg-card p-4 shadow-soft sm:p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl border border-stroke bg-white/70 px-4 py-3 font-sans font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
               <span>{t("docs.integrations.viewCurl")}</span>
-              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:hidden">
+              <span className="shrink-0 text-sm font-semibold text-ink-soft group-open:hidden">
                 {t("docs.integrations.expand")}
               </span>
-              <span className="hidden shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:inline">
+              <span className="hidden shrink-0 text-sm font-semibold text-ink-soft group-open:inline">
                 {t("docs.integrations.collapse")}
               </span>
             </summary>
@@ -342,10 +338,10 @@ curl -sS "${publicApiBaseUrl}/public/invoice/$INVOICE_ID"`}</code>
           <details className="group grid gap-4 rounded-surface border border-stroke bg-card p-4 shadow-soft sm:p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl border border-stroke bg-white/70 px-4 py-3 font-sans font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
               <span>{t("docs.integrations.viewNode")}</span>
-              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:hidden">
+              <span className="shrink-0 text-sm font-semibold text-ink-soft group-open:hidden">
                 {t("docs.integrations.expand")}
               </span>
-              <span className="hidden shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:inline">
+              <span className="hidden shrink-0 text-sm font-semibold text-ink-soft group-open:inline">
                 {t("docs.integrations.collapse")}
               </span>
             </summary>
@@ -426,10 +422,10 @@ app.listen(3001, () => {
           <details className="group grid gap-4 rounded-surface border border-stroke bg-card p-4 shadow-soft sm:p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl border border-stroke bg-white/70 px-4 py-3 font-sans font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
               <span>{t("docs.integrations.viewPhp")}</span>
-              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:hidden">
+              <span className="shrink-0 text-sm font-semibold text-ink-soft group-open:hidden">
                 {t("docs.integrations.expand")}
               </span>
-              <span className="hidden shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:inline">
+              <span className="hidden shrink-0 text-sm font-semibold text-ink-soft group-open:inline">
                 {t("docs.integrations.collapse")}
               </span>
             </summary>
@@ -509,10 +505,10 @@ http_response_code(204);`}</code>
           <details className="group grid gap-4 rounded-surface border border-stroke bg-card p-4 shadow-soft sm:p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl border border-stroke bg-white/70 px-4 py-3 font-sans font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
               <span>{t("docs.integrations.viewPython")}</span>
-              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:hidden">
+              <span className="shrink-0 text-sm font-semibold text-ink-soft group-open:hidden">
                 {t("docs.integrations.expand")}
               </span>
-              <span className="hidden shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:inline">
+              <span className="hidden shrink-0 text-sm font-semibold text-ink-soft group-open:inline">
                 {t("docs.integrations.collapse")}
               </span>
             </summary>
@@ -582,10 +578,10 @@ async def xmrcheckout_webhook(payload: dict, x_webhook_secret: str | None = Head
           <details className="group grid gap-4 rounded-surface border border-stroke bg-card p-4 shadow-soft sm:p-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl border border-stroke bg-white/70 px-4 py-3 font-sans font-semibold text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
               <span>{t("docs.integrations.viewGo")}</span>
-              <span className="shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:hidden">
+              <span className="shrink-0 text-sm font-semibold text-ink-soft group-open:hidden">
                 {t("docs.integrations.expand")}
               </span>
-              <span className="hidden shrink-0 text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft group-open:inline">
+              <span className="hidden shrink-0 text-sm font-semibold text-ink-soft group-open:inline">
                 {t("docs.integrations.collapse")}
               </span>
             </summary>

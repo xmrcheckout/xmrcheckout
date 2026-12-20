@@ -1,6 +1,6 @@
 import { siteOrigin, siteName, openGraphLocales } from "../lib/site-metadata";
 import type { Metadata } from "next";
-import { Crimson_Pro, Space_Grotesk } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import I18nProvider from "../components/i18n-provider";
 import { getCatalog } from "../lib/i18n/catalogs";
@@ -10,12 +10,6 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-sans",
-});
-
-const crimsonPro = Crimson_Pro({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-serif",
 });
 
 const siteUrl = siteOrigin;
@@ -55,7 +49,7 @@ export default async function RootLayout({
     inLanguage: locale,
   };
   return (
-    <html lang={locale} className={`${spaceGrotesk.variable} ${crimsonPro.variable}`}>
+    <html lang={locale} className={spaceGrotesk.variable}>
       <body>
         {/* Controls that only work with JavaScript (copy, print, in-place refresh) carry js-only. */}
         <noscript><style>{".js-only{display:none!important}"}</style></noscript>

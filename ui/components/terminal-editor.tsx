@@ -19,13 +19,13 @@ const inputClass = "mt-1 w-full rounded-xl border border-stroke bg-white px-4 py
 function SaveButton({ existing }: { existing: boolean }) {
   const { t } = useI18n();
   const { pending } = useFormStatus();
-  return <button disabled={pending} className="min-h-11 justify-self-start rounded-full bg-ink px-5 py-2 text-cream disabled:opacity-60">{pending ? t("common.saving") : existing ? t("terminals.save") : t("terminals.create")}</button>;
+  return <button disabled={pending} className="min-h-11 justify-self-start rounded-xl bg-ink px-5 py-2 text-cream disabled:opacity-60">{pending ? t("common.saving") : existing ? t("terminals.save") : t("terminals.create")}</button>;
 }
 
 function ShowLinkButton() {
   const { t } = useI18n();
   const { pending } = useFormStatus();
-  return <button disabled={pending} className="inline-flex min-h-11 items-center justify-self-start rounded-full border border-stroke px-4 py-2 text-sm font-semibold transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 disabled:opacity-60">{pending ? t("terminals.showingLink") : t("terminals.showLink")}</button>;
+  return <button disabled={pending} className="inline-flex min-h-11 items-center justify-self-start rounded-xl border border-stroke px-4 py-2 text-sm font-semibold transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 disabled:opacity-60">{pending ? t("terminals.showingLink") : t("terminals.showLink")}</button>;
 }
 
 function NewLink({ url }: { url: string }) {
@@ -43,7 +43,7 @@ function NewLink({ url }: { url: string }) {
 function DeleteSubmit() {
   const { t } = useI18n();
   const { pending } = useFormStatus();
-  return <button disabled={pending} className="min-h-11 rounded-full bg-red-700 px-5 py-2 font-semibold text-white disabled:opacity-60">{pending ? t("terminals.deleting") : t("terminals.deletePermanently")}</button>;
+  return <button disabled={pending} className="min-h-11 rounded-xl bg-red-700 px-5 py-2 font-semibold text-white disabled:opacity-60">{pending ? t("terminals.deleting") : t("terminals.deletePermanently")}</button>;
 }
 
 // Deletion cannot be undone, so it is offered only for disabled terminals and needs a second confirmation.
@@ -63,8 +63,8 @@ function DeleteTerminal({ id, mode }: { id: string; mode: "live" | "tour" }) {
     {confirming ? <form action={action} className="grid gap-3">
       <input type="hidden" name="id" value={id} />
       <p ref={warning} tabIndex={-1} className="border-l-2 border-red-700 px-4 py-3 text-sm focus:outline-none">{t("terminals.deleteWarning")}</p>
-      <div className="flex flex-wrap gap-3"><DeleteSubmit /><button type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-full border border-stroke px-5 py-2">{t("common.cancel")}</button></div>
-    </form> : <p><button ref={opener} type="button" onClick={() => setConfirming(true)} className="min-h-11 rounded-full border border-red-700 px-5 py-2 text-red-700">{t("terminals.delete")}</button></p>}
+      <div className="flex flex-wrap gap-3"><DeleteSubmit /><button type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-xl border border-stroke px-5 py-2">{t("common.cancel")}</button></div>
+    </form> : <p><button ref={opener} type="button" onClick={() => setConfirming(true)} className="min-h-11 rounded-xl border border-red-700 px-5 py-2 text-red-700">{t("terminals.delete")}</button></p>}
     <p role="status" className={state.error ? "text-red-700" : "text-ink"}>{state.error || state.success}</p>
   </div>;
 }

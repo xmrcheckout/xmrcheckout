@@ -243,7 +243,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
     <p className="font-semibold text-ink" role="status">{t("demo.simulatedNoPayment")}</p>
     <Link className="min-h-11 py-2 font-semibold underline underline-offset-4" href="/tour?tab=terminals">{t("terminal.demoBack")}</Link>
   </div> : null;
-  const simulateButton = (status: Sale["status"], label: string) => <button key={status} onClick={() => simulate(status)} className="min-h-11 rounded-full border border-clay px-4 text-sm font-semibold">{label}</button>;
+  const simulateButton = (status: Sale["status"], label: string) => <button key={status} onClick={() => simulate(status)} className="min-h-11 rounded-xl border border-clay px-4 text-sm font-semibold">{label}</button>;
   const demoControls = (steps: [Sale["status"], string][]) => demo ? <div className="mt-2 flex flex-wrap justify-center gap-2" aria-label={t("demo.previewState")}>{steps.map(([status, label]) => simulateButton(status, label))}</div> : null;
   if (!demo && (!key || fatal)) return <main className={shell}><div className="max-w-md text-center">
     <h1 className="font-sans text-3xl font-semibold">{t("terminal.unavailable")}</h1>
@@ -267,7 +267,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
           {sale.confirmation_target === 0 && !waiting ? <p className="mt-3 text-sm text-ink-soft">{t("terminal.notInBlock")}</p> : null}
           {sale.note ? <p className="mt-2 text-ink-soft">{sale.note}</p> : null}
           {waiting ? <div className="mt-6">{demoControls([["confirmed", t("terminal.demoSimulateConfirmed")]])}</div> : null}
-          <button onClick={newSale} className="mt-8 min-h-14 w-full rounded-full bg-ink px-8 text-lg text-cream">{t("terminal.newSale")}</button>
+          <button onClick={newSale} className="mt-8 min-h-14 w-full rounded-xl bg-ink px-8 text-lg text-cream">{t("terminal.newSale")}</button>
         </div>
       </main>;
     }
@@ -276,13 +276,13 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
         <h1 className="font-sans text-3xl font-semibold">{sale.status === "invalid" ? t("terminal.invalid") : t("terminal.expired")}</h1>
         {sale.amount_paid_xmr && Number(sale.amount_paid_xmr) > 0 ? <p className="mt-3">{t("terminal.receivedCheck", { amount: formatXmrAmount(sale.amount_paid_xmr) })}</p> : <p className="mt-3">{t("terminal.noPayment")}</p>}
         {watchingLate ? <p className="mt-2 text-sm text-ink-soft">{t("terminal.stillWatching")}</p> : null}
-        <button onClick={newSale} className="mt-8 min-h-14 w-full rounded-full bg-ink px-8 text-lg text-cream">{t("terminal.newSale")}</button>
+        <button onClick={newSale} className="mt-8 min-h-14 w-full rounded-xl bg-ink px-8 text-lg text-cream">{t("terminal.newSale")}</button>
       </div></main>;
     }
     return <main className={shell}>
       {banner}
       <div className="grid w-full max-w-md justify-items-center gap-4 text-center">
-        <p className="text-sm uppercase tracking-wide text-ink-soft">{terminal?.name} · {t("pay.scan")}</p>
+        <p className="text-sm text-ink-soft">{terminal?.name} · {t("pay.scan")}</p>
         <p className="font-sans text-4xl font-semibold break-all">{formatXmrAmount(due)} XMR</p>
         {remaining ? <p className="font-semibold text-amber-800">{t("terminal.partial")}</p> : fiat ? <p className="text-lg text-ink-soft">{t("pay.merchantPrice", { price: fiat })}</p> : null}
         {demo ? <div className="grid aspect-square w-full max-w-[360px] place-items-center rounded-2xl border-2 border-dashed border-stroke bg-white p-6 text-sm">{t("demo.qrPlaceholder")}</div> : qr ? <Image src={qr} alt={t("terminal.qrAlt", { amount: formatXmrAmount(due) })} width={320} height={320} unoptimized className="w-full max-w-[min(80vw,360px)] rounded-2xl bg-white p-3" /> : <div className="aspect-square w-full max-w-[360px] animate-pulse rounded-2xl bg-white" />}
@@ -294,7 +294,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
         <p className="text-sm text-ink-soft" aria-live="off">{seconds !== null ? t("terminal.expiresIn", { time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` }) : null}{!demo ? <>{seconds !== null ? " · " : ""}{t("terminal.watching")}</> : null}</p>
         {demoControls([["payment_detected", t("terminal.demoSimulateSeen")], ["confirmed", t("terminal.demoSimulateConfirmed")], ["expired", t("terminal.demoSimulateExpired")]])}
         {error ? <p role="alert" className="text-red-700">{error}</p> : null}
-        <button onClick={cancel} disabled={busy || Boolean(remaining)} aria-describedby={remaining ? "terminal-cancel-partial" : undefined} className="min-h-12 w-full rounded-full border border-stroke px-6 disabled:opacity-50">{t("terminal.cancel")}</button>
+        <button onClick={cancel} disabled={busy || Boolean(remaining)} aria-describedby={remaining ? "terminal-cancel-partial" : undefined} className="min-h-12 w-full rounded-xl border border-stroke px-6 disabled:opacity-50">{t("terminal.cancel")}</button>
         {remaining ? <p id="terminal-cancel-partial" className="text-sm text-ink-soft">{t("terminal.cancelPartial")}</p> : null}
       </div>
     </main>;
@@ -317,7 +317,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
       </div>
       <label className="grid gap-1 text-sm">{t("terminal.note")}<input value={note} maxLength={200} onChange={event => { setNote(event.target.value); attempt.current = null; }} className="min-h-11 rounded-xl border border-stroke bg-white px-3 text-base" placeholder={t("terminal.notePlaceholder")} /></label>
       {error ? <p role="alert" className="text-red-700">{error}</p> : null}
-      <button onClick={charge} disabled={busy || !terminal} className="min-h-16 rounded-full bg-ink text-xl font-semibold text-cream disabled:opacity-60">{busy ? t("terminal.creating") : t("terminal.charge")}</button>
+      <button onClick={charge} disabled={busy || !terminal} className="min-h-16 rounded-xl bg-ink text-xl font-semibold text-cream disabled:opacity-60">{busy ? t("terminal.creating") : t("terminal.charge")}</button>
       {currency !== "XMR" ? <p className="text-center text-xs text-ink-soft">{t("terminal.conversionNote", { currency })}</p> : null}
       <LanguageSwitcher className="mx-auto text-ink-soft" />
     </div>

@@ -34,7 +34,7 @@ export default async function PaymentLinkPage({
     <p>{t("paymentLink.directToWallet", { target: link.confirmation_target })}</p>
     {link.auto_create_invoice ? <AutomaticPaymentLink token={token} actionUrl={link.action_url} /> : null}
     <div className={link.auto_create_invoice ? "automatic-review" : undefined}>
-    <form method="post" action={link.action_url}><button className="min-h-11 rounded-full bg-ink px-6 py-3 text-cream">{t("paymentLink.create")}</button></form>
+    <form method="post" action={link.action_url}><button className="min-h-11 rounded-xl bg-ink px-6 py-3 text-cream">{t("paymentLink.create")}</button></form>
     <p className="text-sm text-ink-soft">{t("paymentLink.separateInvoicesDelivery")}</p>
     </div></>}
   </main>;

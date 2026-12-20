@@ -25,7 +25,7 @@ img {
 :where([role="dialog"], .simulated-checkout-preview, .home-page) :is(a, button, input, textarea, select, summary):focus-visible {
   outline: 2px solid #101217 !important;
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px #f8f2e9 !important;
+  box-shadow: 0 0 0 3px #ffffff !important;
 }
 
 :is([role="dialog"], .simulated-checkout-preview, [aria-labelledby="invoice-panel-title"], .invoice-lookup) :is(input, textarea, select) {
@@ -72,11 +72,11 @@ main {
   padding: 0.75rem 1.25rem;
   border-radius: 0.75rem;
   background: #101217;
-  color: #f8f2e9;
+  color: #ffffff;
 }
 .skip-link:focus {
   transform: translateY(0);
-  outline: 2px solid #f8f2e9;
+  outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 pre:focus-visible {

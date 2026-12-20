@@ -6,7 +6,7 @@ const assertBranded = async (page,label) => {
   await page.locator('.site-header .brand-logo').waitFor();
   await page.locator('.site-footer').waitFor();
   const background = await page.evaluate(()=>{const style=getComputedStyle(document.body);return style.backgroundImage+' '+style.backgroundColor});
-  assert.match(background,/gradient|rgb\(248, 242, 233\)/,label+' background');
+  assert.match(background,/rgb\(255, 255, 255\)/,label+' background');
 };
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });

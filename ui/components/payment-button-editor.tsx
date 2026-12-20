@@ -67,7 +67,7 @@ export default function PaymentButtonEditor({ url, initialText, previewHref, aut
     <ButtonDesignFields design={design} />
     <div className={`grid min-w-0 justify-items-start gap-3 rounded-xl border border-stroke p-4 ${preview.theme === "dark" ? "bg-white/50" : "bg-ink"}`}>
       <p className={`text-sm ${preview.theme === "dark" ? "text-ink-soft" : "text-cream"}`}>{t("paymentLinks.buttonPreview")}</p>
-      <a href={previewHref} className="inline-block max-w-full rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay">
+      <a href={previewHref} className="inline-block max-w-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-clay">
         <ButtonImage url={url} options={preview} />
       </a>
       <p className={`text-sm ${preview.theme === "dark" ? "text-ink-soft" : "text-cream"}`}>{autoCreate ? t("paymentLinks.autoCreates") : t("paymentLinks.opensReview")}</p>

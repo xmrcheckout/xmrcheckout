@@ -157,13 +157,13 @@ docker compose up --build -d`}</code>
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
                 href="/faq#operations"
               >
                 {t("guides.selfHost.opsFaq")}
               </Link>
               <Link
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
                 href="/tour"
               >
                 {t("guides.selfHost.exploreDemo")}

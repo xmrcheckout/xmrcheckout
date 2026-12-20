@@ -43,13 +43,13 @@ export default function CopyCodeBlock({
         {children}
       </pre>
       <button
-        className="absolute right-3 top-3 inline-flex min-h-11 items-center justify-center rounded-full border border-cream/25 bg-ink/80 px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-cream transition hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+        className="absolute right-3 top-3 inline-flex min-h-11 items-center justify-center rounded-xl border border-cream/25 bg-ink/80 px-3 py-1.5 text-sm font-semibold text-cream transition hover:bg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
         type="button"
         onClick={handleCopy}
       >
         {copied ? t("common.copied") : t("common.copyCode")}
       </button>
-      <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/80 px-2 py-1 text-[0.62rem] font-semibold uppercase tracking-[0.06em] text-cream/70 sm:hidden">
+      <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/80 px-2 py-1 text-xs font-semibold text-cream/70 sm:hidden">
         {t("common.scrollForMore")}
       </span>
     </div>

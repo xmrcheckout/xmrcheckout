@@ -10,7 +10,7 @@ import { useI18n } from "./i18n-provider";
 type InvoiceTransactionsDialogProps = { invoiceId: string; onClose: () => void };
 const helpClass = "text-xs leading-relaxed text-ink-soft";
 const secondaryButton =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-stroke bg-white/60 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-stroke bg-white/60 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
 
 export default function InvoiceTransactionsDialog({ invoiceId, onClose }: InvoiceTransactionsDialogProps) {
   const { t } = useI18n();

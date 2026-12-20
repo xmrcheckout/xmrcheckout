@@ -127,7 +127,7 @@ export default function CustomerAmountForm({
         </p>
         <p>{t("paymentLink.customerFiatNote")}</p>
         <p>{t("paymentLink.directToWallet", { target: link.confirmation_target })}</p>
-        <button className="min-h-11 justify-self-start rounded-full bg-ink px-6 py-3 text-cream">
+        <button className="min-h-11 justify-self-start rounded-xl bg-ink px-6 py-3 text-cream">
           {t("paymentLink.create")}
         </button>
       </form>

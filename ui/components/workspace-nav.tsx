@@ -53,7 +53,7 @@ export default function WorkspaceNav({
               aria-current={isActive ? "page" : undefined}
               className={`group flex min-w-0 items-center rounded-xl border px-3 py-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 ${
                 isActive
-                  ? "border-ink bg-ink text-cream shadow-[0_8px_18px_rgba(16,18,23,0.14)]"
+                  ? "border-ink bg-ink text-cream"
                   : "border-stroke bg-cream/60 text-ink hover:border-ink/40 hover:bg-white/80"
               }`}
               href={item.href}

@@ -104,7 +104,7 @@ export default function WebhookSection({
         </div>
         <div className="grid min-w-0 gap-2">
           <label
-            className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft"
+            className="text-sm font-semibold text-ink-soft"
             htmlFor="default_url"
           >
             {t("webhooks.defaultUrl")}
@@ -165,7 +165,7 @@ export default function WebhookSection({
         <div className="flex justify-end">
           <PendingSubmitButton
             pendingLabel={t("common.saving")}
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-[0_8px_18px_rgba(16,18,23,0.14)] transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
           >
             {t("webhooks.save")}
           </PendingSubmitButton>
@@ -211,7 +211,7 @@ export default function WebhookSection({
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                    <p className="text-xs font-semibold text-ink-soft">
                       {t("webhooks.webhook")}
                     </p>
                     <StatusBadge
@@ -225,7 +225,7 @@ export default function WebhookSection({
                   <div className="mt-4 grid gap-3">
                     {hook.events.map((event) => (
                       <div key={event} className="grid gap-1">
-                        <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                        <span className="text-xs font-semibold text-ink-soft">
                           {event}
                         </span>
                         <code className="break-all rounded-lg bg-ink/10 px-3 py-2 text-sm text-ink">

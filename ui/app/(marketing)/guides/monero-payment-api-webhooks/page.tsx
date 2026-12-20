@@ -147,13 +147,13 @@ export default async function ApiWebhookGuidePage() {
             </ul>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-ink px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ink bg-ink px-4 py-2 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
                 href="/docs"
               >
                 {t("guides.api.openApi")}
               </Link>
               <Link
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
                 href="/docs/integrations"
               >
                 {t("guides.api.recipes")}

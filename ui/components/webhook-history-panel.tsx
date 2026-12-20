@@ -124,7 +124,7 @@ export default function WebhookHistoryPanel({
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                    <p className="text-xs font-semibold text-ink-soft">
                       {delivery.event}
                     </p>
                     <p className="mt-2 break-all text-sm font-semibold text-ink">
@@ -157,7 +157,7 @@ export default function WebhookHistoryPanel({
                           value={delivery.id}
                         />
                         <button
-                          className="inline-flex items-center justify-center rounded-full border border-stroke bg-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+                          className="inline-flex items-center justify-center rounded-xl border border-stroke bg-white/60 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
                           type="submit"
                         >
                           {t("webhooks.history.redeliver")}
@@ -168,13 +168,13 @@ export default function WebhookHistoryPanel({
                 </div>
                 {hasInvoiceDetails ? (
                   <details className="mt-3 rounded-lg border border-stroke bg-white/70 px-3 py-2">
-                    <summary className="cursor-pointer text-xs font-semibold uppercase tracking-[0.06em] text-ink">
+                    <summary className="cursor-pointer text-sm font-semibold text-ink">
                       {t("webhooks.history.viewInvoiceDetails")}
                     </summary>
                     <div className="mt-3 grid gap-2 text-xs text-ink-soft">
                       {delivery.invoice_id ? (
                         <div>
-                          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                          <p className="text-xs font-semibold text-ink-soft">
                             {t("webhooks.history.invoiceId")}
                           </p>
                           <p className="mt-1 break-all text-xs text-ink">
@@ -184,7 +184,7 @@ export default function WebhookHistoryPanel({
                       ) : null}
                       {delivery.invoice_address ? (
                         <div>
-                          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                          <p className="text-xs font-semibold text-ink-soft">
                             {t("webhooks.history.subaddress")}
                           </p>
                           <p className="mt-1 break-all text-xs text-ink">
@@ -194,7 +194,7 @@ export default function WebhookHistoryPanel({
                       ) : null}
                       {delivery.invoice_subaddress_index !== null ? (
                         <div>
-                          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                          <p className="text-xs font-semibold text-ink-soft">
                             {t("webhooks.history.subaddressIndex")}
                           </p>
                           <p className="mt-1 text-xs text-ink">
@@ -204,7 +204,7 @@ export default function WebhookHistoryPanel({
                       ) : null}
                       {delivery.invoice_amount_xmr ? (
                         <div>
-                          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                          <p className="text-xs font-semibold text-ink-soft">
                             {t("webhooks.history.amount")}
                           </p>
                           <p className="mt-1 text-xs text-ink">
@@ -214,7 +214,7 @@ export default function WebhookHistoryPanel({
                       ) : null}
                       {delivery.invoice_status ? (
                         <div>
-                          <p className="text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                          <p className="text-xs font-semibold text-ink-soft">
                             {t("webhooks.history.status")}
                           </p>
                           <p className="mt-1 text-xs text-ink">

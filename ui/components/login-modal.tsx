@@ -71,10 +71,6 @@ export default function LoginModal() {
       <div className="flex items-start justify-between gap-3 border-b border-cream/20 bg-ink px-4 py-4 text-cream sm:px-5">
         <div>
           <p className="flex items-center gap-2 text-xs font-semibold text-cream/70">
-            <span
-              className="h-2 w-2 rounded-full bg-monero"
-              aria-hidden="true"
-            />
             {t("login.walletConnection")}
           </p>
           <h3
@@ -86,7 +82,7 @@ export default function LoginModal() {
           <p className="mt-1 text-xs text-cream/80">{t("login.returning")}</p>
         </div>
         <button
-          className="min-h-11 min-w-11 shrink-0 rounded-full border border-cream/30 bg-cream/10 px-2.5 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.06em] text-cream transition hover:bg-cream/20"
+          className="min-h-11 min-w-11 shrink-0 rounded-xl border border-cream/30 bg-cream/10 px-2.5 py-1 text-sm font-semibold text-cream transition hover:bg-cream/20"
           type="button"
           onClick={closeModal}
           aria-label={t("login.closeModal")}

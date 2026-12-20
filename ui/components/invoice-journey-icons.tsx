@@ -37,7 +37,7 @@ type JourneyIconProps = {
   line?: string;
 };
 
-export function JourneyIcon({ name, x, y, size, tint = "#d9c4a5", line = "#101217" }: JourneyIconProps) {
+export function JourneyIcon({ name, x, y, size, tint = "#e4e4e7", line = "#101217" }: JourneyIconProps) {
   return (
     <svg x={x} y={y} width={size} height={size} viewBox="0 0 256 256" aria-hidden="true">
       <path d={icons[name].tint} fill={tint} />
@@ -51,7 +51,7 @@ type MoneroCoinProps = { cx: number; cy: number; r: number; className: string };
 export function MoneroCoin({ cx, cy, r, className }: MoneroCoinProps) {
   return (
     <g className={className} aria-hidden="true">
-      <circle cx={cx} cy={cy} r={r + 1.5} fill="#fffaf2" />
+      <circle cx={cx} cy={cy} r={r + 1.5} fill="#fafafa" />
       <svg x={cx - r} y={cy - r} width={r * 2} height={r * 2} viewBox="0 0 3756.09 3756.49">
         {moneroPaths.map((path) => (
           <path key={path.fill} d={path.d} fill={path.fill} transform="translate(-371.96 -371.75)" />

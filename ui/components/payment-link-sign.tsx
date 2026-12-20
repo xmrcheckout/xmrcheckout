@@ -20,7 +20,7 @@ export function SignQrCode({ url, className = "w-64 sm:w-80" }: { url: string; c
 
 export function PrintSignButton() {
   const { t } = useI18n();
-  return <button type="button" onClick={() => window.print()} className="min-h-11 rounded-full bg-ink px-5 py-2 text-cream">{t("paymentLinks.printSign")}</button>;
+  return <button type="button" onClick={() => window.print()} className="min-h-11 rounded-xl bg-ink px-5 py-2 text-cream">{t("paymentLinks.printSign")}</button>;
 }
 
 type PaperSize = "full" | "half" | "card";

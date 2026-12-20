@@ -16,12 +16,12 @@ const inputClass = "mt-1 w-full rounded-xl border border-stroke bg-white px-4 py
 function Buttons({ existing, enabled }: { existing: boolean; enabled: boolean }) {
   const { t } = useI18n();
   const { pending } = useFormStatus();
-  return <div className="flex flex-wrap gap-3"><button disabled={pending} className="min-h-11 rounded-full bg-ink px-5 py-2 text-cream disabled:opacity-60">{pending ? t("common.saving") : t("paymentLinks.editor.save")}</button>{existing ? <button disabled={pending} formNoValidate name="mode" value={enabled ? "disable" : "enable"} className="min-h-11 rounded-full border border-stroke px-5 py-2">{enabled ? t("paymentLinks.editor.disable") : t("paymentLinks.editor.enable")}</button> : null}</div>;
+  return <div className="flex flex-wrap gap-3"><button disabled={pending} className="min-h-11 rounded-xl bg-ink px-5 py-2 text-cream disabled:opacity-60">{pending ? t("common.saving") : t("paymentLinks.editor.save")}</button>{existing ? <button disabled={pending} formNoValidate name="mode" value={enabled ? "disable" : "enable"} className="min-h-11 rounded-xl border border-stroke px-5 py-2">{enabled ? t("paymentLinks.editor.disable") : t("paymentLinks.editor.enable")}</button> : null}</div>;
 }
 function DeleteSubmit() {
   const { t } = useI18n();
   const { pending } = useFormStatus();
-  return <button disabled={pending} className="min-h-11 rounded-full bg-red-700 px-5 py-2 font-semibold text-white disabled:opacity-60">{pending ? t("paymentLinks.editor.deleting") : t("paymentLinks.editor.deletePermanently")}</button>;
+  return <button disabled={pending} className="min-h-11 rounded-xl bg-red-700 px-5 py-2 font-semibold text-white disabled:opacity-60">{pending ? t("paymentLinks.editor.deleting") : t("paymentLinks.editor.deletePermanently")}</button>;
 }
 // Deletion cannot be undone, so it is offered only for disabled links and needs a second confirmation.
 function DeletePaymentLink({ id, mode }: { id: string; mode: "live" | "tour" }) {
@@ -40,8 +40,8 @@ function DeletePaymentLink({ id, mode }: { id: string; mode: "live" | "tour" }) 
     {confirming ? <form action={action} className="grid gap-3">
       <input type="hidden" name="id" value={id} />
       <p ref={warning} tabIndex={-1} className="border-l-2 border-red-700 px-4 py-3 text-sm focus:outline-none">{t("paymentLinks.editor.deleteWarning")}</p>
-      <div className="flex flex-wrap gap-3"><DeleteSubmit /><button type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-full border border-stroke px-5 py-2">{t("common.cancel")}</button></div>
-    </form> : <p><button ref={opener} type="button" onClick={() => setConfirming(true)} className="min-h-11 rounded-full border border-red-700 px-5 py-2 text-red-700">{t("paymentLinks.editor.delete")}</button></p>}
+      <div className="flex flex-wrap gap-3"><DeleteSubmit /><button type="button" onClick={() => setConfirming(false)} className="min-h-11 rounded-xl border border-stroke px-5 py-2">{t("common.cancel")}</button></div>
+    </form> : <p><button ref={opener} type="button" onClick={() => setConfirming(true)} className="min-h-11 rounded-xl border border-red-700 px-5 py-2 text-red-700">{t("paymentLinks.editor.delete")}</button></p>}
     <p role="status" className={state.error ? "text-red-700" : "text-ink"}>{state.error || state.success}</p>
   </div>;
 }

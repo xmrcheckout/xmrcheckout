@@ -80,7 +80,7 @@ export default function BtcpayCheckoutStyleSection({
       ) : null}
       <div className="flex justify-end">
         <button
-          className="inline-flex items-center justify-center rounded-full border border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+          className="inline-flex items-center justify-center rounded-xl border border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
           type="submit"
         >
           {t("settings.savePreference")}

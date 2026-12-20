@@ -262,14 +262,14 @@ export default function BtcpayClassicCheckout({
 
         <div className="grid gap-3 border-t border-stroke bg-sand/50 px-6 py-5">
           <a
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
             href={`/i/${encodeURIComponent(invoiceId)}/receipt`}
           >
             {t("checkout.viewReceipt")}
           </a>
           {redirectUrl ? (
             <a
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
               href={redirectUrl}
               target="_top"
               rel="noreferrer"
@@ -303,7 +303,7 @@ export default function BtcpayClassicCheckout({
           </p>
           {canSendPayment ? (
             <CopyIconButton
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-cream/25 bg-cream/10 text-cream transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cream/25 bg-cream/10 text-cream transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
               value={formattedRequestedAmount}
               label={isPartiallyPaid ? t("pay.copyRemaining") : t("pay.copyExact")}
             />
@@ -321,7 +321,7 @@ export default function BtcpayClassicCheckout({
       {canSendPayment ? (
         <div className="border-t border-stroke bg-sand/50 px-6 py-5">
           <a
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
             href={uri}
           >
             {t("pay.openWallet")}
@@ -389,7 +389,7 @@ export default function BtcpayClassicCheckout({
         )}
         {(status === "expired" || status === "invalid") && redirectUrl ? (
           <a
-            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 w-full"
+            className="mt-4 inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/30 hover:bg-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 w-full"
             href={redirectUrl}
             target="_top"
             rel="noreferrer"

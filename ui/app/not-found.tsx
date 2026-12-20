@@ -26,7 +26,7 @@ export default async function NotFound() {
             title={t("error.notFoundTitle")}
             description={t("error.notFoundDescription")}
           />
-          <Link className="mt-6 inline-flex min-h-11 items-center rounded-full bg-ink px-5 py-2.5 text-cream" href="/">
+          <Link className="mt-6 inline-flex min-h-11 items-center rounded-xl bg-ink px-5 py-2.5 text-cream" href="/">
             {t("common.returnHome")}
           </Link>
         </main>

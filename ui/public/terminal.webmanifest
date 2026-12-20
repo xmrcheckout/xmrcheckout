@@ -4,7 +4,7 @@
   "start_url": "/terminal",
   "scope": "/terminal",
   "display": "standalone",
-  "background_color": "#f8f2e9",
-  "theme_color": "#f8f2e9",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [{ "src": "/logo.png", "sizes": "1024x1024", "type": "image/png" }]
 }

@@ -17,7 +17,7 @@ export default function PageError({ checkout = false }: { checkout?: boolean }) 
         description={t(checkout ? "error.checkoutDescription" : "error.description")}
       />
       <div className="mt-6 flex flex-wrap items-center gap-4">
-        <button className="min-h-11 rounded-full bg-ink px-5 py-2.5 text-cream" onClick={() => window.location.reload()}>
+        <button className="min-h-11 rounded-xl bg-ink px-5 py-2.5 text-cream" onClick={() => window.location.reload()}>
           {t("error.tryAgain")}
         </button>
         {checkout ? null : (

@@ -82,7 +82,7 @@ export default function DefaultQrLogoSection({
       <form className="grid gap-4" action={formAction}>
         <div className="grid gap-2">
           <label
-            className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft"
+            className="text-sm font-semibold text-ink-soft"
             htmlFor="default_qr_logo"
           >
             {t("settings.logoMode")}
@@ -112,7 +112,7 @@ export default function DefaultQrLogoSection({
         {logo === "custom" ? (
           <div className="grid gap-2">
             <label
-              className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft"
+              className="text-sm font-semibold text-ink-soft"
               htmlFor="default_qr_logo_file"
             >
               {t("settings.customLogoImage")}
@@ -129,7 +129,7 @@ export default function DefaultQrLogoSection({
             </p>
             {logoDataUrl ? (
               <button
-                className="inline-flex w-fit items-center justify-center rounded-full border border-stroke bg-white/60 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+                className="inline-flex w-fit items-center justify-center rounded-xl border border-stroke bg-white/60 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
                 type="button"
                 onClick={() => setLogoDataUrl(null)}
               >
@@ -174,7 +174,7 @@ export default function DefaultQrLogoSection({
         ) : null}
         <div className="flex justify-end">
           <button
-            className="inline-flex items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-[0_8px_18px_rgba(16,18,23,0.14)] transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
             type="submit"
           >
             {t("settings.saveQrLogo")}

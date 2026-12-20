@@ -322,15 +322,15 @@ function CreateInvoiceModal({
   };
 
   const labelClass =
-    "text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft";
+    "text-sm font-semibold text-ink-soft";
   const inputClass =
     "w-full min-w-0 rounded-xl border border-stroke bg-white/80 px-4 py-3 text-sm text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] outline-none transition focus:border-ink/40 focus:ring-2 focus:ring-ink/10";
   const primaryButton =
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-[0_8px_18px_rgba(16,18,23,0.14)] transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
   const secondaryButton =
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-stroke bg-white/60 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-stroke bg-white/60 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
   const smallSecondaryButton =
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-stroke bg-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-stroke bg-white/60 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
 
   const createDisabled =
     !amount || Number(amount) <= 0 ||
@@ -344,14 +344,14 @@ function CreateInvoiceModal({
       ariaLabelledBy="create-invoice-title"
       initialFocusSelector="#wizard_amount_mode"
       onClose={onClose}
-      panelClassName="max-h-[calc(100dvh-0.75rem)] max-w-3xl rounded-t-[1.2rem] bg-cream sm:max-h-[85vh] sm:rounded-surface"
+      panelClassName="max-h-[calc(100dvh-0.75rem)] max-w-3xl rounded-t-surface bg-cream sm:max-h-[85vh] sm:rounded-surface"
     >
         <span className="sr-only" role="status" aria-live="polite">
           {copiedPublicInvoiceUrl ? t("dashboard.invoices.linkCopied") : state.invoiceId ? t("dashboard.invoices.created") : ""}
         </span>
         <div className="flex flex-wrap items-start justify-between gap-4 border-b border-stroke px-5 py-5 sm:px-7 sm:py-6">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+            <p className="text-xs font-semibold text-ink-soft">
               {t("dashboard.invoices.createInvoice")}
             </p>
             <h2
@@ -386,7 +386,7 @@ function CreateInvoiceModal({
             <div className="grid gap-4">
               {publicInvoiceUrl ? (
                 <div className="rounded-2xl border border-stroke bg-cream/70 p-5 shadow-soft">
-                  <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                  <p className="text-xs font-semibold text-ink-soft">
                     {t("dashboard.invoices.created")}
                   </p>
                   <p className="mt-3 text-sm text-ink">
@@ -1190,15 +1190,15 @@ export default function InvoicePanel({
   }, [archiveState, mode, router]);
 
   const labelClass =
-    "text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft";
+    "text-sm font-semibold text-ink-soft";
   const inputClass =
     "w-full min-w-0 rounded-xl border border-stroke bg-white/80 px-4 py-3 text-sm text-ink shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] outline-none transition focus:border-ink/40 focus:ring-2 focus:ring-ink/10";
   const primaryButton =
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-[0_8px_18px_rgba(16,18,23,0.14)] transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
   const secondaryButton =
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-stroke bg-white/60 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-stroke bg-white/60 px-5 py-2.5 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
   const smallSecondaryButton =
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-stroke bg-white/60 px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-stroke bg-white/60 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70";
 
   const sortHref = (key: string) => {
     const nextOrder = sort === key && order === "asc" ? "desc" : "asc";
@@ -1228,7 +1228,6 @@ export default function InvoicePanel({
       <header className="flex flex-wrap items-end justify-between gap-5 border-b border-stroke pb-6">
         <div className="min-w-0 max-w-2xl">
           <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <span className="h-2 w-2 rounded-full bg-clay" aria-hidden="true" />
             {t("dashboard.invoices.invoices")}
           </p>
           <h1
@@ -1336,9 +1335,9 @@ export default function InvoicePanel({
           {invoiceStatusOptions(t).map((option) => (
             <Link
               key={option.value}
-              className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.06em] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 ${
                 statusFilter === option.value
-                  ? "border-ink bg-ink text-cream shadow-[0_6px_14px_rgba(16,18,23,0.12)]"
+                  ? "border-ink bg-ink text-cream"
                   : "border-stroke bg-white/60 text-ink hover:border-ink/40 hover:bg-white"
               }`}
               href={buildInvoicesHref({ status: option.value })}
@@ -1597,7 +1596,7 @@ export default function InvoicePanel({
                               {t("dashboard.invoices.archiveInvoice")}
                             </button>
                           ) : !invoice.archived_at ? (
-                            <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+                            <p className="text-xs font-semibold text-ink-soft">
                               {t("dashboard.invoices.cannotArchive", { status: invoiceStatusName(invoice.status, t) })}
                             </p>
                           ) : null}
@@ -1923,7 +1922,7 @@ export default function InvoicePanel({
                         {t("dashboard.invoices.previous")}
                       </Link>
                     ) : null}
-                    <span className="px-2 text-xs font-semibold uppercase tracking-[0.06em] text-ink-soft">
+                    <span className="px-2 text-xs font-semibold text-ink-soft">
                       {t("dashboard.invoices.pageOf", { page, total: totalPages })}
                     </span>
                     {page < totalPages ? (
@@ -1960,7 +1959,7 @@ export default function InvoicePanel({
         >
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft">
+              <p className="text-xs font-semibold text-ink-soft">
                 {t("dashboard.invoices.archiveInvoice")}
               </p>
               <h2

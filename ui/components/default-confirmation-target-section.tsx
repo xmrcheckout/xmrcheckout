@@ -54,7 +54,7 @@ export default function DefaultConfirmationTargetSection({
       >
         <div className="grid gap-2">
           <label
-            className="text-xs font-semibold uppercase tracking-[0.08em] text-ink-soft"
+            className="text-sm font-semibold text-ink-soft"
             htmlFor="default_confirmation_target"
           >
             {t("settings.confirmationTarget")}
@@ -74,7 +74,7 @@ export default function DefaultConfirmationTargetSection({
         </div>
         <div className="flex items-end justify-end">
           <PendingSubmitButton
-            className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-6 py-3 text-sm font-semibold text-cream shadow-[0_8px_18px_rgba(16,18,23,0.14)] transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-cream transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 disabled:opacity-60"
             pendingLabel={t("common.saving")}
           >
             {t("settings.saveConfirmationTarget")}

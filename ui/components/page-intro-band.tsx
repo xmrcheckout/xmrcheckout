@@ -23,7 +23,6 @@ export default function PageIntroBand({
       aria-labelledby={as === "h1" ? id : undefined}
     >
       <p className="flex items-center gap-2 text-sm font-semibold text-ink-soft">
-        <span className="h-2 w-2 rounded-full bg-clay" aria-hidden="true" />
         {eyebrow}
       </p>
       <Title

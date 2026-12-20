@@ -27,11 +27,11 @@ type FaqItem = {
   category: FaqCategory;
 };
 
-const faqGroups: Array<{ id: FaqCategory; accentClass: string }> = [
-  { id: "custody", accentClass: "bg-clay" },
-  { id: "selling", accentClass: "bg-monero" },
-  { id: "operations", accentClass: "bg-sage" },
-  { id: "comparisons", accentClass: "bg-ink" },
+const faqGroups: Array<{ id: FaqCategory }> = [
+  { id: "custody" },
+  { id: "selling" },
+  { id: "operations" },
+  { id: "comparisons" },
 ];
 
 const linkClass = "underline underline-offset-4";
@@ -121,7 +121,7 @@ function FaqCard({ item }: { item: FaqItem }) {
         <span className="flex items-start justify-between gap-4">
           <span>{item.question}</span>
           <span
-            className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-stroke bg-cream text-sm text-ink-soft transition group-open:rotate-45"
+            className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl border border-stroke bg-cream text-sm text-ink-soft transition group-open:rotate-45"
             aria-hidden="true"
           >
             +
@@ -196,10 +196,6 @@ export default async function FaqPage() {
                 <header className="flex flex-wrap items-end justify-between gap-4 border-b border-stroke pb-4">
                   <div>
                     <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                      <span
-                        className={`h-2.5 w-2.5 rounded-full ${group.accentClass}`}
-                        aria-hidden="true"
-                      />
                       {t("faq.questions")}
                     </p>
                     <h2

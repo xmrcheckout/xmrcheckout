@@ -53,7 +53,7 @@ export async function TerminalsView({ terminals, currencies, addressStatus, sele
   const tour = mode === "tour";
   const demoNote = tour ? <div className="grid justify-items-start gap-3 border-l-2 border-clay bg-clay/5 px-4 py-3 text-sm text-ink-soft">
     <p>{t("terminals.demoNote")}</p>
-    <Link className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-ink px-4 py-2 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2" href="/terminal/demo">{t("terminals.demoTill")}</Link>
+    <Link className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ink bg-ink px-4 py-2 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2" href="/terminal/demo">{t("terminals.demoTill")}</Link>
   </div> : null;
   const selected = selectedId ? terminals.find(terminal => terminal.id === selectedId) : undefined;
   if (selected) return <section className="grid min-w-0 gap-6">
@@ -82,7 +82,7 @@ export async function TerminalsView({ terminals, currencies, addressStatus, sele
     {deleted && !selectedId ? <p role="status" className="border-l-2 border-clay bg-clay/5 px-4 py-3 text-sm">{t("dashboard.terminalActions.deleted")}</p> : null}
 
     <details className="rounded-2xl open:border open:border-stroke open:p-5">
-      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded-full bg-ink px-5 py-2 font-semibold text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">{t("terminals.create")}</summary>
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center justify-center rounded-xl bg-ink px-5 py-2 font-semibold text-cream focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">{t("terminals.create")}</summary>
       <div className="mt-5"><TerminalEditor currencies={currencies} mode={mode} /></div>
     </details>
 
@@ -90,7 +90,7 @@ export async function TerminalsView({ terminals, currencies, addressStatus, sele
       <h2 id="terminals-list-title" className="font-sans text-xl font-semibold">{t("terminals.yourTerminals")}</h2>
       {terminals.length === 0 ? <p>{t("terminals.none")}</p> : <table className="block w-full min-w-0 text-left sm:table">
         <thead className="sr-only sm:not-sr-only sm:table-header-group">
-          <tr className="border-b border-stroke text-xs uppercase tracking-[0.06em] text-ink-soft">
+          <tr className="border-b border-stroke text-xs uppercase tracking-[0.06em] text-ink-soft break-normal">
             <th scope="col" className="sm:px-3 sm:py-2">{t("terminals.colName")}</th>
             <th scope="col" className="sm:px-3 sm:py-2">{t("terminals.colSettings")}</th>
             <th scope="col" className="sm:px-3 sm:py-2">{t("terminals.colStatus")}</th>
@@ -107,7 +107,7 @@ export async function TerminalsView({ terminals, currencies, addressStatus, sele
             <td data-label={t("terminals.colStatus")} className={`${cell} whitespace-nowrap`}>{statusBadge(terminal, t)}</td>
             <td data-label={t("terminals.colLastUsed")} className={`${cell} text-sm`}>{lastUsed(terminal, t)}</td>
             <td className="block whitespace-nowrap pt-2 sm:table-cell sm:px-3 sm:py-3 sm:text-right sm:align-middle">
-              <Link className="inline-flex min-h-11 items-center rounded-full border border-stroke px-4 py-2 text-sm font-semibold transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50" href={detailHref(mode, terminal.id)} aria-label={t("terminals.manageLabel", { name: terminal.name })}>{t("terminals.manage")}</Link>
+              <Link className="inline-flex min-h-11 items-center rounded-xl border border-stroke px-4 py-2 text-sm font-semibold transition hover:border-ink/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50" href={detailHref(mode, terminal.id)} aria-label={t("terminals.manageLabel", { name: terminal.name })}>{t("terminals.manage")}</Link>
             </td>
           </tr>)}
         </tbody>

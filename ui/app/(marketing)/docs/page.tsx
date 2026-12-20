@@ -839,7 +839,7 @@ export default async function DocsPage() {
 
         <div className="mt-5 flex flex-wrap items-center gap-3">
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-full border border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ink bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
             href="/docs/integrations"
           >
             {t("docs.recipes")}
@@ -889,10 +889,6 @@ export default async function DocsPage() {
           <header className="flex flex-wrap items-end justify-between gap-4 px-5 py-5 sm:px-6">
             <div>
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <span
-                  className="h-2.5 w-2.5 rounded-full bg-clay"
-                  aria-hidden="true"
-                />
                 {t("docs.startHere")}
               </p>
               <h2
@@ -936,13 +932,13 @@ export default async function DocsPage() {
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-3">
                 <Link
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
                   href="/docs/integrations"
                 >
                   {t("docs.seeRecipes")}
                 </Link>
                 <a
-                  className="inline-flex min-h-11 items-center justify-center rounded-full border border-stroke bg-white/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
+                  className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
                   href={`${normalizedSiteUrl}/openapi.json`}
                   rel="noreferrer"
                   target="_blank"
@@ -1076,10 +1072,6 @@ Content-Type: application/json
         >
           <div className="px-5 py-6 sm:px-6 lg:py-7">
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              <span
-                className="h-2.5 w-2.5 rounded-full bg-sage"
-                aria-hidden="true"
-              />
               {t("docs.optionalInput")}
             </p>
             <h2
@@ -1120,10 +1112,6 @@ Content-Type: application/json
         >
           <header className="border-b border-stroke pb-5 sm:col-span-2 lg:col-span-3">
             <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-              <span
-                className="h-2.5 w-2.5 rounded-full bg-clay"
-                aria-hidden="true"
-              />
               {t("docs.systemModel")}
             </p>
             <h2 className="mt-1 font-sans text-2xl font-semibold">
@@ -1133,7 +1121,7 @@ Content-Type: application/json
               {t("docs.conceptsBody")}
             </p>
           </header>
-          <div className="rounded-surface border border-stroke border-t-4 border-t-clay bg-white/70 p-6 shadow-soft">
+          <div className="rounded-surface border border-stroke bg-white/70 p-6 shadow-soft">
             <h3 className="mb-2 font-sans font-semibold text-xl">
               {t("docs.principles")}
             </h3>
@@ -1146,7 +1134,7 @@ Content-Type: application/json
               <li>{t("docs.principle3")}</li>
             </ul>
           </div>
-          <div className="rounded-surface border border-stroke border-t-4 border-t-sage bg-white/70 p-6 shadow-soft">
+          <div className="rounded-surface border border-stroke bg-white/70 p-6 shadow-soft">
             <h3 className="mb-2 font-sans font-semibold text-xl">
               {t("docs.subaddressTitle")}
             </h3>
@@ -1159,7 +1147,7 @@ Content-Type: application/json
               <li>{t("docs.subaddress4")}</li>
             </ul>
           </div>
-          <div className="rounded-surface border border-stroke border-t-4 border-t-monero bg-white/70 p-6 shadow-soft">
+          <div className="rounded-surface border border-stroke bg-white/70 p-6 shadow-soft">
             <h3 className="mb-2 font-sans font-semibold text-xl">
               {t("docs.lifecycle")}
             </h3>
@@ -1283,10 +1271,6 @@ Content-Type: application/json
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-stroke pb-5">
             <div className="max-w-[52rem]">
               <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-                <span
-                  className="h-2.5 w-2.5 rounded-full bg-sage"
-                  aria-hidden="true"
-                />
                 {t("docs.directory")}
               </p>
               <h2 className="mt-1 font-sans font-semibold text-2xl">
@@ -1369,7 +1353,7 @@ Content-Type: application/json
                               </div>
                               {requirements ? (
                                 <details className="rounded-lg border border-ink/10 bg-white/70 px-3 py-2 text-sm text-ink-soft">
-                                  <summary className="cursor-pointer select-none text-xs font-semibold uppercase tracking-[0.08em] text-ink">
+                                  <summary className="cursor-pointer select-none text-sm font-semibold text-ink">
                                     {t("docs.requirements")}
                                   </summary>
                                   <div className="mt-2 grid gap-2">
@@ -1414,7 +1398,7 @@ Content-Type: application/json
               {t("docs.schema")}
             </span>
             <a
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-cream/25 bg-cream/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.08em] text-cream transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/60"
+              className="inline-flex min-h-11 items-center justify-center rounded-xl border border-cream/25 bg-cream/10 px-4 py-2 text-sm font-semibold text-cream transition hover:bg-cream/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/60"
               href={`${normalizedSiteUrl}/openapi.json`}
               rel="noreferrer"
               target="_blank"

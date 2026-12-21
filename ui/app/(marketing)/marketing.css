@@ -998,28 +998,11 @@ summary:focus-visible {
   max-width: 20ch;
 }
 
-.home-process ol {
-  display: grid;
-  gap: 0.8rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
+/* The checkout steps: a numbered version of .home-facts. */
 .home-process li {
-  position: relative;
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr);
-  gap: 1rem;
-  border: 1px solid rgba(16, 18, 23, 0.12);
-  border-radius: var(--radius-surface);
-  background: rgba(255, 255, 255, 0.64);
-  box-shadow: none;
-  padding: 1rem;
-}
-
-.home-process li::before {
-  display: none;
+  grid-template-columns: 2.2rem minmax(0, 1fr);
+  gap: 0.5rem;
 }
 
 .home-process li > span {
@@ -1027,6 +1010,7 @@ summary:focus-visible {
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
   font-size: 0.8rem;
   font-weight: 650;
+  line-height: 1.6;
 }
 
 .home-process h3,
@@ -1072,6 +1056,42 @@ summary:focus-visible {
   background: rgba(255, 255, 255, 0.64);
   box-shadow: none;
   padding: 1rem;
+}
+
+/* A section with copy on the left and a pair of phone screenshots (.home-shots) on the right. */
+.home-shots-section {
+  align-items: center;
+}
+
+/* Collapses with the margin under a .home-facts list. */
+.home-shots-section .home-actions {
+  margin-top: 1.4rem;
+}
+
+.home-facts {
+  display: grid;
+  gap: 0.9rem;
+  margin: 1.4rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-shots {
+  display: flex;
+  justify-content: flex-end;
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.home-shots img {
+  flex: 1 1 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 270px;
+  height: auto;
+  border: 1px solid rgba(16, 18, 23, 0.14);
+  border-radius: var(--radius-surface);
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(16, 18, 23, 0.06);
 }
 
 .home-integration {
@@ -1849,10 +1869,6 @@ summary:focus-visible {
   .console-qr {
     width: min(14rem, 100%);
     justify-self: center;
-  }
-
-  .home-process li {
-    grid-template-columns: 2.6rem minmax(0, 1fr);
   }
 
   .home-integration {

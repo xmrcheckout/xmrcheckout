@@ -1,5 +1,6 @@
 import { publicPageMetadata } from "../../lib/site-metadata";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
@@ -53,46 +54,130 @@ export default async function MarketingHomePage({
         <InvoiceJourney t={t} />
       </section>
 
-      <section className="home-process" aria-labelledby="home-process-title">
-        <div>
+      <section className="home-process home-shots-section" aria-labelledby="home-process-title">
+        <div className="home-wallet-copy">
           <p className="home-kicker">{t("home.processKicker")}</p>
           <h2 id="home-process-title">{t("home.processTitle")}</h2>
+          <ol className="home-facts">
+            <li><span>01</span><div><h3>{t("home.step1")}</h3><p>{t("home.step1Body")}</p></div></li>
+            <li><span>02</span><div><h3>{t("home.step2")}</h3><p>{t("home.step2Body")}</p></div></li>
+            <li><span>03</span><div><h3>{t("home.step3")}</h3><p>{t("home.step3Body")}</p></div></li>
+          </ol>
         </div>
-        <ol>
-          <li><span>01</span><div><h3>{t("home.step1")}</h3><p>{t("home.step1Body")}</p></div></li>
-          <li><span>02</span><div><h3>{t("home.step2")}</h3><p>{t("home.step2Body")}</p></div></li>
-          <li><span>03</span><div><h3>{t("home.step3")}</h3><p>{t("home.step3Body")}</p></div></li>
-        </ol>
+        {/* A sample invoice's buyer page (English only) with a fake address; retake with local/homepage_screenshots.cjs. */}
+        <div className="home-shots">
+          <Image
+            src="/home/checkout-payment.png"
+            alt={t("home.checkoutPaymentAlt")}
+            width={780}
+            height={1560}
+            sizes="(max-width: 720px) 44vw, 270px"
+          />
+          <Image
+            src="/home/checkout-qr.png"
+            alt={t("home.checkoutQrAlt")}
+            width={780}
+            height={1560}
+            sizes="(max-width: 720px) 44vw, 270px"
+          />
+        </div>
       </section>
 
-      <section className="home-wallet" aria-labelledby="home-terminal-title">
+      <section className="home-wallet home-shots-section" aria-labelledby="home-terminal-title">
         <div className="home-wallet-copy">
           <p className="home-kicker">{t("home.terminalKicker")}</p>
           <h2 id="home-terminal-title">{t("home.terminalTitle")}</h2>
           <p>{t("home.terminalBody")}</p>
-          <p>
+          <ul className="home-facts">
+            <li><h3>{t("home.terminalDevice")}</h3><p>{t("home.terminalDeviceBody")}</p></li>
+            <li><h3>{t("home.terminalSpeed")}</h3><p>{t("home.terminalSpeedBody")}</p></li>
+            <li><h3>{t("home.terminalScope")}</h3><p>{t("home.terminalScopeBody")}</p></li>
+          </ul>
+          <div className="home-actions">
+            <Link className="home-doc-link" href="/terminal/demo">
+              {t("terminals.demoTill")}
+            </Link>
             <Link className="home-doc-link" href="/guides/in-person-monero-checkout">
               {t("home.terminalCta")}
             </Link>
-          </p>
+          </div>
         </div>
-        <div className="home-wallet-table">
-          <div><h3>{t("home.terminalDevice")}</h3><p>{t("home.terminalDeviceBody")}</p></div>
-          <div><h3>{t("home.terminalSpeed")}</h3><p>{t("home.terminalSpeedBody")}</p></div>
-          <div><h3>{t("home.terminalScope")}</h3><p>{t("home.terminalScopeBody")}</p></div>
+        {/* Screenshots of the demo till (English only); retake them with local/homepage_screenshots.cjs. */}
+        <div className="home-shots">
+          <Image
+            src="/home/terminal-till.png"
+            alt={t("home.terminalTillAlt")}
+            width={780}
+            height={1560}
+            sizes="(max-width: 720px) 44vw, 270px"
+          />
+          <Image
+            src="/home/terminal-payment.png"
+            alt={t("home.terminalPaymentAlt")}
+            width={780}
+            height={1560}
+            sizes="(max-width: 720px) 44vw, 270px"
+          />
         </div>
       </section>
 
-      <section className="home-wallet" aria-labelledby="home-wallet-title">
+      <section className="home-wallet home-shots-section" aria-labelledby="home-wallet-title">
         <div className="home-wallet-copy">
           <p className="home-kicker">{t("home.walletKicker")}</p>
           <h2 id="home-wallet-title">{t("home.walletTitle")}</h2>
           <p>{t("home.walletBody")}</p>
+          <ul className="home-facts">
+            <li><h3>{t("home.walletReceives")}</h3><p>{t("home.walletReceivesBody")}</p></li>
+            <li><h3>{t("home.viewOnly")}</h3><p>{t("home.viewOnlyBody")}</p></li>
+            <li><h3>{t("home.target")}</h3><p>{t("home.targetBody")}</p></li>
+          </ul>
         </div>
-        <div className="home-wallet-table">
-          <div><h3>{t("home.walletReceives")}</h3><p>{t("home.walletReceivesBody")}</p></div>
-          <div><h3>{t("home.viewOnly")}</h3><p>{t("home.viewOnlyBody")}</p></div>
-          <div><h3>{t("home.target")}</h3><p>{t("home.targetBody")}</p></div>
+        {/* The empty wallet connection form and the demo tour's invoice list (English only); retake with local/homepage_screenshots.cjs. */}
+        <div className="home-shots">
+          <Image
+            src="/home/wallet-connect.png"
+            alt={t("home.walletConnectAlt")}
+            width={780}
+            height={1560}
+            sizes="(max-width: 720px) 44vw, 270px"
+          />
+          <Image
+            src="/home/wallet-invoices.png"
+            alt={t("home.walletInvoicesAlt")}
+            width={780}
+            height={1560}
+            sizes="(max-width: 720px) 44vw, 270px"
+          />
+        </div>
+      </section>
+
+      <section className="home-wallet home-shots-section" aria-labelledby="home-links-title">
+        <div className="home-wallet-copy">
+          <p className="home-kicker">{t("home.linksKicker")}</p>
+          <h2 id="home-links-title">{t("home.linksTitle")}</h2>
+          <p>{t("home.linksBody")}</p>
+          <div className="home-actions">
+            <Link className="home-doc-link" href="/guides/monero-payment-buttons">
+              {t("home.linksCta")}
+            </Link>
+          </div>
+        </div>
+        {/* The demo tour's tip-jar button and a sample link's buyer page (English only); retake with local/homepage_screenshots.cjs. */}
+        <div className="home-shots">
+          <Image
+            src="/home/links-button.png"
+            alt={t("home.linksButtonAlt")}
+            width={780}
+            height={1560}
+            sizes="(max-width: 720px) 44vw, 270px"
+          />
+          <Image
+            src="/home/links-page.png"
+            alt={t("home.linksPageAlt")}
+            width={780}
+            height={1560}
+            sizes="(max-width: 720px) 44vw, 270px"
+          />
         </div>
       </section>
 
@@ -107,7 +192,6 @@ export default async function MarketingHomePage({
           </div>
         </div>
         <div className="home-wallet-table">
-          <div><h3>{t("home.linksTitle")}</h3><p>{t("home.linksBody")}</p><Link className="home-doc-link" href="/guides/monero-payment-buttons">{t("home.linksCta")}</Link></div>
           <div><h3>{t("home.selfHostTitle")}</h3><p>{t("home.selfHostBody")}</p><Link className="home-doc-link" href="/guides/self-hosted-monero-checkout">{t("home.selfHostCta")}</Link></div>
         </div>
       </section>

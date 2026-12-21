@@ -18,16 +18,25 @@ test('button width grows with the text and stays within bounds', () => {
 });
 
 test('button graphic escapes both lines and follows the theme', () => {
-  const dark = buttonSvg({ text: 'Donate & <Monero>', sub: '"quoted"', theme: 'dark' }, 'data:image/png;base64,AAAA');
+  const dark = buttonSvg({ text: 'Donate & <Monero>', sub: '"quoted"', theme: 'dark' });
   assert.equal(dark.includes('<Monero>'), false);
   assert.ok(dark.includes('Donate &amp; &lt;Monero&gt;'));
   assert.ok(dark.includes('&quot;quoted&quot;'));
   assert.ok(dark.includes('fill="#101217"/>'));
-  const light = buttonSvg({ text: 'Monero accepted here', sub: '', theme: 'light' }, 'data:image/png;base64,AAAA');
+  const light = buttonSvg({ text: 'Monero accepted here', sub: '', theme: 'light' });
   assert.ok(light.includes('stroke="#101217"'));
   assert.equal((light.match(/<text /g) ?? []).length, 1, 'An empty second line leaves a single line');
   const width = buttonWidth('Monero accepted here', '');
   assert.ok(light.includes(`viewBox="0 0 ${width} 80"`));
+});
+
+test('button graphic draws the barcode mark in the theme colours, with no embedded image', () => {
+  const bars = svg => (svg.match(/<rect x="[\d.]+" y="[\d.]+" width="[\d.]+" height="[\d.]+" rx="1" fill="#[0-9a-f]+"\/>/g) ?? []).map(bar => bar.match(/fill="(#[0-9a-f]+)"/)[1]);
+  const dark = buttonSvg({ text: 'Buy with Monero', sub: 'xmrcheckout', theme: 'dark' });
+  const light = buttonSvg({ text: 'Buy with Monero', sub: 'xmrcheckout', theme: 'light' });
+  assert.deepEqual(bars(dark), ['#ffffff', '#ffffff', '#ffffff', '#f26822', '#ffffff', '#ffffff', '#ffffff']);
+  assert.deepEqual(bars(light), ['#101217', '#101217', '#101217', '#f26822', '#101217', '#101217', '#101217']);
+  for (const svg of [dark, light]) assert.equal(/<image|xlink|base64/.test(svg), false);
 });
 
 test('button snippet carries theme and both lines, escaped', () => {

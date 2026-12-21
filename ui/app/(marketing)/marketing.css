@@ -226,8 +226,8 @@ summary:focus-visible {
 }
 
 .brand-logo {
-  width: clamp(3.2rem, 2vw + 2.2rem, 4.2rem);
-  height: clamp(3.2rem, 2vw + 2.2rem, 4.2rem);
+  width: clamp(2.25rem, 1vw + 1.75rem, 2.75rem);
+  height: clamp(2.25rem, 1vw + 1.75rem, 2.75rem);
   border-radius: 0;
   border: none;
   background: transparent;
@@ -1751,8 +1751,8 @@ summary:focus-visible {
   }
 
   .brand-logo {
-    width: 3.4rem;
-    height: 3.4rem;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 
   .docs-jump-nav {
@@ -2017,8 +2017,8 @@ summary:focus-visible {
 }
 
 .checkout-compact .brand-logo {
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
 }
 
 .checkout-compact > main,

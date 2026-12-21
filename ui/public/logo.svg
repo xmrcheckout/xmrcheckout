@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>XMR Checkout</title>
+  <!-- Barcode bars whose heights trace an M. Black on light backgrounds; the middle bar is Monero orange. -->
+  <rect x="4.5" y="8" width="8" height="48" rx="1" fill="#101217"/>
+  <rect x="15" y="16" width="3" height="40" rx="1" fill="#101217"/>
+  <rect x="20.5" y="24" width="5" height="32" rx="1" fill="#101217"/>
+  <rect x="28" y="32" width="8" height="24" rx="1" fill="#f26822"/>
+  <rect x="38.5" y="24" width="5" height="32" rx="1" fill="#101217"/>
+  <rect x="46" y="16" width="3" height="40" rx="1" fill="#101217"/>
+  <rect x="51.5" y="8" width="8" height="48" rx="1" fill="#101217"/>
+</svg>

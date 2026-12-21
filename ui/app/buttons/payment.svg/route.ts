@@ -33,7 +33,5 @@ export async function GET(request: Request) {
   const theme = params.get("theme") ?? "dark";
   const sub = params.get("sub") ?? DEFAULT_BUTTON_SUB;
   if ((theme !== "dark" && theme !== "light") || (sub !== "" && !validButtonText(sub))) return invalid();
-  const logo = svgTemplate.match(/xlink:href="(data:image\/png;base64,[^"]+)"/)?.[1];
-  if (!logo) return new Response("Button graphic unavailable.", { status: 500 });
-  return new Response(buttonSvg({ text, sub, theme }, logo), { headers });
+  return new Response(buttonSvg({ text, sub, theme }), { headers });
 }

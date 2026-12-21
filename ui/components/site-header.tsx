@@ -27,7 +27,7 @@ export default async function SiteHeader({
       <Link href="/" aria-label={t("nav.homeLabel")}>
         <Image
           className="brand-logo"
-          src="/logo.png"
+          src="/logo-mark.png"
           alt={t("nav.logoAlt")}
           width={128}
           height={128}

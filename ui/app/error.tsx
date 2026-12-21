@@ -13,7 +13,7 @@ export default function RootError() {
     <div className="min-h-screen bg-cream text-ink">
       <header className="mx-auto w-full max-w-6xl px-[6vw] pt-6">
         <Link className="inline-flex min-h-11 items-center gap-3 font-sans font-semibold" href="/">
-          <Image className="h-10 w-10" src="/logo.png" alt="" width={128} height={128} priority />
+          <Image className="h-10 w-10" src="/logo-mark.png" alt="" width={128} height={128} priority />
           XMR Checkout
         </Link>
       </header>

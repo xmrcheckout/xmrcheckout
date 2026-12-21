@@ -42,7 +42,8 @@ export function InvoiceJourney({ t }: { t: T }) {
           <MoneroCoin cx={158} cy={64} r={16} className="journey-coin" />
 
           <rect x="34" y="184" width="208" height="92" rx="10" fill="#101217" />
-          <image href="/logo.png" x="62" y="198" width="32" height="32" preserveAspectRatio="xMidYMid meet" />
+          {/* The XMR Checkout mark (public/logo.svg), white for the dark card. */}
+          <g transform="translate(62 198) scale(0.5)" aria-hidden="true"><rect x="4.5" y="8" width="8" height="48" rx="1" fill="#ffffff" /><rect x="15" y="16" width="3" height="40" rx="1" fill="#ffffff" /><rect x="20.5" y="24" width="5" height="32" rx="1" fill="#ffffff" /><rect x="28" y="32" width="8" height="24" rx="1" fill="#f26822" /><rect x="38.5" y="24" width="5" height="32" rx="1" fill="#ffffff" /><rect x="46" y="16" width="3" height="40" rx="1" fill="#ffffff" /><rect x="51.5" y="8" width="8" height="48" rx="1" fill="#ffffff" /></g>
           <text className="journey-text-card" x="100" y="220">XMR Checkout</text>
           <text className="journey-text-card-sub" x="138" y="250" textAnchor="middle">{t("home.journey.cardLine1")}</text>
           <text className="journey-text-card-sub" x="138" y="267" textAnchor="middle">{t("home.journey.cardLine2")}</text>

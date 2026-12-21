@@ -39,8 +39,20 @@ const themes = {
   light: { frame: '<rect x="1" y="1" width="INNER" height="78" rx="11" fill="#ffffff" stroke="#101217" stroke-width="2"/>', primary: "#101217", secondary: "#3f3f46" },
 } as const;
 
-// Builds the button graphic. logoHref is the data URI of the round Monero logo.
-export function buttonSvg({ text, sub, theme }: ButtonOptions, logoHref: string) {
+// The XMR Checkout mark from public/logo.svg (x, y, width, height on its 64px grid): barcode bars
+// whose heights trace an M, with the middle bar in Monero orange.
+const MARK_BARS = [[4.5, 8, 8, 48], [15, 16, 3, 40], [20.5, 24, 5, 32], [28, 32, 8, 24], [38.5, 24, 5, 32], [46, 16, 3, 40], [51.5, 8, 8, 48]];
+const MARK_ORANGE = "#f26822";
+
+// Draws the mark in the 56px square left of the text: white bars on the dark graphic, ink bars on the light one.
+export function markSvg(theme: ButtonTheme) {
+  const bars = MARK_BARS.map(([x, y, width, height], index) =>
+    `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="1" fill="${index === 3 ? MARK_ORANGE : themes[theme].primary}"/>`).join("");
+  return `<g transform="translate(12 12) scale(0.875)">${bars}</g>`;
+}
+
+// Builds the button graphic.
+export function buttonSvg({ text, sub, theme }: ButtonOptions) {
   const width = buttonWidth(text, sub);
   const colors = themes[theme];
   const squeeze = (measured: number) => measured > MAX_TEXT_WIDTH ? ` textLength="${MAX_TEXT_WIDTH}" lengthAdjust="spacingAndGlyphs"` : "";
@@ -49,11 +61,10 @@ export function buttonSvg({ text, sub, theme }: ButtonOptions, logoHref: string)
     ? `<text x="${TEXT_X}" y="36" fill="${colors.primary}" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700"${squeeze(primaryTextWidth(text))}>${escapeXml(text)}</text>
   <text x="${TEXT_X}" y="57" fill="${colors.secondary}" font-family="Arial,Helvetica,sans-serif" font-size="13" letter-spacing="0.6"${squeeze(secondaryTextWidth(sub))}>${escapeXml(sub)}</text>`
     : `<text x="${TEXT_X}" y="46" fill="${colors.primary}" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="700"${squeeze(primaryTextWidth(text))}>${escapeXml(text)}</text>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${BUTTON_HEIGHT}" viewBox="0 0 ${width} ${BUTTON_HEIGHT}" role="img" aria-labelledby="title">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${BUTTON_HEIGHT}" viewBox="0 0 ${width} ${BUTTON_HEIGHT}" role="img" aria-labelledby="title">
   <title id="title">${escapeXml(title)}</title>
   ${colors.frame.replace("WIDTH", String(width)).replace("INNER", String(width - 2))}
-  <defs><clipPath id="logo"><rect x="12" y="12" width="56" height="56" rx="28"/></clipPath></defs>
-  <image x="12" y="12" width="56" height="56" clip-path="url(#logo)" xlink:href="${escapeXml(logoHref)}"/>
+  ${markSvg(theme)}
   ${lines}
 </svg>
 `;

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="ui/public/logo.png" width="120" alt="XMR Checkout logo" />
+  <img src="ui/app/icon.svg" width="120" alt="XMR Checkout logo" />
 </p>
 
 # XMR Checkout

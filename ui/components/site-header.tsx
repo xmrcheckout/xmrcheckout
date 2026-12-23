@@ -23,21 +23,17 @@ export default async function SiteHeader({
 }: SiteHeaderProps) {
   const { t } = await getI18n();
   const brand = (
-    <div className="brand">
-      <Link href="/" aria-label={t("nav.homeLabel")}>
-        <Image
-          className="brand-logo"
-          src="/logo-mark.png"
-          alt={t("nav.logoAlt")}
-          width={128}
-          height={128}
-          priority
-        />
-      </Link>
-      <Link className="name" href="/">
-        XMR Checkout
-      </Link>
-    </div>
+    <Link className="brand" href="/" aria-label={t("nav.homeLabel")}>
+      <Image
+        className="brand-logo"
+        src="/logo-mark.png"
+        alt=""
+        width={128}
+        height={128}
+        priority
+      />
+      <span className="name">XMR Checkout</span>
+    </Link>
   );
   if (minimal) {
     return <header className="site-header">{brand}</header>;
@@ -70,7 +66,7 @@ export default async function SiteHeader({
   );
 
   return (
-    <header className="site-header">
+    <header className="site-header site-header-navigation">
       {brand}
       <nav className="nav desktop-nav" aria-label={t("nav.primary")}>
         {renderNavigation()}

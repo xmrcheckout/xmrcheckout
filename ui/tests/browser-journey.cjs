@@ -28,7 +28,15 @@ const labels = ['Customer', 'Your wallet', 'XMR', 'Watches,', 'can’t spend', '
       assert.ok(smallest >= 11, `labels are at least 11px at ${width}: ${smallest}`);
 
       const cardBox = await card.boundingBox();
-      if (width <= 390) assert.ok(cardBox.height <= 844, `card fits a phone screen at ${width}: ${cardBox.height}`);
+      if (width <= 390) {
+        assert.ok(cardBox.height <= 844, `card fits a phone screen at ${width}: ${cardBox.height}`);
+        assert.ok(cardBox.y < 700, `the diagram starts in the first phone viewport: ${cardBox.y}`);
+        const screenshots = page.locator('.home-shots').first();
+        const firstImage = await screenshots.locator('img').first().boundingBox();
+        assert.ok(firstImage.width >= width * 0.7, `screenshots remain readable at ${width}`);
+        assert.ok(await screenshots.evaluate(element => element.scrollWidth > element.clientWidth), 'the second screenshot is reachable by scrolling');
+        assert.equal(await screenshots.locator('a').count(), 2, 'both screenshots can be opened at full size');
+      }
       if (width >= 768) {
         const copy = await page.locator('.home-hero-copy').boundingBox();
         assert.ok(copy.width >= 240, `hero copy keeps its width at ${width}: ${copy.width}`);
@@ -36,6 +44,20 @@ const labels = ['Customer', 'Your wallet', 'XMR', 'Watches,', 'can’t spend', '
       }
       assert.equal(await card.locator('.journey-coin').evaluate((el) => getComputedStyle(el).animationName), 'none', 'no coin animation with reduced motion');
     }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(base + '/', { waitUntil: 'networkidle' });
+    const menu = page.locator('.mobile-nav > summary');
+    await menu.click();
+    const connect = page.locator('#mobile-navigation button[aria-haspopup="dialog"]');
+    await connect.focus();
+    await page.keyboard.press('Enter');
+    const dialog = page.getByRole('dialog');
+    await dialog.waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === 'payment_address');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'detached' });
+    assert.ok(await menu.evaluate(element => element === document.activeElement), 'wallet dialog restores focus to the visible menu disclosure');
     await reduced.close();
 
     const motion = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 1440, height: 1000 } });

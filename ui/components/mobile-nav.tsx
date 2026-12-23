@@ -24,6 +24,11 @@ export default function MobileNav({ children }: MobileNavProps) {
 
     const item = event.target.closest("a[href], button");
     if (item && event.currentTarget.contains(item)) {
+      // The dialog opens after navigation and restores the active element on close.
+      // Its trigger will be hidden by then, so use the visible menu disclosure.
+      if (item.getAttribute("aria-haspopup") === "dialog") {
+        summaryRef.current?.focus();
+      }
       setOpen(false);
     }
   };

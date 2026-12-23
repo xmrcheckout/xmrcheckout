@@ -70,12 +70,9 @@ export default function LoginModal() {
     >
       <div className="flex items-start justify-between gap-3 border-b border-cream/20 bg-ink px-4 py-4 text-cream sm:px-5">
         <div>
-          <p className="flex items-center gap-2 text-xs font-semibold text-cream/70">
-            {t("login.walletConnection")}
-          </p>
           <h3
             id="login-title"
-            className="mt-1 font-sans text-lg font-semibold leading-tight"
+            className="font-sans text-lg font-semibold leading-tight"
           >
             {t("login.modalTitle")}
           </h3>
@@ -98,7 +95,7 @@ export default function LoginModal() {
         ) : null}
         <div
           id="login-description"
-          className="border-l-2 border-sage pl-3 text-xs leading-relaxed text-ink-soft sm:text-sm"
+          className="rounded-xl border border-stroke bg-sand p-3 text-sm leading-relaxed text-ink-soft"
         >
           <p className="font-semibold text-ink">{t("login.beforeContinue")}</p>
           <p className="mt-1">

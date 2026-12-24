@@ -276,6 +276,9 @@
     }
   },
   "terminal": {
+    "savedSales": "已保存的销售",
+    "resumeSale": "继续处理销售",
+    "waitForStatus": "请在成功查询状态后再发送付款。",
     "title": "收款终端",
     "metaTitle": "收款终端",
     "appTitle": "门罗币收款终端",

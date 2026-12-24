@@ -278,6 +278,9 @@
     }
   },
   "terminal": {
+    "savedSales": "Vendas salvas",
+    "resumeSale": "Retomar venda",
+    "waitForStatus": "Aguarde a verificação do status antes de enviar o pagamento.",
     "title": "Terminal",
     "metaTitle": "Terminal",
     "appTitle": "Terminal Monero",

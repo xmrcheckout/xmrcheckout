@@ -20,6 +20,7 @@ import DefaultQrLogoSection from "../../../components/default-qr-logo-section";
 import InvoiceAddressAvailability, { type SubaddressStatus } from "../../../components/invoice-address-availability";
 import InvoicePanel from "../../../components/invoice-panel";
 import StatusBadge, { type StatusTone } from "../../../components/status-badge";
+import StatusRefreshButton from "../../../components/status-refresh-button";
 import SystemHealthPanel, {
   reconcilerNotStarted,
   type SystemStatusSummary,
@@ -232,7 +233,9 @@ export default async function DashboardPage({
   let webhookHistory: WebhookDeliverySummary[] = [];
   // A failed read must not look like "nothing here": the page says the data is incomplete.
   let dataUnavailable = false;
+  let invoicesUnavailable = false;
   let webhooksUnavailable = false;
+  let webhookHistoryUnavailable = false;
 
   const invoicePageSize = 25;
   const invoiceLimit = activeTab === "invoices" ? invoicePageSize : 100;
@@ -273,14 +276,15 @@ export default async function DashboardPage({
     if (response?.status === 401) {
       redirect(loginUrl);
     }
-    if (!response?.ok) {
-      dataUnavailable = true;
-      break;
-    }
-    const data = (await response.json()) as {
+    const data = response?.ok ? (await response.json().catch(() => null)) as {
       items: InvoiceSummary[];
       total: number;
-    };
+    } | null : null;
+    if (!data || !Array.isArray(data.items) || !Number.isSafeInteger(data.total) || data.total < 0) {
+      dataUnavailable = true;
+      invoicesUnavailable = true;
+      break;
+    }
     total = data.total;
     items.push(...data.items);
     offset += invoiceLimit;
@@ -289,7 +293,7 @@ export default async function DashboardPage({
 
   // An empty filtered list may still hide older invoices; check once before showing first-run help.
   let noInvoicesYet = false;
-  if (activeTab === "invoices" && !dataUnavailable && total === 0) {
+  if (activeTab === "invoices" && !invoicesUnavailable && total === 0) {
     if (includeArchived && invoiceStatusFilter === "all" && invoiceSource === "all" && !invoiceSearchQuery) {
       noInvoicesYet = true;
     } else {
@@ -343,10 +347,11 @@ export default async function DashboardPage({
       redirect(loginUrl);
     }
     const data = response?.ok ? ((await response.json().catch(() => null)) as WebhookDeliverySummary[] | null) : null;
-    if (data) {
+    if (Array.isArray(data)) {
       webhookHistory = data;
     } else {
       dataUnavailable = true;
+      webhookHistoryUnavailable = true;
     }
   }
 
@@ -489,35 +494,35 @@ export default async function DashboardPage({
   const overviewMetrics = [
     {
       title: t("dashboard.page.invoicesToday"),
-      value: invoicesTodayCount.toString(),
+      value: invoicesUnavailable ? null : invoicesTodayCount.toString(),
       detail: t("dashboard.page.invoicesTodayDetail"),
       href: "/dashboard?tab=invoices",
       valueClass: "text-clay",
     },
     {
       title: t("dashboard.page.awaiting"),
-      value: awaitingConfirmationCount.toString(),
+      value: invoicesUnavailable ? null : awaitingConfirmationCount.toString(),
       detail: t("dashboard.page.awaitingDetail"),
       href: "/dashboard?tab=invoices&status=payment_detected",
       valueClass: "text-monero",
     },
     {
       title: t("dashboard.page.partial"),
-      value: partiallyPaidCount.toString(),
+      value: invoicesUnavailable ? null : partiallyPaidCount.toString(),
       detail: t("dashboard.page.partialDetail"),
       href: "/dashboard?tab=invoices&status=partially_paid",
       valueClass: "text-amber-900",
     },
     {
       title: t("dashboard.page.confirmed"),
-      value: confirmedCount.toString(),
+      value: invoicesUnavailable ? null : confirmedCount.toString(),
       detail: t("dashboard.page.confirmedDetail"),
       href: "/dashboard?tab=invoices&status=confirmed",
       valueClass: "text-sage",
     },
     {
       title: t("dashboard.page.webhookIssues"),
-      value: failedWebhookCount.toString(),
+      value: webhookHistoryUnavailable ? null : failedWebhookCount.toString(),
       detail: t("dashboard.page.webhookIssuesDetail"),
       href: "/dashboard?tab=webhooks&webhook_tab=history",
       valueClass: "text-red-700",
@@ -593,11 +598,11 @@ export default async function DashboardPage({
                     <p className="text-sm font-semibold text-ink-soft">
                       {item.title}
                     </p>
-                    <p
-                      className={`mt-3 font-mono text-3xl font-semibold ${item.valueClass}`}
-                    >
-                      {item.value}
-                    </p>
+                    {item.value === null ? (
+                      <p className="mt-3 text-sm font-semibold text-ink-soft">{t("health.unavailable")}</p>
+                    ) : (
+                      <p className={`mt-3 font-mono text-3xl font-semibold ${item.valueClass}`}>{item.value}</p>
+                    )}
                     <p className="mt-2 text-sm text-ink-soft">{item.detail}</p>
                   </Link>
                 ))}
@@ -630,6 +635,12 @@ export default async function DashboardPage({
                     </Link>
                   </div>
                   <div className="mt-4">
+                    {invoicesUnavailable && (
+                      <div className="mb-3 grid justify-items-start gap-2 text-sm text-ink-soft">
+                        <p role="status">{t(recentInvoiceItems.length ? "dashboard.page.dataUnavailable" : "refresh.error")}</p>
+                        <StatusRefreshButton label={t("refresh.retry")} />
+                      </div>
+                    )}
                     {recentInvoiceItems.length > 0 ? (
                       recentInvoiceItems.map((item) => (
                         <Link
@@ -656,7 +667,7 @@ export default async function DashboardPage({
                           </div>
                         </Link>
                       ))
-                    ) : (
+                    ) : !invoicesUnavailable ? (
                       <div className="grid gap-2 text-sm text-ink-soft">
                         <p>{t("dashboard.page.noInvoices")}</p>
                         <p>
@@ -667,7 +678,7 @@ export default async function DashboardPage({
                           })}
                         </p>
                       </div>
-                    )}
+                    ) : null}
                   </div>
                 </section>
 
@@ -695,7 +706,12 @@ export default async function DashboardPage({
                     </Link>
                   </div>
                   <div className="mt-4">
-                    {recentActivityItems.length > 0 ? (
+                    {webhookHistoryUnavailable ? (
+                      <div className="grid justify-items-start gap-2 text-sm text-ink-soft">
+                        <p role="status">{t("refresh.error")}</p>
+                        <StatusRefreshButton label={t("refresh.retry")} />
+                      </div>
+                    ) : recentActivityItems.length > 0 ? (
                       recentActivityItems.map((item) => (
                         <div
                           className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 border-t border-stroke py-3 first:border-t-0 first:pt-0 last:pb-0"
@@ -793,6 +809,7 @@ export default async function DashboardPage({
                 page={invoicePage}
                 pageSize={invoicePageSize}
                 total={invoicesData?.total ?? 0}
+                unavailable={invoicesUnavailable}
                 noInvoicesYet={noInvoicesYet}
                 defaultConfirmationTarget={
                   profileData?.default_confirmation_target ?? 1
@@ -925,12 +942,16 @@ export default async function DashboardPage({
                   </Link>
                 ))}
               </nav>
-              {activeWebhookTab === "settings" && !webhooksUnavailable ? (
+              {(activeWebhookTab === "settings" ? webhooksUnavailable : webhookHistoryUnavailable) ? (
+                <div className="grid justify-items-start gap-2 text-sm text-ink-soft">
+                  <p role="status">{t("refresh.error")}</p>
+                  <StatusRefreshButton label={t("refresh.retry")} />
+                </div>
+              ) : activeWebhookTab === "settings" ? (
                 <WebhookSection webhooks={webhooksData} />
-              ) : null}
-              {activeWebhookTab === "history" ? (
+              ) : (
                 <WebhookHistoryPanel deliveries={webhookHistory} />
-              ) : null}
+              )}
             </section>
           ) : null}
         </div>

@@ -282,6 +282,9 @@
     }
   },
   "terminal": {
+    "savedSales": "Uložené prodeje",
+    "resumeSale": "Pokračovat v prodeji",
+    "waitForStatus": "Před odesláním platby počkejte na úspěšnou kontrolu stavu.",
     "title": "Terminál",
     "metaTitle": "Terminál",
     "appTitle": "Terminál Monero",

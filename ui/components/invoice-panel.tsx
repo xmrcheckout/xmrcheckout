@@ -32,6 +32,7 @@ import {
 import AccessibleDialog from "./accessible-dialog";
 import InvoiceTransactionsDialog from "./invoice-transactions-dialog";
 import StatusBadge, { type StatusTone } from "./status-badge";
+import StatusRefreshButton from "./status-refresh-button";
 import { demoRates } from "../lib/simulated-invoice";
 
 import {
@@ -77,6 +78,7 @@ type InvoicePanelProps = {
   page?: number;
   pageSize?: number;
   total?: number;
+  unavailable?: boolean;
   // True when the merchant has no invoices at all, not just none matching the filters.
   noInvoicesYet?: boolean;
 };
@@ -946,6 +948,7 @@ export default function InvoicePanel({
   page = 1,
   pageSize = 25,
   total = activeInvoices.length,
+  unavailable = false,
   noInvoicesYet = false,
 }: InvoicePanelProps) {
   const { locale, t } = useI18n();
@@ -1281,7 +1284,7 @@ export default function InvoicePanel({
                 id="invoice_search"
                 type="search"
                 value={searchInput}
-                placeholder={t("dashboard.invoices.searchPlaceholder")}
+                  aria-describedby="invoice-search-help"
                 onChange={(event) =>
                   setSearchDraft({
                     source: normalizedSearchQuery,
@@ -1289,6 +1292,7 @@ export default function InvoicePanel({
                   })
                 }
               />
+                <p id="invoice-search-help" className="text-sm text-ink-soft">{t("dashboard.invoices.searchPlaceholder")}</p>
             </div>
             <div className="flex gap-2">
               <button className={smallSecondaryButton} type="submit">
@@ -1347,7 +1351,12 @@ export default function InvoicePanel({
           ))}
         </div>
 
-        {activeList.length === 0 && noInvoicesYet ? (
+        {unavailable && activeList.length === 0 ? (
+          <div className="grid justify-items-start gap-2 rounded-surface border border-stroke bg-white/70 p-5 text-sm text-ink-soft">
+            <p role="status">{t("refresh.error")}</p>
+            <StatusRefreshButton label={t("refresh.retry")} />
+          </div>
+        ) : activeList.length === 0 && noInvoicesYet ? (
           <div className="rounded-surface border border-stroke bg-white/70 p-5 text-sm text-ink-soft shadow-soft">
             <p className="font-semibold text-ink">
               {t("dashboard.page.noInvoices")}

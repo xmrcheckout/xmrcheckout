@@ -37,8 +37,10 @@ export function SimulatedCheckoutDetails({ amount, amountText, target, descripti
         <p>{t("demo.exampleConfirmations", { done: confirmations, target })}</p>
         <p>{status === "expired" || status === "invalid" ? t("demo.doNotSend") : status === "pending" ? t("demo.instructionsHere") : t("demo.noFurther")}</p>
       </div>
-      <div className="grid min-h-32 place-items-center rounded-xl border-2 border-dashed border-stroke p-4 text-center text-sm">{t("demo.qrPlaceholder")}</div>
-      <p className="text-sm">{t("demo.noAddress")}</p>
+      {status === "pending" && <>
+        <div className="grid min-h-32 place-items-center rounded-xl border-2 border-dashed border-stroke p-4 text-center text-sm">{t("demo.qrPlaceholder")}</div>
+        <p className="text-sm">{t("demo.noAddress")}</p>
+      </>}
       <p className="break-words text-sm">{t("demo.exampleExpiry", { expiry: expiry ?? t("dashboard.invoices.sixtyMinutes") })}</p>
     </section>
   );

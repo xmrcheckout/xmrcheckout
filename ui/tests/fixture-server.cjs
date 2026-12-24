@@ -26,6 +26,8 @@ let checkoutStyle = "standard";
 let layoutFixture = false;
 let availabilityDelay = 0;
 let dashboardFailure = null;
+let terminalSaleStatus = "pending";
+let terminalSaleExpiry = null;
 let mutationCount = 0;
 let hooks = [{ id: "fixture-hook", url: "https://merchant.example/events", active: true, events: ["invoice.created"], created_at: "2026-10-01T00:00:00Z" }];
 let terminals = [{ id: "fixture-terminal", name: "Fixture terminal", default_currency: "XMR", confirmation_target: 0, large_sale_amount: null, large_sale_confirmation_target: 10, expiry_minutes: 15, enabled: true, created_at: null, last_used_at: null }];
@@ -75,6 +77,8 @@ const server = http.createServer((request, response) => {
     if (path === "/__fixture" && request.method === "POST") {
       const options = JSON.parse(body);
       if (Object.hasOwn(options, "dashboardFailure")) dashboardFailure = options.dashboardFailure;
+      terminalSaleStatus = options.terminalSaleStatus ?? terminalSaleStatus;
+      if (Object.hasOwn(options, "terminalSaleExpiry")) terminalSaleExpiry = options.terminalSaleExpiry;
       if (options.resetDashboard) { mutationCount = 0; archived.clear(); terminals = [{ id: "fixture-terminal", name: "Fixture terminal", default_currency: "XMR", confirmation_target: 0, large_sale_amount: null, large_sale_confirmation_target: 10, expiry_minutes: 15, enabled: true, created_at: null, last_used_at: null }]; hooks = [{ id: "fixture-hook", url: "https://merchant.example/events", active: true, events: ["invoice.created"], created_at: "2026-10-01T00:00:00Z" }]; }
       result = { mutationCount };
       availabilityState = options.state ?? availabilityState;
@@ -111,11 +115,11 @@ const server = http.createServer((request, response) => {
       if (dashboardFailure.delay) setTimeout(fail, dashboardFailure.delay); else fail();
       return;
     } else if (path === "/api/core/terminal/status") {
-      result = { name: terminals[0].name, default_currency: "XMR", confirmation_target: 0, expiry_minutes: 15, currencies: ["XMR"], available_addresses: 50, low_addresses: false };
+      result = { id: terminals[0].id, name: terminals[0].name, default_currency: "XMR", confirmation_target: 0, expiry_minutes: 15, currencies: ["XMR"], available_addresses: 50, low_addresses: false };
     } else if (path.startsWith("/api/core/terminal/invoices")) {
-      // One pending till sale, enough to render the live payment screen.
-      result = { id: fixtureInvoice, address, amount_xmr: "0.5", amount_paid_xmr: null, amount_remaining_xmr: null, status: "pending",
-        confirmation_target: 0, confirmations: 0, expires_at: new Date(Date.now() + 900000).toISOString(), note: null, quote: null,
+      result = { id: fixtureInvoice, address, amount_xmr: "0.5", amount_paid_xmr: null, amount_remaining_xmr: null, status: terminalSaleStatus,
+        confirmation_target: terminalSaleStatus === "payment_detected" ? 1 : 0, confirmations: 0,
+        expires_at: terminalSaleExpiry ?? new Date(Date.now() + 900000).toISOString(), note: null, quote: null,
         invoice_url: `${process.env.FIXTURE_UI_URL || "http://127.0.0.1:3300"}/invoice/${fixtureInvoice}` };
     } else if (path === "/api/core/terminals" && request.method === "GET") {
       result = { terminals };

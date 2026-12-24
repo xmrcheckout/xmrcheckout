@@ -116,6 +116,20 @@ const count = async () => (await (await fetch(fixture + '/__fixture')).json()).m
       assert.equal(new URL(page.url()).pathname, '/dashboard');
     }
     await configure({ dashboardFailure: null });
+    for (const failure of [{ status: 503 }, { status: 200, malformed: true }]) {
+      await configure({ dashboardFailure: { path: '/api/core/invoices', method: 'GET', ...failure } });
+      await page.goto(base + '/dashboard');
+      const recent = page.getByRole('region', { name: 'Recent invoices', exact: true });
+      await recent.getByRole('status').filter({ hasText: 'Status unavailable' }).waitFor();
+      assert.equal(await recent.getByText('No invoices created yet.', { exact: true }).count(), 0);
+      assert.ok(await page.getByText('Unavailable', { exact: true }).count() >= 4, 'failed invoice metrics are unavailable');
+      await page.goto(base + '/dashboard?tab=invoices');
+      await page.getByRole('status').filter({ hasText: 'Status unavailable' }).waitFor();
+      assert.equal(await page.getByText('No invoices created yet.', { exact: true }).count(), 0);
+      await configure({ dashboardFailure: null });
+      await page.getByRole('button', { name: 'Retry', exact: true }).click();
+      await page.getByRole('button', { name: 'Details', exact: true }).filter({ visible: true }).first().waitFor();
+    }
     // A failed CSV export returns to the Invoices tab with a message, not raw API text.
     await configure({ dashboardFailure: { path: '/api/core/invoices/export.csv', method: 'GET', status: 503 } });
     await page.goto(base + '/dashboard/invoices.csv');

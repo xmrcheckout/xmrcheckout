@@ -238,8 +238,8 @@ export default async function InvoiceStatusDetailPage({
             <StatusRefreshButton />
           </div>
 
-          <dl className="divide-y divide-stroke px-5 py-2 text-sm">
-            <div className="py-3">
+          <dl className="grid grid-cols-2 gap-x-4 px-5 py-2 text-sm">
+            <div className="col-span-2 border-b border-stroke py-3">
               <dt className="text-xs font-semibold text-ink-soft">
                 {t("checkout.invoiceId")}
               </dt>
@@ -247,25 +247,15 @@ export default async function InvoiceStatusDetailPage({
                 {invoiceId}
               </dd>
             </div>
-            <div className="grid grid-cols-2 gap-4 py-3">
-              <div>
-                <dt className="text-xs font-semibold text-ink-soft">{t("checkout.created")}</dt>
-                <dd
-                  className="mt-1 text-sm font-semibold"
-                >
-                  <Timestamp value={createdTimestamp} />
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs font-semibold text-ink-soft">{t("checkout.expires")}</dt>
-                <dd
-                  className="mt-1 text-sm font-semibold"
-                >
-                  <Timestamp value={expiresTimestamp} />
-                </dd>
-              </div>
+            <div className="min-w-0 py-3">
+              <dt className="text-xs font-semibold text-ink-soft">{t("checkout.created")}</dt>
+              <dd className="mt-1 text-sm font-semibold"><Timestamp value={createdTimestamp} /></dd>
             </div>
-            <div className="py-3">
+            <div className="min-w-0 py-3">
+              <dt className="text-xs font-semibold text-ink-soft">{t("checkout.expires")}</dt>
+              <dd className="mt-1 text-sm font-semibold"><Timestamp value={expiresTimestamp} /></dd>
+            </div>
+            <div className="col-span-2 border-t border-stroke py-3">
               <dt className="text-xs font-semibold text-ink-soft">
                 {t("checkout.confirmations")}
               </dt>

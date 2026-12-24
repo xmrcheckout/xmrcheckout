@@ -18,7 +18,13 @@ async function state(invoiceStatus,checkoutStyle='standard') {
         assert.ok((await wallet.boundingBox()).y<844,'wallet action before fold');
         await page.getByText(/Status retrieved:/).first().waitFor();
         await page.getByAltText('Payment request QR',{exact:true}).waitFor();
-        if(route==='/invoice/') { await page.getByText(/^Merchant price: /).waitFor(); assert.match(await page.getByText(/Converted to XMR at/).textContent(),/ at \d{4}-\d\d-\d\d \d\d:\d\d:\d\d UTC\./); }
+        if (route === '/invoice/') {
+          await page.getByText(/^Merchant price: /).waitFor();
+          assert.match(await page.getByText(/Converted to XMR at/).textContent(), / at \d{4}-\d\d-\d\d \d\d:\d\d:\d\d UTC\./);
+          const dateTerms = page.locator('dl > div > dt').filter({ hasText: /^(Created|Expires)$/ });
+          assert.equal(await dateTerms.count(), 2);
+          assert.ok(await dateTerms.evaluateAll(terms => terms.every(term => term.nextElementSibling?.tagName === 'DD')));
+        }
       }
       await page.close();
     }

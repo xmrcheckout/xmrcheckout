@@ -278,6 +278,9 @@
     }
   },
   "terminal": {
+    "savedSales": "Saved sales",
+    "resumeSale": "Resume sale",
+    "waitForStatus": "Wait for a successful status check before sending payment.",
     "title": "Terminal",
     "metaTitle": "Terminal",
     "appTitle": "Monero terminal",

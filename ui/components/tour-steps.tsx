@@ -8,7 +8,7 @@ export default async function TourSteps() {
   const steps = [
     { href: "/tour?tab=invoices", label: t("tour.guide.stepCreate") },
     { href: "/tour?tab=invoice&id=demo_inv_pending", label: t("tour.guide.stepCustomer") },
-    { href: "/tour?tab=invoice&id=demo_inv_detected", label: t("tour.guide.stepConfirm") },
+    { href: "/tour?tab=invoice&id=demo_inv_pending&state=payment_detected", label: t("tour.guide.stepConfirm") },
     { href: "/terminal/demo", label: t("tour.guide.stepTerminal") },
   ];
 

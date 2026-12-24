@@ -17,11 +17,12 @@ type TourInvoicePreviewProps = {
     expires_at: string;
     metadata?: Record<string, unknown> | null;
   };
+  status: SimulatedStatus;
   now: string;
   fromPaymentLink: boolean;
 };
 
-export default async function TourInvoicePreview({ invoice, now, fromPaymentLink }: TourInvoicePreviewProps) {
+export default async function TourInvoicePreview({ invoice, status, now, fromPaymentLink }: TourInvoicePreviewProps) {
   const { t } = await getI18n();
   const description = invoice.metadata?.description;
   const times: SampleTimes = {
@@ -46,7 +47,7 @@ export default async function TourInvoicePreview({ invoice, now, fromPaymentLink
       </header>
 
       <SimulatedCheckoutPreview
-        key={invoice.id}
+        key={`${invoice.id} ${status}`}
         id={invoice.id}
         title={typeof description === "string" ? description : undefined}
         address={invoice.address}
@@ -54,7 +55,7 @@ export default async function TourInvoicePreview({ invoice, now, fromPaymentLink
         target={invoice.confirmation_target}
         times={times}
         now={now}
-        initialStatus={invoice.status}
+        initialStatus={status}
       />
     </article>
   );

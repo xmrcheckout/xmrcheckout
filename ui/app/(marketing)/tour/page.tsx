@@ -20,7 +20,7 @@ import WorkspaceNav from "../../../components/workspace-nav";
 import { FIAT_CURRENCY_SUGGESTIONS } from "../../../lib/fiat-currencies";
 import { demoInvoiceHref } from "../../../lib/demo-links";
 import { invoiceStatuses, invoiceStatusName, type InvoiceStatus } from "../../../lib/invoice-status";
-import { SAMPLE_ADDRESS, type SimulatedStatus } from "../../../lib/simulated-invoice";
+import { SAMPLE_ADDRESS, simulatedStatuses, type SimulatedStatus } from "../../../lib/simulated-invoice";
 import { rich } from "../../../lib/i18n/rich";
 import { getI18n } from "../../../lib/i18n/server";
 import { utcTimestamp } from "../../../lib/timestamps";
@@ -130,11 +130,12 @@ const buildNowFixture = (t: T) => {
       status: "pending",
       confirmation_target: 2,
       confirmations: 0,
-      created_at: iso(-35 * 60 * 1000),
+      // Recent enough for the sample payment to have one of its two confirmations.
+      created_at: iso(-4 * 60 * 1000),
       archived_at: null,
       detected_at: null,
       confirmed_at: null,
-      expires_at: iso(25 * 60 * 1000),
+      expires_at: iso(56 * 60 * 1000),
       metadata: {
         recipient_name: t("tour.fixture.customer"),
         description: t("tour.fixture.order"),
@@ -418,6 +419,8 @@ export default async function TourPage({
   const previewInvoice = previewLink
     ? fixture.linkInvoice(previewLink)
     : fixture.invoices.find((invoice) => invoice.id === resolvedSearchParams?.id) ?? fixture.invoices[0]!;
+  // The tour's steps open one invoice in several states.
+  const previewStatus = simulatedStatuses.find((status) => status === resolvedSearchParams?.state) ?? previewInvoice.status;
   const invoices = includeArchived
     ? fixture.invoices
     : fixture.invoices.filter((invoice) => !invoice.archived_at);
@@ -766,7 +769,7 @@ export default async function TourPage({
           ) : null}
 
           {activeTab === "invoice" ? (
-            <TourInvoicePreview invoice={previewInvoice} now={fixture.now} fromPaymentLink={Boolean(previewLink)} />
+            <TourInvoicePreview invoice={previewInvoice} status={previewStatus} now={fixture.now} fromPaymentLink={Boolean(previewLink)} />
           ) : null}
 
           {activeTab === "payment-links" ? (

@@ -96,6 +96,28 @@ async function checkSamplePage(page) {
   assert.deepEqual(rates, [], "the sample page asks for no exchange rate");
 }
 
+// The overview's steps follow one sale, and every view ends with a way to start for real.
+async function checkGuide(page) {
+  const step = name => page.getByRole("navigation", { name: "Follow a sale step by step, or explore freely." }).getByRole("link", { name, exact: true });
+  const preview = page.getByRole("region", { name: "Simulated checkout preview" });
+  await page.goto(base + "/tour", { waitUntil: "load" });
+  assert.equal(await step("Create an invoice").getAttribute("href"), "/tour?tab=invoices");
+  assert.equal(await step("Try the demo till").getAttribute("href"), "/terminal/demo");
+  for (const [name, heading] of [["View as customer", "Send the exact amount to this address"], ["Watch it confirm", "Payment detected. 1/2 confirmations"]]) {
+    await page.goto(base + "/tour", { waitUntil: "load" });
+    await step(name).click();
+    await preview.getByRole("heading", { name: "Order #1027", exact: true }).waitFor();
+    await preview.getByRole("heading", { name: heading, exact: true }).waitFor();
+  }
+  for (const tab of ["overview", "invoices", "invoice", "payment-links", "terminals", "webhooks"]) {
+    await page.goto(base + "/tour?tab=" + tab, { waitUntil: "load" });
+    const next = page.getByRole("region", { name: "Use XMR Checkout with your own wallet" });
+    await next.getByText("It cannot spend funds.", { exact: false }).waitFor();
+    await next.getByRole("button", { name: "Connect view-only wallet", exact: true }).waitFor();
+    assert.equal(await next.getByRole("link", { name: "Choose a setup guide", exact: true }).getAttribute("href"), "/guides");
+  }
+}
+
 async function checkWebhookTabs(page, path) {
   for (const active of ["settings", "history"]) {
     await page.goto(base + path + "?tab=webhooks&webhook_tab=" + active, { waitUntil: "load" });
@@ -124,6 +146,7 @@ async function checkWebhookTabs(page, path) {
       await checkInvoices(page);
       await checkPaymentLinks(page, context.request);
       await checkSamplePage(page);
+      await checkGuide(page);
       await checkWebhookTabs(page, "/tour");
       for (const path of ["/tour", "/tour?tab=invoices", "/tour?tab=invoice&id=demo_inv_expired", "/tour?tab=webhooks"]) {
         await page.goto(base + path, { waitUntil: "load" });
@@ -139,6 +162,7 @@ async function checkWebhookTabs(page, path) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "en-US", javaScriptEnabled: false });
     const page = await context.newPage();
     await checkInvoices(page);
+    await checkGuide(page);
     await page.goto(base + "/tour?tab=invoice", { waitUntil: "load" });
     // Playwright's text locators skip <noscript>, so find the line by element.
     const hint = page.locator(".simulated-checkout-preview noscript p");

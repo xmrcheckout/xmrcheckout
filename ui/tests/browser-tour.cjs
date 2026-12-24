@@ -96,21 +96,28 @@ async function checkSamplePage(page) {
   assert.deepEqual(rates, [], "the sample page asks for no exchange rate");
 }
 
-// The overview's steps follow one sale, and every view ends with a way to start for real.
+// The steps follow one sale and stay on every view, and every view ends with a way to start for real.
 async function checkGuide(page) {
-  const step = name => page.getByRole("navigation", { name: "Follow a sale step by step, or explore freely." }).getByRole("link", { name, exact: true });
+  const steps = page.getByRole("navigation", { name: "Follow a sale step by step, or explore freely." });
+  const step = name => steps.getByRole("link", { name, exact: true });
+  const current = () => steps.locator("[aria-current=step]").allTextContents();
   const preview = page.getByRole("region", { name: "Simulated checkout preview" });
   await page.goto(base + "/demo", { waitUntil: "load" });
   assert.equal(await step("Create an invoice").getAttribute("href"), "/demo?tab=invoices");
   assert.equal(await step("Try the demo till").getAttribute("href"), "/terminal/demo");
+  assert.deepEqual(await current(), []);
+  await step("Create an invoice").click();
+  await steps.locator("[aria-current=step]", { hasText: "Create an invoice" }).waitFor();
   for (const [name, heading] of [["View as customer", "Send the exact amount to this address"], ["Watch it confirm", "Payment detected. 1/2 confirmations"]]) {
-    await page.goto(base + "/demo", { waitUntil: "load" });
     await step(name).click();
+    await steps.locator("[aria-current=step]", { hasText: name }).waitFor();
+    assert.deepEqual(await current(), [name]);
     await preview.getByRole("heading", { name: "Order #1027", exact: true }).waitFor();
     await preview.getByRole("heading", { name: heading, exact: true }).waitFor();
   }
   for (const tab of ["overview", "invoices", "invoice", "payment-links", "terminals", "webhooks"]) {
     await page.goto(base + "/demo?tab=" + tab, { waitUntil: "load" });
+    assert.equal(await steps.getByRole("link").filter({ visible: true }).count(), 4, tab + " keeps the steps");
     const next = page.getByRole("region", { name: "Use XMR Checkout with your own wallet" });
     await next.getByText("It cannot spend funds.", { exact: false }).waitFor();
     await next.getByRole("button", { name: "Connect view-only wallet", exact: true }).waitFor();

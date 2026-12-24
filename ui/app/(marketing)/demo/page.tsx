@@ -13,7 +13,7 @@ import PageIntroBand from "../../../components/page-intro-band";
 import StatusBadge, { type StatusTone } from "../../../components/status-badge";
 import TourInvoicePreview from "../../../components/tour-invoice-preview";
 import TourNextStep from "../../../components/tour-next-step";
-import TourSteps from "../../../components/tour-steps";
+import TourSteps, { type TourStep } from "../../../components/tour-steps";
 import WebhookHistoryPanel from "../../../components/webhook-history-panel";
 import WebhookSection from "../../../components/webhook-section";
 import WorkspaceNav from "../../../components/workspace-nav";
@@ -421,6 +421,11 @@ export default async function TourPage({
     : fixture.invoices.find((invoice) => invoice.id === resolvedSearchParams?.id) ?? fixture.invoices[0]!;
   // The tour's steps open one invoice in several states.
   const previewStatus = simulatedStatuses.find((status) => status === resolvedSearchParams?.state) ?? previewInvoice.status;
+  const currentStep: TourStep | null =
+    activeTab === "invoices" ? "create"
+      : activeTab !== "invoice" || previewInvoice.id !== "demo_inv_pending" ? null
+        : previewStatus === "pending" ? "customer"
+          : previewStatus === "payment_detected" ? "confirm" : null;
   const invoices = includeArchived
     ? fixture.invoices
     : fixture.invoices.filter((invoice) => !invoice.archived_at);
@@ -544,7 +549,7 @@ export default async function TourPage({
             </p>
           }
         /> : <p className="border-b border-stroke pb-3 text-sm">{rich(t("tour.banner"), { strong: (text) => <strong>{text}</strong> })}</p>}
-        {activeTab === "overview" ? <TourSteps /> : null}
+        <TourSteps current={currentStep} />
       </section>
 
       <section className="mx-auto mt-6 grid w-full max-w-7xl gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">

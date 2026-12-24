@@ -2,14 +2,16 @@ import Link from "next/link";
 
 import { getI18n } from "../lib/i18n/server";
 
-// A suggested route through the demo. Plain links, so it works without JavaScript.
-export default async function TourSteps() {
+export type TourStep = "create" | "customer" | "confirm";
+
+// A suggested route through the demo, shown on every view. Plain links, so it works without JavaScript.
+export default async function TourSteps({ current }: { current: TourStep | null }) {
   const { t } = await getI18n();
   const steps = [
-    { href: "/demo?tab=invoices", label: t("tour.guide.stepCreate") },
-    { href: "/demo?tab=invoice&id=demo_inv_pending", label: t("tour.guide.stepCustomer") },
-    { href: "/demo?tab=invoice&id=demo_inv_pending&state=payment_detected", label: t("tour.guide.stepConfirm") },
-    { href: "/terminal/demo", label: t("tour.guide.stepTerminal") },
+    { id: "create", href: "/demo?tab=invoices", label: t("tour.guide.stepCreate") },
+    { id: "customer", href: "/demo?tab=invoice&id=demo_inv_pending", label: t("tour.guide.stepCustomer") },
+    { id: "confirm", href: "/demo?tab=invoice&id=demo_inv_pending&state=payment_detected", label: t("tour.guide.stepConfirm") },
+    { id: "terminal", href: "/terminal/demo", label: t("tour.guide.stepTerminal") },
   ];
 
   return (
@@ -23,10 +25,11 @@ export default async function TourSteps() {
       {/* Two columns on phones and four from md, fewer when text is enlarged. */}
       <ol className="grid list-decimal grid-cols-[repeat(auto-fit,minmax(min(100%,max(9rem,40%)),1fr))] items-baseline gap-x-2 text-sm marker:text-ink-soft md:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] md:gap-x-4">
         {steps.map((step) => (
-          <li className="ml-5 pl-1" key={step.href}>
+          <li className="ml-5 pl-1" key={step.id}>
             <Link
-              className="inline-flex min-h-11 items-center py-1 font-semibold text-ink underline underline-offset-4"
+              className={`inline-flex min-h-11 items-center py-1 text-ink underline-offset-4 ${step.id === current ? "font-semibold" : "underline"}`}
               href={step.href}
+              aria-current={step.id === current ? "step" : undefined}
             >
               {step.label}
             </Link>

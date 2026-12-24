@@ -367,7 +367,7 @@
     "unavailable": "Zahlungslinks sind nicht verfügbar. Aktualisieren Sie, um es erneut zu versuchen.",
     "intro": "Erstellen Sie eine wiederverwendbare HTML-Schaltfläche oder einen Link, um Spenden anzunehmen oder Produkte und Dienstleistungen zu verkaufen. Jede Übermittlung erstellt eine eigene XMR-Rechnung, die direkt an Ihre Wallet bezahlt wird.",
     "allowanceNote": "Jeder mit Ihrem Link kann eine Rechnung erstellen, daher haben Links ein Tageskontingent. So bleiben genug Rechnungsadressen für Ihren eigenen Checkout frei.",
-    "donationTip": "Für Beiträge verwenden Sie einen Titel wie „Unterstütze mein Projekt“ und wählen „Kunde gibt den Betrag ein“, damit Spender ihren eigenen Betrag eintippen. Setzen Sie dann im Tab „Button für deine Website“ die erste Zeile der Schaltfläche auf „Mit Monero spenden“. Wiederkehrende Zahlungen werden nicht unterstützt.",
+    "donationTip": "Für Beiträge verwenden Sie einen Titel wie „Unterstütze mein Projekt“ und wählen „Kunde gibt den Betrag ein“, damit Spender ihren eigenen Betrag eintippen. Setzen Sie dann im Tab „Button für Ihre Website“ die erste Zeile der Schaltfläche auf „Mit Monero spenden“. Wiederkehrende Zahlungen werden nicht unterstützt.",
     "guide": "Anleitung zur Einrichtung von Zahlungslinks",
     "allowance": "Kontingent für öffentliche Rechnungen",
     "allowanceSummary": "{remaining} übrig · {used} verwendet · Limit {limit} pro gleitende {hours} Stunden",
@@ -456,7 +456,7 @@
     },
     "allowanceNoteDetail": "Wiederholte Übermittlungen können separate Rechnungen erstellen. Es werden keine Käuferdaten erfasst; vereinbaren Sie die Abwicklung der Bestellung mit Ihrem Kunden anhand der Rechnungs-ID. Rücksprung-URLs schützen keine Downloads.",
     "demoNote": "Demo-Modus: Zahlungslinks werden simuliert. Es wird nichts gespeichert, und die Beispiel-Buttons öffnen einen simulierten Checkout.",
-    "yourLinks": "Deine Zahlungslinks",
+    "yourLinks": "Ihre Zahlungslinks",
     "notFound": "Dieser Zahlungslink wurde nicht gefunden. Alle Zahlungslinks werden angezeigt.",
     "colTitle": "Titel",
     "colPrice": "Preis",
@@ -470,7 +470,7 @@
     "aboutLimits": "Zu Limits und Auftragserfüllung",
     "back": "Alle Zahlungslinks",
     "shareIntro": "Wähle, wie Kunden diesen Link erreichen. Jede Option öffnet dieselbe Zahlungsseite.",
-    "shareButton": "Button für deine Website",
+    "shareButton": "Button für Ihre Website",
     "shareSign": "Gedrucktes Schild",
     "settings": "Einstellungen"
   },
@@ -834,7 +834,7 @@
     "never": "nie",
     "demoNote": "Demo-Modus: Terminals werden simuliert. Es wird nichts gespeichert und kein Terminal-Link ausgegeben. Probieren Sie die Kasse aus, um zu sehen, was Personal und Kunden an der Theke sehen.",
     "demoTill": "Demo-Kasse ausprobieren",
-    "yourTerminals": "Deine Terminals",
+    "yourTerminals": "Ihre Terminals",
     "notFound": "Dieses Terminal wurde nicht gefunden. Alle Terminals werden angezeigt.",
     "colName": "Name",
     "colSettings": "Einstellungen",
@@ -1432,7 +1432,7 @@
       "embed": {
         "title": "HTML-Schaltfläche oder wiederverwendbare URL kopieren",
         "body": {
-          "1": "Öffnen Sie den Link im Dashboard. Wählen Sie im Tab „Button für deine Website“ eine dunkle oder helle Schaltfläche und bearbeiten Sie ihre zwei Textzeilen (jeweils bis zu 32 Zeichen; Standard ist „Mit Monero kaufen“). Vorschau und HTML werden beim Tippen aktualisiert. Kopieren Sie das HTML in einen eigenen HTML-Block auf Ihrer Website. Die Grafik verlinkt auf die Seite zur Zahlungsübersicht. Im Snippet sind weder Formular noch JavaScript noch ein Händler-API-Schlüssel nötig.",
+          "1": "Öffnen Sie den Link im Dashboard. Wählen Sie im Tab „Button für Ihre Website“ eine dunkle oder helle Schaltfläche und bearbeiten Sie ihre zwei Textzeilen (jeweils bis zu 32 Zeichen; Standard ist „Mit Monero kaufen“). Vorschau und HTML werden beim Tippen aktualisiert. Kopieren Sie das HTML in einen eigenen HTML-Block auf Ihrer Website. Die Grafik verlinkt auf die Seite zur Zahlungsübersicht. Im Snippet sind weder Formular noch JavaScript noch ein Händler-API-Schlüssel nötig.",
           "2": "Dieses Beispiel verwendet eine reservierte Beispieldomain und ein Platzhalter-Token. Kopieren Sie Ihr tatsächliches Snippet aus dem Dashboard; halten Sie Wallet-Zugangsdaten und API-Schlüssel aus dem HTML Ihrer Website heraus.",
           "3": "Sie können auch die wiederverwendbare URL kopieren und mit einem normalen Link oder Ihrer eigenen Website-Schaltfläche verknüpfen. Beide Varianten zeigen die Produktübersicht; der Kunde sendet dann eine Kaufanfrage ab. Ist die Übersicht aktiviert, erstellt das Öffnen einer URL keine Rechnung. Ist die automatische Erstellung aktiviert, fordert ein aktiver Browser eine Rechnung an und öffnet sie. Derselbe Tab setzt seine aktuelle unbezahlte Rechnung fort; verwenden Sie „Weiteren Kauf starten“ für eine separate Bestellung. Ohne JavaScript oder Browserspeicher nutzen Kunden die Schaltfläche zur manuellen Erstellung.",
           "4": "Käufe verwenden die gespeicherte Empfangs-Wallet, den Betrag, das Bestätigungsziel und die Rücksprung-URL. Bearbeitetes HTML kann diese Einstellungen nicht überschreiben."
@@ -1479,7 +1479,7 @@
         "body": {
           "1": "Kreative, Maintainer und andere Empfänger können Zahlungslinks nutzen, um freiwillige Beiträge direkt in ihre eigene Wallet zu erhalten. Jede erfolgreiche Übermittlung erstellt eine eigene Rechnung mit Zahlungserkennung und Bestätigungsfortschritt.",
           "2": {
-            "1": "Erstellen Sie einen Zahlungslink mit einem Titel wie „Unterstütze mein Projekt“ und wählen Sie <strong>Kunde gibt den Betrag ein</strong>. Legen Sie optional einen Mindestbetrag in XMR fest, um sehr kleine Rechnungen zu vermeiden. Setzen Sie im Tab <strong>Button für deine Website</strong> die erste Zeile der Schaltfläche auf <strong>Mit Monero spenden</strong>.",
+            "1": "Erstellen Sie einen Zahlungslink mit einem Titel wie „Unterstütze mein Projekt“ und wählen Sie <strong>Kunde gibt den Betrag ein</strong>. Legen Sie optional einen Mindestbetrag in XMR fest, um sehr kleine Rechnungen zu vermeiden. Setzen Sie im Tab <strong>Button für Ihre Website</strong> die erste Zeile der Schaltfläche auf <strong>Mit Monero spenden</strong>.",
             "2": "Teilen Sie die wiederverwendbare URL auf Ihrem Profil oder Ihrer Website oder kopieren Sie die HTML-Schaltfläche aus dem Dashboard. Sie können die URL auch mit Ihrer eigenen Schaltfläche „Dieses Projekt unterstützen“ verknüpfen.",
             "3": "Spender geben auf der Übersichtsseite einen Betrag ein, wählen XMR oder eine unterstützte Fiat-Richtwährung und erstellen dann ihre Rechnung. Für feste Beträge erstellen Sie stattdessen je einen eigenen Link mit festem Betrag.",
             "4": "Links mit vom Kunden eingegebenem Betrag zeigen immer die Übersichtsseite. Lassen Sie bei Links mit festem Betrag den Übersichtsschritt aktiviert, wenn das Öffnen einer geteilten URL keine Rechnung erstellen soll. Die automatische Erstellung ist optional und verbraucht Kapazität, wenn ein aktiver Browser eine Rechnung anfordert."

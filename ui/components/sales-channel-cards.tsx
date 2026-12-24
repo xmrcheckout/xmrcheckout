@@ -19,7 +19,7 @@ const cardClass =
 // Overview cards that keep payment links and terminals in view after the first invoice.
 export default async function SalesChannelCards({ paymentLinks, terminals, allowance, mode = "live" }: SalesChannelCardsProps) {
   const { t } = await getI18n();
-  const base = mode === "tour" ? "/tour" : "/dashboard";
+  const base = mode === "tour" ? "/demo" : "/dashboard";
   const enabledSummary = (items: Channel[]) =>
     t("dashboard.page.enabledOf", { enabled: items.filter((item) => item.enabled).length, count: items.length });
   const lastUsed = (terminals ?? [])

@@ -16,10 +16,10 @@ async function checkInvoices(page) {
     ["&status=expired&archived=1", ["demo_inv_expired"]],
     ["&status=nonsense", ["demo_inv_pending", "demo_inv_terminal", "demo_inv_detected", "demo_inv_confirmed"]],
   ]) {
-    await page.goto(base + "/tour?tab=invoices" + query, { waitUntil: "load" });
+    await page.goto(base + "/demo?tab=invoices" + query, { waitUntil: "load" });
     assert.deepEqual(await ids(), expected, "invoices shown for " + (query || "no filter"));
   }
-  await page.goto(base + "/tour?tab=invoices&status=active", { waitUntil: "load" });
+  await page.goto(base + "/demo?tab=invoices&status=active", { waitUntil: "load" });
   const pill = page.getByRole("group", { name: "Invoice status filters" }).getByRole("link", { name: "Active", exact: true });
   if (await pill.isVisible()) assert.equal(await pill.evaluate(e => getComputedStyle(e).backgroundColor), ink, "Active is highlighted");
 
@@ -30,10 +30,10 @@ async function checkInvoices(page) {
     ["demo_inv_confirmed", "Invoice #8841", "Payment confirmed on-chain at 1 confirmation"],
   ]) {
     for (const from of ["id", "open", "overview"]) {
-      await page.goto(base + (from === "overview" ? "/tour" : "/tour?tab=invoices"), { waitUntil: "load" });
-      const link = list.locator(`a[href="/tour?tab=invoice&id=${id}"]`).filter({ visible: true });
+      await page.goto(base + (from === "overview" ? "/demo" : "/demo?tab=invoices"), { waitUntil: "load" });
+      const link = list.locator(`a[href="/demo?tab=invoice&id=${id}"]`).filter({ visible: true });
       await (from === "open" ? link.filter({ hasText: /^Open$/ }) : link.first()).click();
-      await page.waitForURL(base + "/tour?tab=invoice&id=" + id);
+      await page.waitForURL(base + "/demo?tab=invoice&id=" + id);
       const preview = page.getByRole("region", { name: "Simulated checkout preview" });
       await preview.getByRole("heading", { name: title, exact: true }).waitFor();
       await preview.getByRole("heading", { name: heading, exact: true }).waitFor();
@@ -44,7 +44,7 @@ async function checkInvoices(page) {
 
 async function checkPaymentLinks(page, request) {
   for (const [id, title, amount] of [["demo_link_ebook", "E-book: Monero for shops", "0.05 XMR"], ["demo_link_tip", "Tip jar", "0.01 XMR"]]) {
-    const target = "/tour?tab=invoice&link=" + id;
+    const target = "/demo?tab=invoice&link=" + id;
     const redirect = await request.get(base + "/pay/" + id, { maxRedirects: 0 });
     assert.equal(redirect.status(), 307);
     assert.equal(redirect.headers().location, target, "a relative redirect works behind the proxy");
@@ -55,9 +55,9 @@ async function checkPaymentLinks(page, request) {
     await preview.getByText(amount, { exact: true }).waitFor();
     await preview.getByRole("heading", { name: "Send the exact amount to this address", exact: true }).waitFor();
 
-    await page.goto(base + "/tour?tab=payment-links", { waitUntil: "load" });
+    await page.goto(base + "/demo?tab=payment-links", { waitUntil: "load" });
     assert.equal(await page.getByRole("link", { name: new RegExp("^Open .*" + title) }).getAttribute("href"), target);
-    await page.goto(base + "/tour?tab=payment-links&link=" + id, { waitUntil: "load" });
+    await page.goto(base + "/demo?tab=payment-links&link=" + id, { waitUntil: "load" });
     await page.getByRole("tab", { name: "Printed sign" }).click();
     const sign = page.getByRole("article", { name: "Sign preview" });
     await sign.getByText("Simulated—no payment requested", { exact: true }).waitFor();
@@ -69,7 +69,7 @@ async function checkPaymentLinks(page, request) {
 async function checkSamplePage(page) {
   const rates = [];
   page.on("request", request => { if (/rate/i.test(new URL(request.url()).pathname)) rates.push(request.url()); });
-  await page.goto(base + "/tour?tab=invoice", { waitUntil: "load" });
+  await page.goto(base + "/demo?tab=invoice", { waitUntil: "load" });
   const preview = page.getByRole("region", { name: "Simulated checkout preview" });
   await preview.getByRole("heading", { name: "Send the exact amount to this address" }).waitFor();
   for (const name of ["Copy exact amount", "Copy payment address", "Open wallet"]) {
@@ -90,7 +90,7 @@ async function checkSamplePage(page) {
   await preview.getByRole("heading", { name: "Invoice expired. Do not send payment" }).waitFor();
   const expired = await preview.locator("ol li").last().locator("time").getAttribute("datetime");
   assert.ok(Date.parse(expired) < Date.now(), "an expired sample expired in the past");
-  await page.goto(base + "/tour?tab=invoice&id=demo_inv_terminal", { waitUntil: "load" });
+  await page.goto(base + "/demo?tab=invoice&id=demo_inv_terminal", { waitUntil: "load" });
   await preview.getByRole("heading", { name: "Payment seen on the network. It is not yet in a block" }).waitFor();
   assert.equal(await states.getByRole("button", { name: "Payment detected", exact: true }).count(), 0);
   assert.deepEqual(rates, [], "the sample page asks for no exchange rate");
@@ -100,17 +100,17 @@ async function checkSamplePage(page) {
 async function checkGuide(page) {
   const step = name => page.getByRole("navigation", { name: "Follow a sale step by step, or explore freely." }).getByRole("link", { name, exact: true });
   const preview = page.getByRole("region", { name: "Simulated checkout preview" });
-  await page.goto(base + "/tour", { waitUntil: "load" });
-  assert.equal(await step("Create an invoice").getAttribute("href"), "/tour?tab=invoices");
+  await page.goto(base + "/demo", { waitUntil: "load" });
+  assert.equal(await step("Create an invoice").getAttribute("href"), "/demo?tab=invoices");
   assert.equal(await step("Try the demo till").getAttribute("href"), "/terminal/demo");
   for (const [name, heading] of [["View as customer", "Send the exact amount to this address"], ["Watch it confirm", "Payment detected. 1/2 confirmations"]]) {
-    await page.goto(base + "/tour", { waitUntil: "load" });
+    await page.goto(base + "/demo", { waitUntil: "load" });
     await step(name).click();
     await preview.getByRole("heading", { name: "Order #1027", exact: true }).waitFor();
     await preview.getByRole("heading", { name: heading, exact: true }).waitFor();
   }
   for (const tab of ["overview", "invoices", "invoice", "payment-links", "terminals", "webhooks"]) {
-    await page.goto(base + "/tour?tab=" + tab, { waitUntil: "load" });
+    await page.goto(base + "/demo?tab=" + tab, { waitUntil: "load" });
     const next = page.getByRole("region", { name: "Use XMR Checkout with your own wallet" });
     await next.getByText("It cannot spend funds.", { exact: false }).waitFor();
     await next.getByRole("button", { name: "Connect view-only wallet", exact: true }).waitFor();
@@ -147,8 +147,8 @@ async function checkWebhookTabs(page, path) {
       await checkPaymentLinks(page, context.request);
       await checkSamplePage(page);
       await checkGuide(page);
-      await checkWebhookTabs(page, "/tour");
-      for (const path of ["/tour", "/tour?tab=invoices", "/tour?tab=invoice&id=demo_inv_expired", "/tour?tab=webhooks"]) {
+      await checkWebhookTabs(page, "/demo");
+      for (const path of ["/demo", "/demo?tab=invoices", "/demo?tab=invoice&id=demo_inv_expired", "/demo?tab=webhooks"]) {
         await page.goto(base + path, { waitUntil: "load" });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path + " overflows at " + width);
       }
@@ -163,7 +163,7 @@ async function checkWebhookTabs(page, path) {
     const page = await context.newPage();
     await checkInvoices(page);
     await checkGuide(page);
-    await page.goto(base + "/tour?tab=invoice", { waitUntil: "load" });
+    await page.goto(base + "/demo?tab=invoice", { waitUntil: "load" });
     // Playwright's text locators skip <noscript>, so find the line by element.
     const hint = page.locator(".simulated-checkout-preview noscript p");
     assert.match(await hint.innerText(), /^Switching states needs JavaScript\./);

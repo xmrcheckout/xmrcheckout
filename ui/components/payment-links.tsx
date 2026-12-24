@@ -21,7 +21,7 @@ type Translate = Awaited<ReturnType<typeof getI18n>>["t"];
 type Mode = "live" | "tour";
 
 const linkClass = "font-semibold underline decoration-clay underline-offset-4";
-const listHref = (mode: Mode) => mode === "tour" ? "/tour?tab=payment-links" : "/dashboard?tab=payment-links";
+const listHref = (mode: Mode) => mode === "tour" ? "/demo?tab=payment-links" : "/dashboard?tab=payment-links";
 const detailHref = (mode: Mode, id: string) => `${listHref(mode)}&link=${encodeURIComponent(id)}`;
 
 const priceLabel = (link: PaymentLinkData, t: Translate) => link.customer_amount

@@ -4,7 +4,7 @@
 
 # XMR Checkout
 
-[Website](https://xmrcheckout.com) · [Interactive tour](https://xmrcheckout.com/tour) · [API documentation](https://xmrcheckout.com/docs) · [Integration recipes](https://xmrcheckout.com/docs/integrations) · [Guides](https://xmrcheckout.com/guides) · [FAQ](https://xmrcheckout.com/faq)
+[Website](https://xmrcheckout.com) · [Interactive demo](https://xmrcheckout.com/demo) · [API documentation](https://xmrcheckout.com/docs) · [Integration recipes](https://xmrcheckout.com/docs/integrations) · [Guides](https://xmrcheckout.com/guides) · [FAQ](https://xmrcheckout.com/faq)
 
 Self-hosted Monero checkout software for merchants who want payments sent to their own wallet.
 

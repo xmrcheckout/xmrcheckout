@@ -475,7 +475,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
     <main id="main-content" tabIndex={-1} className={`flex min-h-dvh min-w-0 flex-col items-center justify-center px-4 py-6 text-ink ${confirmed ? "bg-emerald-50" : "bg-cream"}`}>
       {demo && <div className="mb-6 grid w-full min-w-0 max-w-md justify-items-center gap-2 rounded-xl border border-stroke bg-sand px-4 py-3 text-center text-sm text-ink-soft">
         <p className="font-semibold text-ink">{t("demo.simulatedNoPayment")}</p>
-        <Link className="min-h-11 py-2 font-semibold underline underline-offset-4" href="/tour?tab=terminals">{t("terminal.demoBack")}</Link>
+        <Link className="min-h-11 py-2 font-semibold underline underline-offset-4" href="/demo?tab=terminals">{t("terminal.demoBack")}</Link>
       </div>}
       <p role="status" className="sr-only">{announcement}</p>
       {unavailable ? (

@@ -14,7 +14,7 @@ async function main() {
       const page = await context.newPage();
       const errors = [];
       page.on("pageerror", (error) => errors.push(error.message));
-      for (const path of ["/", "/login", "/tour?tab=invoice"]) {
+      for (const path of ["/", "/login", "/demo?tab=invoice"]) {
         assert.equal((await page.goto(base + path, { waitUntil: "networkidle" })).status(), 200);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       }

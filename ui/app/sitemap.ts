@@ -45,6 +45,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
     },
   ];
-  entries.push({ url: `${normalizedSiteUrl}/tour`, lastModified });
+  entries.push({ url: `${normalizedSiteUrl}/demo`, lastModified });
   return entries;
 }

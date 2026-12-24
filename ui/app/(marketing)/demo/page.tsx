@@ -28,7 +28,7 @@ import type { T } from "../../../lib/i18n/types";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale, t } = await getI18n();
-  return publicPageMetadata({ title: t("tour.metaTitle"), description: t("tour.metaDescription"), path: "/tour", locale });
+  return publicPageMetadata({ title: t("tour.metaTitle"), description: t("tour.metaDescription"), path: "/demo", locale });
 }
 
 const tabs = ["overview", "invoices", "invoice", "payment-links", "terminals", "webhooks"] as const;
@@ -68,7 +68,7 @@ const tabDetails = (t: T): Record<
 
 const tourNavItems = (t: T) => tabs.map((tab) => ({
   value: tab,
-  href: `/tour?tab=${tab}`,
+  href: `/demo?tab=${tab}`,
   ...tabDetails(t)[tab],
 }));
 
@@ -495,28 +495,28 @@ export default async function TourPage({
       title: t("dashboard.page.invoicesToday"),
       value: invoicesTodayCount.toString(),
       detail: t("tour.todayDetail"),
-      href: "/tour?tab=invoices",
+      href: "/demo?tab=invoices",
       valueClass: "text-clay",
     },
     {
       title: t("dashboard.page.awaiting"),
       value: awaitingConfirmationCount.toString(),
       detail: t("dashboard.page.awaitingDetail"),
-      href: "/tour?tab=invoices&status=payment_detected",
+      href: "/demo?tab=invoices&status=payment_detected",
       valueClass: "text-monero",
     },
     {
       title: t("dashboard.page.confirmed"),
       value: confirmedCount.toString(),
       detail: t("dashboard.page.confirmedDetail"),
-      href: "/tour?tab=invoices&status=confirmed",
+      href: "/demo?tab=invoices&status=confirmed",
       valueClass: "text-sage",
     },
     {
       title: t("dashboard.page.webhookIssues"),
       value: failedWebhookCount.toString(),
       detail: t("dashboard.page.webhookIssuesDetail"),
-      href: "/tour?tab=webhooks&webhook_tab=history",
+      href: "/demo?tab=webhooks&webhook_tab=history",
       valueClass: "text-red-700",
     },
   ];
@@ -575,7 +575,7 @@ export default async function TourPage({
                 </div>
                 <Link
                   className="inline-flex min-h-11 items-center justify-center rounded-xl border border-ink bg-ink px-4 py-2 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
-                  href="/tour?tab=invoices"
+                  href="/demo?tab=invoices"
                 >
                   {t("dashboard.page.openInvoices")}
                 </Link>
@@ -623,7 +623,7 @@ export default async function TourPage({
                     </div>
                     <Link
                       className="text-sm font-semibold text-ink underline underline-offset-4"
-                      href="/tour?tab=invoices"
+                      href="/demo?tab=invoices"
                     >
                       {t("dashboard.page.viewAll")}
                     </Link>
@@ -681,7 +681,7 @@ export default async function TourPage({
                     </div>
                     <Link
                       className="text-sm font-semibold text-ink underline underline-offset-4"
-                      href="/tour?tab=webhooks&webhook_tab=history"
+                      href="/demo?tab=webhooks&webhook_tab=history"
                     >
                       {t("dashboard.page.history")}
                     </Link>
@@ -735,7 +735,7 @@ export default async function TourPage({
                 </section>
                 <Link
                   className="rounded-surface border border-stroke bg-white/70 p-5 shadow-soft transition hover:border-ink/40 hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
-                  href="/tour?tab=webhooks"
+                  href="/demo?tab=webhooks"
                 >
                   <p className="text-sm font-semibold text-ink-soft">
                     {t("dashboard.page.endpoints")}
@@ -756,7 +756,7 @@ export default async function TourPage({
           {activeTab === "invoices" ? (
             <InvoicePanel
               mode="tour"
-              basePath="/tour"
+              basePath="/demo"
               activeInvoices={invoices}
               includeArchived={includeArchived}
               searchQuery={invoiceSearchQuery}
@@ -820,7 +820,7 @@ export default async function TourPage({
                     className={`${subTabBaseClass} ${
                       activeWebhookTab === tab ? subTabActiveClass : subTabInactiveClass
                     }`}
-                    href={`/tour?tab=webhooks&webhook_tab=${tab}`}
+                    href={`/demo?tab=webhooks&webhook_tab=${tab}`}
                   >
                     {tab === "settings" ? t("tour.endpointsTab") : t("tour.historyTab")}
                   </Link>

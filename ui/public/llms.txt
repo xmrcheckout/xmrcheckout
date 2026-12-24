@@ -24,5 +24,5 @@ Invoices are defined in XMR. Any fiat-denominated inputs or reference rates prov
 
 ## Optional
 
-- [Interactive demo](https://xmrcheckout.com/tour): A simulated checkout walkthrough.
+- [Interactive demo](https://xmrcheckout.com/demo): A simulated checkout walkthrough.
 - [Source code and deployment instructions](https://github.com/xmrcheckout/xmrcheckout): Repository, setup requirements, and operational documentation.

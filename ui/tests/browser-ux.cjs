@@ -10,7 +10,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       const page = await browser.newPage({viewport:{width,height:844}, reducedMotion:'reduce'});
       const creations=[];
       page.on('request', request => { if(request.method()==='POST' && /\/invoices$/.test(request.url())) creations.push(request.url()); });
-      await page.goto(base+'/tour?tab=invoices', {waitUntil:'networkidle'});
+      await page.goto(base+'/demo?tab=invoices', {waitUntil:'networkidle'});
       await page.getByText('Order #1027',{exact:true}).filter({visible:true}).first().waitFor();
       // Filters stack on narrow screens so their complete selected labels remain readable.
       if(width===390) assert.ok(await page.getByRole('button',{name:'Create invoice',exact:true}).evaluate(e=>e.getBoundingClientRect().bottom)<=844,'invoice creation should remain visible before scrolling');
@@ -54,7 +54,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       await page.getByRole('dialog').waitFor({state:'detached'});
       await page.evaluate(()=>document.documentElement.style.fontSize='200%');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'enlarged homepage overflow '+width);
-      await page.goto(base+'/tour?tab=invoices',{waitUntil:'networkidle'});
+      await page.goto(base+'/demo?tab=invoices',{waitUntil:'networkidle'});
       await page.evaluate(()=>document.documentElement.style.fontSize='200%');
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'enlarged invoices overflow '+width);
       await page.close();

@@ -40,7 +40,7 @@ export default async function SiteHeader({
   }
   const links = [
     { href: "/invoice", label: t("nav.checkInvoice") },
-    ...(includeTour ? [{ href: "/tour", label: t("nav.demo") }] : []),
+    ...(includeTour ? [{ href: "/demo", label: t("nav.demo") }] : []),
     { href: "/docs", label: t("nav.docs") },
     { href: "/guides", label: t("nav.guides") },
     { href: "/faq", label: t("nav.faq") },

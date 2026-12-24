@@ -26,7 +26,7 @@ async function keyboard(page, dialog) {
  try {
   for(const width of (process.env.A11Y_WIDTHS || '320,390,768,1440').split(',').map(Number)) {
    const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
-   await page.goto(base+'/tour?tab=invoice',{waitUntil:'networkidle'});
+   await page.goto(base+'/demo?tab=invoice',{waitUntil:'networkidle'});
    const preview=page.getByRole('region',{name:'Simulated checkout preview'});
    const states=page.getByRole('group',{name:'Preview payment state'});
    assert.deepEqual(await states.locator('[aria-pressed=true]').allTextContents(),['Awaiting payment']);
@@ -39,7 +39,7 @@ async function keyboard(page, dialog) {
     await scan(page,`tour ${width} ${status}`);
    }
    assert.match(await preview.ariaSnapshot(),/Simulated—no payment requested/);
-   await page.goto(base+'/tour?tab=invoices',{waitUntil:'networkidle'});
+   await page.goto(base+'/demo?tab=invoices',{waitUntil:'networkidle'});
    await scan(page,`invoices ${width}`);
    const create=page.getByRole('button',{name:'Create invoice',exact:true});
    for(const close of ['Escape','Close','Cancel','Done']) {

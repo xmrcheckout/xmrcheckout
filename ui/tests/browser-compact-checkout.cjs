@@ -41,7 +41,7 @@ const configure = options => fetch(fixture + '/__fixture', { method: 'POST', bod
       await page.getByRole('button', { name: 'Retry', exact: true }).click();
       await page.getByRole('button', { name: 'Print', exact: true }).waitFor();
     }
-    await page.goto(base + '/tour');
+    await page.goto(base + '/demo');
     await page.evaluate(() => { window.checkoutMessages = []; addEventListener('message', event => window.checkoutMessages.push(event.data)); });
     await configure({ invoiceStatus: 'pending' });
     await page.evaluate(src => { const frame = document.createElement('iframe'); frame.id = 'checkout-fixture'; frame.src = src; frame.style.cssText = 'width:320px;height:480px'; document.body.append(frame); }, base + '/i/' + id);

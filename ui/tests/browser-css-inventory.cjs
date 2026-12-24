@@ -9,7 +9,7 @@ const candidates = '.product-preview,.preview-pane,.preview-header,.preview-kick
     await context.addCookies([{ name: 'xmrcheckout_api_key', value: 'fixture-key', url: base }]);
     const page = await context.newPage();
     const id = '00000000-0000-4000-8000-000000000456';
-    const paths = ['/', '/invoice', '/faq', '/docs', '/docs/integrations', '/guides', '/guides/self-hosted-monero-checkout', '/guides/monero-payment-api-webhooks', '/guides/monero-payment-buttons', '/guides/in-person-monero-checkout', '/tour', '/tour?tab=payment-links', '/tour?tab=terminals', '/tour?tab=invoice', '/tour?tab=webhooks', '/dashboard?tab=invoices', '/dashboard?tab=profile', '/dashboard?tab=payment-links', '/dashboard?tab=terminals', '/pay/fixture-token', '/invoice/' + id, '/i/' + id, '/i/' + id + '/receipt'];
+    const paths = ['/', '/invoice', '/faq', '/docs', '/docs/integrations', '/guides', '/guides/self-hosted-monero-checkout', '/guides/monero-payment-api-webhooks', '/guides/monero-payment-buttons', '/guides/in-person-monero-checkout', '/demo', '/demo?tab=payment-links', '/demo?tab=terminals', '/demo?tab=invoice', '/demo?tab=webhooks', '/dashboard?tab=invoices', '/dashboard?tab=profile', '/dashboard?tab=payment-links', '/dashboard?tab=terminals', '/pay/fixture-token', '/invoice/' + id, '/i/' + id, '/i/' + id + '/receipt'];
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       for (const path of paths) {

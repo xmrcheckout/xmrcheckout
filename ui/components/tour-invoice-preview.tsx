@@ -36,7 +36,7 @@ export default async function TourInvoicePreview({ invoice, status, now, fromPay
     <article className="grid min-w-0 gap-5" aria-labelledby="tour-invoice-title">
       <header className="max-w-2xl">
         <p>
-          <Link className="inline-flex min-h-11 items-center font-semibold underline decoration-clay underline-offset-4" href={fromPaymentLink ? "/tour?tab=payment-links" : "/tour?tab=invoices"}>
+          <Link className="inline-flex min-h-11 items-center font-semibold underline decoration-clay underline-offset-4" href={fromPaymentLink ? "/demo?tab=payment-links" : "/demo?tab=invoices"}>
             <span aria-hidden="true">←&nbsp;</span>{fromPaymentLink ? t("paymentLinks.back") : t("demo.invoice.back")}
           </Link>
         </p>

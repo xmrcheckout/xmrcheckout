@@ -8,7 +8,7 @@ const id = '00000000-0000-4000-8000-000000000456';
   try {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
-    for (const path of ['/', '/invoice', '/faq', '/tour', '/docs', '/docs/integrations', '/guides', '/guides/self-hosted-monero-checkout', '/guides/monero-payment-api-webhooks', '/guides/monero-payment-buttons', '/guides/in-person-monero-checkout']) {
+    for (const path of ['/', '/invoice', '/faq', '/demo', '/docs', '/docs/integrations', '/guides', '/guides/self-hosted-monero-checkout', '/guides/monero-payment-api-webhooks', '/guides/monero-payment-buttons', '/guides/in-person-monero-checkout']) {
       const response = await page.goto(base + path, { waitUntil: 'networkidle' });
       assert.equal(response.status(), 200, path);
       const title = await page.title();
@@ -28,7 +28,7 @@ const id = '00000000-0000-4000-8000-000000000456';
       assert.equal((await page.title()).includes(id), false, 'No identifier in metadata title');
     }
     const sitemap = await (await context.request.get(base + '/sitemap.xml')).text();
-    assert.ok(sitemap.includes('<loc>' + origin + '/tour</loc>'));
+    assert.ok(sitemap.includes('<loc>' + origin + '/demo</loc>'));
     assert.ok(!sitemap.includes('/i/'));
     const robots = await (await context.request.get(base + '/robots.txt')).text();
     assert.ok(robots.includes('Disallow: /i/'));

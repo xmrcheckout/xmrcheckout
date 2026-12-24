@@ -164,7 +164,7 @@ docker compose up --build -d`}</code>
               </Link>
               <Link
                 className="inline-flex min-h-11 items-center justify-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
-                href="/tour"
+                href="/demo"
               >
                 {t("guides.selfHost.exploreDemo")}
               </Link>

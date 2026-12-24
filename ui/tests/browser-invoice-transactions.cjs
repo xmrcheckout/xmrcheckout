@@ -68,7 +68,7 @@ async function main() {
       await context.close();
     }
     const page = await browser.newPage();
-    await page.goto(base + '/tour');
+    await page.goto(base + '/demo');
     assert.equal(await page.getByRole('button', { name: 'View transactions', exact: true }).count(), 0);
     console.log('Invoice transaction browser checks passed');
   } finally { await browser.close(); }

@@ -6,9 +6,9 @@ import { getI18n } from "../lib/i18n/server";
 export default async function TourSteps() {
   const { t } = await getI18n();
   const steps = [
-    { href: "/tour?tab=invoices", label: t("tour.guide.stepCreate") },
-    { href: "/tour?tab=invoice&id=demo_inv_pending", label: t("tour.guide.stepCustomer") },
-    { href: "/tour?tab=invoice&id=demo_inv_pending&state=payment_detected", label: t("tour.guide.stepConfirm") },
+    { href: "/demo?tab=invoices", label: t("tour.guide.stepCreate") },
+    { href: "/demo?tab=invoice&id=demo_inv_pending", label: t("tour.guide.stepCustomer") },
+    { href: "/demo?tab=invoice&id=demo_inv_pending&state=payment_detected", label: t("tour.guide.stepConfirm") },
     { href: "/terminal/demo", label: t("tour.guide.stepTerminal") },
   ];
 

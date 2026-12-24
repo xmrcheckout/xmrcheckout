@@ -30,7 +30,7 @@ async function main() {
     // Exercise the public tour without submitting forms or touching merchant data.
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await visit(page, "/tour?tab=payment-links");
+      await visit(page, "/demo?tab=payment-links");
       const allowance = page.getByRole("region", { name: "Public invoice allowance", exact: true });
       await allowance.getByText("7 remaining · 3 used · Limit 10 per rolling 24 hours", { exact: true }).waitFor();
       const linkEditor = page.locator("details").filter({
@@ -48,7 +48,7 @@ async function main() {
         "New tour payment links inherit the account default of 1 at " + width,
       );
 
-      await visit(page, "/tour?tab=invoices");
+      await visit(page, "/demo?tab=invoices");
       await page.getByRole("button", { name: "Create invoice", exact: true }).click();
       const dialog = page.getByRole("dialog");
       await dialog.waitFor();

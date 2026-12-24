@@ -43,7 +43,7 @@ export default async function MarketingHomePage({
             {t("home.lead")}
           </p>
           <div className="home-actions" role="group" aria-label={t("home.primaryActions")}>
-            <Link className="home-button home-button-primary" href="/tour">
+            <Link className="home-button home-button-primary" href="/demo">
               {t("home.exploreDemo")}
             </Link>
             <LoginTrigger className="home-button home-button-secondary">

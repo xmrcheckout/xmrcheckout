@@ -17,6 +17,8 @@ async function contrast(page, edge = "top") {
   },edge);
   const samples=await page.evaluate(()=>{
     const root=document.querySelector('[role=dialog]') || document.body;
+    // A dialog's screenshot shows only the window, so the page's scroll position must not shift its samples.
+    const [scrolledX,scrolledY]=root===document.body?[scrollX,scrollY]:[0,0];
     const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT); const samples=[];
     while(walker.nextNode()) {
       const node=walker.currentNode, element=node.parentElement;
@@ -49,14 +51,14 @@ async function contrast(page, edge = "top") {
         if(right-left<=1 || bottom-top<=1) continue;
         if(element.closest('[role=dialog]') && (top<0 || bottom>innerHeight)) continue;
         samples.push({text:node.textContent.trim().slice(0,70),color:color.slice(0,3),alpha,required:large?3:4.5,
-          points:[.1,.5,.9].map(x=>[left+scrollX+(right-left)*x,top+scrollY+(bottom-top)/2])});
+          points:[.1,.5,.9].map(x=>[left+scrolledX+(right-left)*x,top+scrolledY+(bottom-top)/2])});
       }
     }
     for(const element of root.querySelectorAll('input:not([disabled]),textarea,select')) {
       const rect=element.getBoundingClientRect(); if(!rect.width || !rect.height || !element.checkVisibility() || (element.closest('[role=dialog]') && (rect.y<0 || rect.bottom>innerHeight))) continue;
       if([...document.querySelectorAll('details:not([open])')].some(detail=>detail.contains(element) && !detail.querySelector('summary')?.contains(element))) continue;
       const color=getComputedStyle(element).borderTopColor.match(/[\d.]+/g)?.map(Number);
-      if(color) samples.push({text:'Control boundary: '+(element.id || element.tagName),color:color.slice(0,3),alpha:color[3]??1,required:3,points:[[rect.x+scrollX+rect.width/2,rect.y+scrollY+rect.height/2]]});
+      if(color) samples.push({text:'Control boundary: '+(element.id || element.tagName),color:color.slice(0,3),alpha:color[3]??1,required:3,points:[[rect.x+scrolledX+rect.width/2,rect.y+scrolledY+rect.height/2]]});
     }
     return samples;
   });

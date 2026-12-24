@@ -78,7 +78,7 @@ export function SignEditor({ url, title, price, sample = false }: { url: string;
         {check(t("paymentLinks.signPage.showUrl"), showUrl, setShowUrl)}
       </fieldset>
     </section>
-    <article aria-label={t("paymentLinks.signPage.preview")} className={`print-sign mt-3 grid print:mx-auto justify-items-center rounded-2xl border border-stroke bg-white text-center ${look.article}`}>
+    <article aria-label={t("paymentLinks.signPage.preview")} className={`print-sign mt-3 grid grid-cols-1 print:mx-auto justify-items-center rounded-2xl border border-stroke bg-white text-center ${look.article}`}>
       {sample ? <p className="w-full rounded-xl border-2 border-dashed border-ink px-3 py-2 text-sm font-semibold">{t("demo.simulatedNoPayment")}</p> : null}
       {showHeader ? <ButtonImage url={url} options={design.preview} className={`block h-auto max-w-full ${look.header}`} /> : null}
       {heading.trim() ? <p className={`break-words font-sans font-semibold ${look.heading}`}>{heading}</p> : null}

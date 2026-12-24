@@ -1175,6 +1175,16 @@
     "eyebrow": "Área de trabalho de demonstração",
     "title": "Veja como funciona o XMR Checkout",
     "intro": "Explore faturas de exemplo, páginas de pagamento para clientes, links de pagamento, um terminal presencial e notificações da loja. Toda a atividade é simulada; não é necessário conectar uma carteira nem fazer pagamentos.",
+    "guide": {
+      "stepsLabel": "Acompanhe uma venda passo a passo ou explore livremente.",
+      "stepCreate": "Crie uma fatura",
+      "stepCustomer": "Veja a visão do cliente",
+      "stepConfirm": "Acompanhe as confirmações",
+      "stepTerminal": "Experimente o caixa de demonstração",
+      "nextTitle": "Use o XMR Checkout com a sua própria carteira",
+      "nextBoundary": "O acesso somente leitura usa o seu endereço principal e a sua chave de visualização privada para acompanhar os pagamentos recebidos. Ele não pode gastar fundos.",
+      "nextGuide": "Escolha um guia de configuração"
+    },
     "sections": "Seções da demonstração",
     "simulated": "Simulado",
     "healthHelp": "Serviços simulados de observação de pagamentos estão disponíveis nesta demonstração.",

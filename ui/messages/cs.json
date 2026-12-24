@@ -1199,6 +1199,16 @@
     "eyebrow": "Ukázkový pracovní prostor",
     "title": "Podívejte se, jak funguje XMR Checkout",
     "intro": "Prozkoumejte ukázkové platební výzvy, platební stránky pro zákazníky, platební odkazy, terminál pro prodej na místě a oznámení pro obchod. Veškerá aktivita je simulovaná; není potřeba připojovat peněženku ani platit.",
+    "guide": {
+      "stepsLabel": "Projděte si prodej krok za krokem, nebo ukázku volně prozkoumejte.",
+      "stepCreate": "Vytvořte platební výzvu",
+      "stepCustomer": "Podívejte se očima zákazníka",
+      "stepConfirm": "Sledujte potvrzení",
+      "stepTerminal": "Vyzkoušejte ukázkovou pokladnu",
+      "nextTitle": "Používejte XMR Checkout s vlastní peněženkou",
+      "nextBoundary": "Přístup pouze pro prohlížení používá vaši primární adresu a soukromý klíč pro prohlížení ke sledování příchozích plateb. Neumožňuje utratit prostředky.",
+      "nextGuide": "Vyberte návod k nastavení"
+    },
     "sections": "Sekce dema",
     "simulated": "Simulováno",
     "healthHelp": "Pro toto demo jsou k dispozici simulované služby sledování plateb.",

@@ -1163,6 +1163,16 @@
     "eyebrow": "演示工作区",
     "title": "了解 XMR Checkout 的工作方式",
     "intro": "浏览示例账单、顾客结账页面、付款链接、线下收款终端和商店通知。所有活动均为模拟；无需连接钱包，也无需付款。",
+    "guide": {
+      "stepsLabel": "按步骤了解一笔销售，也可以自由浏览。",
+      "stepCreate": "创建账单",
+      "stepCustomer": "以顾客身份查看",
+      "stepConfirm": "跟踪确认进度",
+      "stepTerminal": "试用演示收银台",
+      "nextTitle": "用你自己的钱包使用 XMR Checkout",
+      "nextBoundary": "只读访问使用你的主地址和私有查看密钥来检测转入的付款。它无法花费资金。",
+      "nextGuide": "选择设置指南"
+    },
     "sections": "演示栏目",
     "simulated": "模拟",
     "healthHelp": "此演示提供模拟的付款观测服务。",

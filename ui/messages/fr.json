@@ -1175,6 +1175,16 @@
     "eyebrow": "Espace de démonstration",
     "title": "Découvrez comment fonctionne XMR Checkout",
     "intro": "Explorez des exemples de factures, de pages de paiement client, de liens de paiement, un terminal pour la vente en personne et des notifications de boutique. Toute l’activité est simulée ; aucune connexion de portefeuille ni aucun paiement n’est nécessaire.",
+    "guide": {
+      "stepsLabel": "Suivez une vente étape par étape ou explorez librement.",
+      "stepCreate": "Créez une facture",
+      "stepCustomer": "Voyez-la côté client",
+      "stepConfirm": "Suivez les confirmations",
+      "stepTerminal": "Essayez la caisse de démo",
+      "nextTitle": "Utilisez XMR Checkout avec votre propre portefeuille",
+      "nextBoundary": "L’accès en lecture seule utilise votre adresse principale et votre clé de visualisation privée pour détecter les paiements entrants. Il ne permet pas de dépenser de fonds.",
+      "nextGuide": "Choisir un guide de configuration"
+    },
     "sections": "Sections de la démo",
     "simulated": "Simulé",
     "healthHelp": "Des services simulés d’observation des paiements sont disponibles pour cette démo.",

@@ -1175,6 +1175,16 @@
     "eyebrow": "Demo workspace",
     "title": "See how XMR Checkout works",
     "intro": "Explore sample invoices, customer checkout pages, payment links, an in-person terminal, and store notifications. All activity is simulated; no wallet connection or payment is required.",
+    "guide": {
+      "stepsLabel": "Follow a sale step by step, or explore freely.",
+      "stepCreate": "Create an invoice",
+      "stepCustomer": "View as customer",
+      "stepConfirm": "Watch it confirm",
+      "stepTerminal": "Try the demo till",
+      "nextTitle": "Use XMR Checkout with your own wallet",
+      "nextBoundary": "View-only access uses your primary address and private view key to watch for incoming payments. It cannot spend funds.",
+      "nextGuide": "Choose a setup guide"
+    },
     "sections": "Demo sections",
     "simulated": "Simulated",
     "healthHelp": "Simulated payment observation services are available for this demo.",

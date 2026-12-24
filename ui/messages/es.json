@@ -1175,6 +1175,16 @@
     "eyebrow": "Espacio de demostración",
     "title": "Descubre cómo funciona XMR Checkout",
     "intro": "Explora facturas de ejemplo, páginas de pago para clientes, enlaces de pago, un terminal presencial y notificaciones a la tienda. Toda la actividad es simulada; no hace falta conectar una billetera ni pagar.",
+    "guide": {
+      "stepsLabel": "Sigue una venta paso a paso o explora libremente.",
+      "stepCreate": "Crea una factura",
+      "stepCustomer": "Mírala como cliente",
+      "stepConfirm": "Sigue las confirmaciones",
+      "stepTerminal": "Prueba la caja de demostración",
+      "nextTitle": "Usa XMR Checkout con tu propia billetera",
+      "nextBoundary": "El acceso de solo lectura usa tu dirección principal y tu clave privada de visualización para detectar los pagos entrantes. No puede gastar fondos.",
+      "nextGuide": "Elige una guía de configuración"
+    },
     "sections": "Secciones de la demostración",
     "simulated": "Simulado",
     "healthHelp": "Los servicios simulados de observación de pagos están disponibles en esta demostración.",

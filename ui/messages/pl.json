@@ -1199,6 +1199,16 @@
     "eyebrow": "Obszar roboczy demo",
     "title": "Zobacz, jak działa XMR Checkout",
     "intro": "Przejrzyj przykładowe prośby o płatność, strony płatności dla klientów, linki płatności, terminal do sprzedaży na miejscu i powiadomienia dla sklepu. Cała aktywność jest symulowana; nie trzeba łączyć portfela ani płacić.",
+    "guide": {
+      "stepsLabel": "Prześledź sprzedaż krok po kroku albo przeglądaj swobodnie.",
+      "stepCreate": "Utwórz prośbę o płatność",
+      "stepCustomer": "Zobacz widok klienta",
+      "stepConfirm": "Śledź potwierdzenia",
+      "stepTerminal": "Wypróbuj kasę demo",
+      "nextTitle": "Używaj XMR Checkout z własnym portfelem",
+      "nextBoundary": "Dostęp tylko do odczytu używa twojego adresu głównego i prywatnego klucza widoku, aby wykrywać płatności przychodzące. Nie pozwala wydawać środków.",
+      "nextGuide": "Wybierz poradnik konfiguracji"
+    },
     "sections": "Sekcje demo",
     "simulated": "Symulowane",
     "healthHelp": "W tym demo dostępne są symulowane usługi obserwowania płatności.",

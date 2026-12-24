@@ -1175,6 +1175,16 @@
     "eyebrow": "Area di lavoro demo",
     "title": "Scopri come funziona XMR Checkout",
     "intro": "Esplora richieste di pagamento di esempio, pagine di pagamento per i clienti, link di pagamento, un terminale per la vendita di persona e notifiche al negozio. Tutta l'attività è simulata; non servono né il collegamento di un portafoglio né pagamenti.",
+    "guide": {
+      "stepsLabel": "Segui una vendita passo dopo passo o esplora liberamente.",
+      "stepCreate": "Crea una richiesta di pagamento",
+      "stepCustomer": "Guardala come cliente",
+      "stepConfirm": "Segui le conferme",
+      "stepTerminal": "Prova la cassa demo",
+      "nextTitle": "Usa XMR Checkout con il tuo portafoglio",
+      "nextBoundary": "L'accesso in sola lettura usa il tuo indirizzo principale e la tua chiave di visualizzazione privata per rilevare i pagamenti in arrivo. Non può spendere fondi.",
+      "nextGuide": "Scegli una guida alla configurazione"
+    },
     "sections": "Sezioni della demo",
     "simulated": "Simulato",
     "healthHelp": "In questa demo sono disponibili servizi simulati di osservazione dei pagamenti.",

@@ -12,6 +12,8 @@ import SalesChannelCards from "../../../components/sales-channel-cards";
 import PageIntroBand from "../../../components/page-intro-band";
 import StatusBadge, { type StatusTone } from "../../../components/status-badge";
 import TourInvoicePreview from "../../../components/tour-invoice-preview";
+import TourNextStep from "../../../components/tour-next-step";
+import TourSteps from "../../../components/tour-steps";
 import WebhookHistoryPanel from "../../../components/webhook-history-panel";
 import WebhookSection from "../../../components/webhook-section";
 import WorkspaceNav from "../../../components/workspace-nav";
@@ -539,6 +541,7 @@ export default async function TourPage({
             </p>
           }
         /> : <p className="border-b border-stroke pb-3 text-sm">{rich(t("tour.banner"), { strong: (text) => <strong>{text}</strong> })}</p>}
+        {activeTab === "overview" ? <TourSteps /> : null}
       </section>
 
       <section className="mx-auto mt-6 grid w-full max-w-7xl gap-7 lg:grid-cols-[250px_minmax(0,1fr)] lg:gap-10">
@@ -831,6 +834,8 @@ export default async function TourPage({
               ) : null}
             </section>
           ) : null}
+
+          <TourNextStep />
         </div>
       </section>
     </main>

@@ -1175,6 +1175,16 @@
     "eyebrow": "Demo-Arbeitsbereich",
     "title": "So funktioniert XMR Checkout",
     "intro": "Sehen Sie sich Beispielrechnungen, Checkout-Seiten für Kunden, Zahlungslinks, ein Terminal für den Verkauf vor Ort und Shop-Benachrichtigungen an. Alle Aktivitäten sind simuliert; es ist weder eine Wallet-Verbindung noch eine Zahlung erforderlich.",
+    "guide": {
+      "stepsLabel": "Begleiten Sie einen Verkauf Schritt für Schritt oder sehen Sie sich frei um.",
+      "stepCreate": "Rechnung erstellen",
+      "stepCustomer": "Als Kunde ansehen",
+      "stepConfirm": "Bestätigungen verfolgen",
+      "stepTerminal": "Demo-Kasse ausprobieren",
+      "nextTitle": "XMR Checkout mit Ihrer eigenen Wallet nutzen",
+      "nextBoundary": "Der reine Lesezugriff nutzt Ihre Hauptadresse und Ihren privaten View-Key, um eingehende Zahlungen zu erkennen. Gelder kann er nicht ausgeben.",
+      "nextGuide": "Anleitung zur Einrichtung wählen"
+    },
     "sections": "Demo-Bereiche",
     "simulated": "Simuliert",
     "healthHelp": "Für diese Demo stehen simulierte Dienste zur Zahlungsbeobachtung bereit.",

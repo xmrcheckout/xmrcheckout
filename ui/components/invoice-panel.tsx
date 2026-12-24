@@ -33,6 +33,7 @@ import AccessibleDialog from "./accessible-dialog";
 import InvoiceTransactionsDialog from "./invoice-transactions-dialog";
 import StatusBadge, { type StatusTone } from "./status-badge";
 import StatusRefreshButton from "./status-refresh-button";
+import { demoInvoiceHref } from "../lib/demo-links";
 import { demoRates } from "../lib/simulated-invoice";
 
 import {
@@ -1216,6 +1217,11 @@ export default function InvoicePanel({
   const statusTone = (status: InvoiceItem["status"]): StatusTone =>
     invoiceStatusTones[status];
 
+  // The tour opens its simulated customer page in place; the dashboard opens the public page in a new tab.
+  const invoiceLink = (invoiceId: string) => mode === "tour"
+    ? { href: demoInvoiceHref(invoiceId) }
+    : { href: `/invoice/${invoiceId}`, target: "_blank", rel: "noreferrer" };
+
   const applySearch = () => {
     router.push(buildInvoicesHref({ q: searchInput }));
   };
@@ -1399,21 +1405,13 @@ export default function InvoicePanel({
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div className="min-w-0 grid gap-1 text-left">
                         {context.title ? <p className="break-words text-sm font-semibold">{context.title}</p> : null}
-                        {mode === "tour" ? (
-                          <span className="w-fit break-all font-mono text-xs font-semibold text-ink underline underline-offset-4">
-                            {invoice.id}
-                          </span>
-                        ) : (
-                          <Link
-                            className="w-fit break-all font-mono text-xs font-semibold text-ink underline underline-offset-4"
-                            prefetch={false}
-                            href={`/invoice/${invoice.id}`}
-                            target="_blank"
-                            rel="noreferrer"
-                          >
-                            {invoice.id}
-                          </Link>
-                        )}
+                        <Link
+                          className="w-fit break-all font-mono text-xs font-semibold text-ink underline underline-offset-4"
+                          prefetch={false}
+                          {...invoiceLink(invoice.id)}
+                        >
+                          {invoice.id}
+                        </Link>
                         <span className="truncate text-xs text-ink-soft">
                           {invoice.address.slice(0, 18)}…
                           {invoice.address.slice(-10)}
@@ -1468,17 +1466,13 @@ export default function InvoicePanel({
                       </p>
                     </div>
                     <div className="mt-3 flex flex-wrap gap-2">
-                      {mode !== "tour" ? (
-                        <Link
-                          className={smallSecondaryButton}
-                          prefetch={false}
-                          href={`/invoice/${invoice.id}`}
-                          target="_blank"
-                          rel="noreferrer"
-                        >
-                          {t("dashboard.invoices.open")}
-                        </Link>
-                      ) : null}
+                      <Link
+                        className={smallSecondaryButton}
+                        prefetch={false}
+                        {...invoiceLink(invoice.id)}
+                      >
+                        {t("dashboard.invoices.open")}
+                      </Link>
                       <button
                         className={smallSecondaryButton}
                         type="button"
@@ -1680,25 +1674,14 @@ export default function InvoicePanel({
                           <td className="min-w-0 px-4 py-3 align-top">
                             <div className="grid min-w-0 gap-1 text-left">
                               {context.title ? <p className="break-words text-sm font-semibold">{context.title}</p> : null}
-                              {mode === "tour" ? (
-                                <span
-                                  className="block truncate font-mono text-xs text-ink underline underline-offset-4"
-                                  title={invoice.id}
-                                >
-                                  {invoice.id}
-                                </span>
-                              ) : (
-                                <Link
-                                  className="block truncate font-mono text-xs text-ink underline underline-offset-4"
-                                  prefetch={false}
-                                  href={`/invoice/${invoice.id}`}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                  title={invoice.id}
-                                >
-                                  {invoice.id}
-                                </Link>
-                              )}
+                              <Link
+                                className="block truncate font-mono text-xs text-ink underline underline-offset-4"
+                                prefetch={false}
+                                {...invoiceLink(invoice.id)}
+                                title={invoice.id}
+                              >
+                                {invoice.id}
+                              </Link>
                               <span className="truncate text-xs text-ink-soft/80">
                                 {invoice.address.slice(0, 18)}…
                                 {invoice.address.slice(-10)}
@@ -1741,17 +1724,13 @@ export default function InvoicePanel({
                           </td>
                           <td className="border-l border-stroke px-4 py-3 align-top">
                             <div className="flex min-w-0 flex-wrap gap-2">
-                              {mode !== "tour" ? (
-                                <Link
-                                  className={smallSecondaryButton}
-                                  prefetch={false}
-                                  href={`/invoice/${invoice.id}`}
-                                  target="_blank"
-                                  rel="noreferrer"
-                                >
-                                  {t("dashboard.invoices.open")}
-                                </Link>
-                              ) : null}
+                              <Link
+                                className={smallSecondaryButton}
+                                prefetch={false}
+                                {...invoiceLink(invoice.id)}
+                              >
+                                {t("dashboard.invoices.open")}
+                              </Link>
                               <button
                                 className={smallSecondaryButton}
                                 type="button"

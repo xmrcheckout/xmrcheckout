@@ -17,3 +17,11 @@ test('simulation replaces scenarios consistently for zero, one and two confirmat
     assert.equal(simulatedInvoice('pending',target,created).timeline.length,1);
   }
 });
+test('a sample invoice keeps its own detection and confirmation times, in order', () => {
+  const created='2026-01-01T12:00:00.000Z', detectedAt='2026-01-01T13:42:00.000Z', confirmedAt='2026-01-01T13:54:00.000Z';
+  const times=(status,observed)=>simulatedInvoice(status,2,created,null,observed).timeline.map(e=>e.value);
+  assert.deepEqual(times('confirmed',{detectedAt,confirmedAt}),[created,detectedAt,confirmedAt]);
+  assert.deepEqual(times('confirmed',{detectedAt,confirmedAt:null}),[created,detectedAt,'2026-01-01T13:43:00.000Z']);
+  assert.deepEqual(times('payment_detected',{detectedAt:null}),[created,'2026-01-01T12:01:00.000Z']);
+  assert.deepEqual(times('pending',{detectedAt,confirmedAt}),[created]);
+});

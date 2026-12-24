@@ -6,6 +6,12 @@ const noFramePaths = ["/dashboard", "/dashboard/:path*", "/login", "/welcome", "
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // The tour's sample payment links open its simulated checkout. Real link tokens are 43 random characters.
+  async redirects() {
+    return [
+      { source: "/pay/demo_link_:name([a-z]+)", destination: "/tour?tab=invoice&link=demo_link_:name", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

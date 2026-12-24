@@ -7,9 +7,9 @@ import StatusBadge from "./status-badge";
 
 type PreviewProps = { amount: string; amountText?: string; target: number; description?: string; expiry?: string };
 
-export function useSimulatedInvoice(target: number, initialStatus: SimulatedStatus = "pending", createdAt?: string, expiresAt?: string | null) {
+export function useSimulatedInvoice(target: number, initialStatus: SimulatedStatus = "pending", createdAt?: string, expiresAt?: string | null, observed?: Parameters<typeof simulatedInvoice>[4]) {
   const [status, setStatus] = useState<SimulatedStatus>(initialStatus);
-  return { snapshot: simulatedInvoice(status, target, createdAt, expiresAt), setStatus };
+  return { snapshot: simulatedInvoice(status, target, createdAt, expiresAt, observed), setStatus };
 }
 
 export default function SimulatedCheckoutPreview(props: PreviewProps) {

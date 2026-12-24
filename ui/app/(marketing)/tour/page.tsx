@@ -16,7 +16,9 @@ import WebhookHistoryPanel from "../../../components/webhook-history-panel";
 import WebhookSection from "../../../components/webhook-section";
 import WorkspaceNav from "../../../components/workspace-nav";
 import { FIAT_CURRENCY_SUGGESTIONS } from "../../../lib/fiat-currencies";
-import { invoiceStatusName } from "../../../lib/invoice-status";
+import { demoInvoiceHref } from "../../../lib/demo-links";
+import { invoiceStatuses, invoiceStatusName, type InvoiceStatus } from "../../../lib/invoice-status";
+import type { SimulatedStatus } from "../../../lib/simulated-invoice";
 import { rich } from "../../../lib/i18n/rich";
 import { getI18n } from "../../../lib/i18n/server";
 import { utcTimestamp } from "../../../lib/timestamps";
@@ -29,16 +31,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const tabs = ["overview", "invoices", "invoice", "payment-links", "terminals", "webhooks"] as const;
 const webhookTabs = ["settings", "history"] as const;
-const invoiceStatuses = [
-  "pending",
-  "payment_detected",
-  "confirmed",
-  "expired",
-  "invalid",
-] as const;
 type TourTab = (typeof tabs)[number];
 type WebhookTab = (typeof webhookTabs)[number];
-type InvoiceStatus = (typeof invoiceStatuses)[number];
 
 const tabDetails = (t: T): Record<
   TourTab,
@@ -83,7 +77,7 @@ type InvoiceSummary = {
   address: string;
   subaddress_index?: number | null;
   amount_xmr: string;
-  status: InvoiceStatus;
+  status: SimulatedStatus;
   confirmation_target: number;
   confirmations?: number | null;
   paid_after_expiry?: boolean;
@@ -204,7 +198,7 @@ const buildNowFixture = (t: T) => {
       detected_at: null,
       confirmed_at: null,
       expires_at: iso(-4.8 * 24 * 60 * 60 * 1000),
-      metadata: { origin: "payment_link", payment_link: { id: "demo_link_ebook", title: t("tour.fixture.linkEbook") } },
+      metadata: { origin: "payment_link", description: t("tour.fixture.linkEbook"), payment_link: { id: "demo_link_ebook", title: t("tour.fixture.linkEbook") } },
     },
   ];
 
@@ -333,9 +327,27 @@ const buildNowFixture = (t: T) => {
     },
   ];
 
+  // What a customer gets after opening a sample link; the tip jar shows an example amount.
+  const linkInvoice = (link: PaymentLinkData): InvoiceSummary => ({
+    id: link.id.replace("demo_link_", "demo_inv_link_"),
+    address: `${exampleAddress}_006`,
+    subaddress_index: 17,
+    amount_xmr: link.amount_xmr ?? "0.01",
+    status: "pending",
+    confirmation_target: link.confirmation_target,
+    confirmations: 0,
+    created_at: iso(0),
+    archived_at: null,
+    detected_at: null,
+    confirmed_at: null,
+    expires_at: iso(30 * 60 * 1000),
+    metadata: { description: link.title },
+  });
+
   return {
     defaultConfirmationTarget: 1,
     invoices,
+    linkInvoice,
     webhooks,
     deliveries,
     paymentLinks,
@@ -377,10 +389,10 @@ export default async function TourPage({
   const invoiceSearchQuery = activeTab === "invoices" ? (queryValue ?? "") : "";
   const statusParam = resolvedSearchParams?.status;
   const statusValue = Array.isArray(statusParam) ? statusParam[0] : statusParam;
-  const invoiceStatusFilter: InvoiceStatus | "all" =
+  const invoiceStatusFilter: InvoiceStatus | "active" | "all" =
     activeTab === "invoices" &&
-    invoiceStatuses.includes(statusValue as InvoiceStatus)
-      ? (statusValue as InvoiceStatus)
+    (statusValue === "active" || invoiceStatuses.includes(statusValue as InvoiceStatus))
+      ? (statusValue as InvoiceStatus | "active")
       : "all";
   const invoiceSource =
     activeTab === "invoices" ? invoiceSourceFilter(resolvedSearchParams?.source) : "all";
@@ -400,7 +412,10 @@ export default async function TourPage({
       : "desc";
 
   const fixture = buildNowFixture(t);
-  const exampleInvoice =
+  const previewLink = fixture.paymentLinks.find((link) => link.id === resolvedSearchParams?.link);
+  const previewInvoice =
+    (previewLink ? fixture.linkInvoice(previewLink) : null) ??
+    fixture.invoices.find((invoice) => invoice.id === resolvedSearchParams?.id) ??
     fixture.invoices.find((invoice) => invoice.status === "payment_detected") ??
     fixture.invoices[0]!;
   const invoices = includeArchived
@@ -432,6 +447,7 @@ export default async function TourPage({
   const recentInvoiceItems = invoices.slice(0, 5).map((invoice) => ({
     title: invoiceContext(invoice.metadata, (order) => t("dashboard.invoices.orderLabel", { order })).title ?? invoice.id,
     invoiceId: invoice.id,
+    href: demoInvoiceHref(invoice.id),
     detail: [sourceLabel(invoiceContext(invoice.metadata).source, t), t("dashboard.page.createdAt", { date: utcTimestamp(invoice.created_at, t) })].filter(Boolean).join(" · "),
     status: invoiceStatusName(invoice.status, t),
     tone:
@@ -503,9 +519,11 @@ export default async function TourPage({
   ];
 
   const subTabBaseClass =
-    "inline-flex items-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink-soft transition hover:border-ink/40 hover:bg-white";
+    "inline-flex items-center rounded-xl border px-4 py-2 text-sm font-semibold transition";
   const subTabActiveClass =
     "border-ink bg-ink text-cream";
+  const subTabInactiveClass =
+    "border-stroke bg-white/70 text-ink-soft hover:border-ink/40 hover:bg-white";
 
   return (
     <main id="main-content" tabIndex={-1} className="px-[6vw] pb-16 pt-8 text-ink">
@@ -609,8 +627,10 @@ export default async function TourPage({
                   <div className="mt-4">
                     {recentInvoiceItems.length > 0 ? (
                       recentInvoiceItems.map((item) => (
-                        <div
-                          className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 border-t border-stroke py-3 first:border-t-0 first:pt-0 last:pb-0"
+                        <Link
+                          className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 border-t border-stroke py-3 first:border-t-0 first:pt-0 last:pb-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50"
+                          prefetch={false}
+                          href={item.href}
                           key={`${item.title}-${item.detail}`}
                         >
                           <span
@@ -629,7 +649,7 @@ export default async function TourPage({
                               {item.detail}
                             </p>
                           </div>
-                        </div>
+                        </Link>
                       ))
                     ) : (
                       <p className="text-sm text-ink-soft">
@@ -745,7 +765,7 @@ export default async function TourPage({
           ) : null}
 
           {activeTab === "invoice" ? (
-            <TourInvoicePreview invoice={exampleInvoice} />
+            <TourInvoicePreview key={previewInvoice.id} invoice={previewInvoice} />
           ) : null}
 
           {activeTab === "payment-links" ? (
@@ -794,7 +814,7 @@ export default async function TourPage({
                     key={tab}
                     aria-current={activeWebhookTab === tab ? "page" : undefined}
                     className={`${subTabBaseClass} ${
-                      activeWebhookTab === tab ? subTabActiveClass : ""
+                      activeWebhookTab === tab ? subTabActiveClass : subTabInactiveClass
                     }`}
                     href={`/tour?tab=webhooks&webhook_tab=${tab}`}
                   >

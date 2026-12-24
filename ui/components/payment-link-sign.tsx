@@ -33,7 +33,7 @@ const sizes: Record<PaperSize, { page: string; article: string; header: string; 
 };
 
 // Nothing here is saved: the merchant arranges the sign, then prints it.
-export function SignEditor({ url, title, price }: { url: string; title: string; price: string | null }) {
+export function SignEditor({ url, title, price, sample = false }: { url: string; title: string; price: string | null; sample?: boolean }) {
   const { t } = useI18n();
   const id = useId();
   const design = useButtonDesign({ text: t("paymentLinks.signPage.headerText"), sub: t("paymentLinks.signPage.headerSub"), theme: "dark" });
@@ -79,6 +79,7 @@ export function SignEditor({ url, title, price }: { url: string; title: string; 
       </fieldset>
     </section>
     <article aria-label={t("paymentLinks.signPage.preview")} className={`print-sign mt-3 grid print:mx-auto justify-items-center rounded-2xl border border-stroke bg-white text-center ${look.article}`}>
+      {sample ? <p className="w-full rounded-xl border-2 border-dashed border-ink px-3 py-2 text-sm font-semibold">{t("demo.simulatedNoPayment")}</p> : null}
       {showHeader ? <ButtonImage url={url} options={design.preview} className={`block h-auto max-w-full ${look.header}`} /> : null}
       {heading.trim() ? <p className={`break-words font-sans font-semibold ${look.heading}`}>{heading}</p> : null}
       {note.trim() ? <p className={`break-words ${look.note}`}>{note}</p> : null}

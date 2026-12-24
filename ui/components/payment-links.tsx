@@ -13,6 +13,7 @@ import PaymentButtonEditor from "./payment-button-editor";
 import DetailTabs, { type DetailTab } from "./detail-tabs";
 import { PrintSignButton, SignEditor } from "./payment-link-sign";
 import { signXmrAmount } from "../lib/payment-button";
+import { demoPaymentLinkHref } from "../lib/demo-links";
 
 export type PaymentLinkUsage = { remaining: number; used: number; daily_limit: number; window_hours: number; retrieved_at: string; supported_currencies?: string[] };
 
@@ -102,7 +103,7 @@ export async function PaymentLinksView({ links, usage, addressStatus, target, se
             <td data-label={t("paymentLinks.colLink")} className={cell}>
               <span className="inline-flex items-center gap-2 align-middle">
                 <CopyIconButton value={link.url} label={t("paymentLinks.copyLink", { title: link.title })} />
-                <a href={tour ? "/tour?tab=invoice" : link.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stroke bg-white/80 text-ink-soft transition hover:border-ink/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2" aria-label={t("paymentLinks.openLink", { title: link.title })} title={t("paymentLinks.openLink", { title: link.title })}>
+                <a href={tour ? demoPaymentLinkHref(link.id) : link.url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-stroke bg-white/80 text-ink-soft transition hover:border-ink/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2" aria-label={t("paymentLinks.openLink", { title: link.title })} title={t("paymentLinks.openLink", { title: link.title })}>
                   <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" strokeLinecap="round" strokeLinejoin="round" /></svg>
                 </a>
               </span>
@@ -143,13 +144,13 @@ function PaymentLinkDetail({ link, currencies, mode, t }: { link: PaymentLinkDat
   const tabs: DetailTab[] = [
     { id: "settings", label: t("paymentLinks.settings"), content: <PaymentLinkEditor currencies={currencies} link={link} mode={mode} /> },
     { id: "button", label: t("paymentLinks.shareButton"), content: <div className={panelClass}>
-      <PaymentButtonEditor url={link.url} initialText={link.button_text} previewHref={tour ? "/tour?tab=invoice" : link.url} autoCreate={link.auto_create_invoice} />
+      <PaymentButtonEditor url={link.url} initialText={link.button_text} previewHref={tour ? demoPaymentLinkHref(link.id) : link.url} autoCreate={link.auto_create_invoice} />
     </div> },
     { id: "sign", label: t("paymentLinks.shareSign"), content: <div className={panelClass}>
       <p className="text-sm text-ink-soft">{t("paymentLinks.signPage.help")}</p>
       {!link.enabled ? <p role="alert" className="rounded-xl border border-clay p-3">{t("paymentLinks.signPage.disabled")}</p> : null}
       <div><PrintSignButton /></div>
-      <SignEditor url={link.url} title={link.title} price={signPrice ? `${formatXmrAmount(signPrice)} XMR` : null} />
+      <SignEditor url={link.url} title={link.title} price={signPrice ? `${formatXmrAmount(signPrice)} XMR` : null} sample={tour} />
     </div> },
   ];
   return <section className="grid min-w-0 gap-6">

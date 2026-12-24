@@ -488,9 +488,11 @@ export default async function DashboardPage({
   });
   const reconcilerStatusBadge = reconcilerBadge(systemStatus, t);
   const subTabBaseClass =
-    "inline-flex items-center rounded-xl border border-stroke bg-white/70 px-4 py-2 text-sm font-semibold text-ink-soft transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2";
+    "inline-flex items-center rounded-xl border px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2";
   const subTabActiveClass =
     "border-ink bg-ink text-cream";
+  const subTabInactiveClass =
+    "border-stroke bg-white/70 text-ink-soft hover:border-ink/40 hover:bg-white";
   const overviewMetrics = [
     {
       title: t("dashboard.page.invoicesToday"),
@@ -934,7 +936,7 @@ export default async function DashboardPage({
                     key={tab}
                     aria-current={activeWebhookTab === tab ? "page" : undefined}
                     className={`${subTabBaseClass} ${
-                      activeWebhookTab === tab ? subTabActiveClass : ""
+                      activeWebhookTab === tab ? subTabActiveClass : subTabInactiveClass
                     }`}
                     href={`/dashboard?tab=webhooks&webhook_tab=${tab}`}
                   >

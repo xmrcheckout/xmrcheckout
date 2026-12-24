@@ -33,7 +33,7 @@ export default function TourInvoicePreview({
   const { t } = useI18n();
   const description = typeof invoice.metadata?.description === "string" ? invoice.metadata.description : undefined;
   const formatTimestamp = (value: string | null) => formatTimestampFor(value, t);
-  const { snapshot, setStatus } = useSimulatedInvoice(invoice.confirmation_target, invoice.status, invoice.created_at, invoice.expires_at);
+  const { snapshot, setStatus } = useSimulatedInvoice(invoice.confirmation_target, invoice.status, invoice.created_at, invoice.expires_at, { detectedAt: invoice.detected_at, confirmedAt: invoice.confirmed_at });
   const { confirmations, timeline: timelineItems } = snapshot;
 
   return (

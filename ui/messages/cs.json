@@ -899,7 +899,7 @@
   "transactions": {
     "loadFailed": "Zaznamenané transakce se nepodařilo načíst.",
     "title": "Zaznamenané transakce",
-    "help": "Toto jsou pozorování, která platební systém zaznamenal pro tuto platební výzvu. Pokud nějaká platba chybí, porovnejte adresu platební výzvy a ID transakce se svou peněženkou. Peněženka může platbu zobrazit dříve, než ji platební systém zjistí.",
+    "help": "Toto jsou pozorování, která XMR Checkout zaznamenal pro tuto platební výzvu. Pokud nějaká platba chybí, porovnejte adresu platební výzvy a ID transakce se svou peněženkou. Peněženka může platbu zobrazit dříve, než ji XMR Checkout zjistí.",
     "recorded": "Transakce zaznamenané u této platební výzvy",
     "loading": "Načítají se zaznamenané transakce...",
     "none": "Nejsou zaznamenány žádné transakce.",
@@ -1222,7 +1222,7 @@
     "todayDetail": "Vytvořené v tomto simulovaném pracovním prostoru.",
     "environment": "Ukázkové prostředí",
     "eyebrow": "Ukázkový pracovní prostor",
-    "title": "Podívejte se, jak fungují platby v Monero",
+    "title": "Podívejte se, jak funguje XMR Checkout",
     "intro": "Prozkoumejte ukázkové platební výzvy, platební stránky pro zákazníky, platební odkazy, terminál pro prodej na místě a oznámení pro obchod. Veškerá aktivita je simulovaná; není potřeba připojovat peněženku ani platit.",
     "sections": "Sekce dema",
     "simulated": "Simulováno",

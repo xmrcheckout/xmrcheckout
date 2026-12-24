@@ -883,7 +883,7 @@
   "transactions": {
     "loadFailed": "Impossibile caricare le transazioni registrate.",
     "title": "Transazioni registrate",
-    "help": "Queste sono le osservazioni registrate dal checkout per questa richiesta di pagamento. Se manca un pagamento, confronta l'indirizzo della richiesta di pagamento e l'ID della transazione con il tuo portafoglio. Il tuo portafoglio potrebbe mostrare un pagamento prima che il checkout lo rilevi.",
+    "help": "Queste sono le osservazioni registrate da XMR Checkout per questa richiesta di pagamento. Se manca un pagamento, confronta l'indirizzo della richiesta di pagamento e l'ID della transazione con il tuo portafoglio. Il tuo portafoglio potrebbe mostrare un pagamento prima che XMR Checkout lo rilevi.",
     "recorded": "Transazioni registrate su questa richiesta di pagamento",
     "loading": "Caricamento delle transazioni registrate...",
     "none": "Nessuna transazione registrata.",
@@ -1198,7 +1198,7 @@
     "todayDetail": "Create in questa area di lavoro simulata.",
     "environment": "Ambiente demo",
     "eyebrow": "Area di lavoro demo",
-    "title": "Scopri come funziona il checkout Monero",
+    "title": "Scopri come funziona XMR Checkout",
     "intro": "Esplora richieste di pagamento di esempio, pagine di pagamento per i clienti, link di pagamento, un terminale per la vendita di persona e notifiche al negozio. Tutta l'attività è simulata; non servono né il collegamento di un portafoglio né pagamenti.",
     "sections": "Sezioni della demo",
     "simulated": "Simulato",

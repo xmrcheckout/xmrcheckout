@@ -883,7 +883,7 @@
   "transactions": {
     "loadFailed": "Erfasste Transaktionen konnten nicht geladen werden.",
     "title": "Erfasste Transaktionen",
-    "help": "Dies sind die vom Checkout erfassten Beobachtungen für diese Rechnung. Fehlt eine Zahlung, vergleichen Sie Rechnungsadresse und Transaktions-ID mit Ihrer eigenen Wallet. Ihre Wallet zeigt eine Zahlung möglicherweise an, bevor der Checkout sie erkennt.",
+    "help": "Dies sind die von XMR Checkout erfassten Beobachtungen für diese Rechnung. Fehlt eine Zahlung, vergleichen Sie Rechnungsadresse und Transaktions-ID mit Ihrer eigenen Wallet. Ihre Wallet zeigt eine Zahlung möglicherweise an, bevor XMR Checkout sie erkennt.",
     "recorded": "Für diese Rechnung erfasste Transaktionen",
     "loading": "Erfasste Transaktionen werden geladen...",
     "none": "Es sind keine Transaktionen erfasst.",
@@ -1198,7 +1198,7 @@
     "todayDetail": "In diesem simulierten Arbeitsbereich erstellt.",
     "environment": "Demo-Umgebung",
     "eyebrow": "Demo-Arbeitsbereich",
-    "title": "So funktioniert der Monero-Checkout",
+    "title": "So funktioniert XMR Checkout",
     "intro": "Sehen Sie sich Beispielrechnungen, Checkout-Seiten für Kunden, Zahlungslinks, ein Terminal für den Verkauf vor Ort und Shop-Benachrichtigungen an. Alle Aktivitäten sind simuliert; es ist weder eine Wallet-Verbindung noch eine Zahlung erforderlich.",
     "sections": "Demo-Bereiche",
     "simulated": "Simuliert",

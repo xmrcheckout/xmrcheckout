@@ -883,7 +883,7 @@
   "transactions": {
     "loadFailed": "Could not load recorded transactions.",
     "title": "Recorded transactions",
-    "help": "These are checkout’s recorded observations for this invoice. If a payment is missing, compare the invoice address and transaction ID with your own wallet. Your wallet may show a payment before checkout detects it.",
+    "help": "These are XMR Checkout’s recorded observations for this invoice. If a payment is missing, compare the invoice address and transaction ID with your own wallet. Your wallet may show a payment before XMR Checkout detects it.",
     "recorded": "Transactions recorded on this invoice",
     "loading": "Loading recorded transactions...",
     "none": "No transactions are recorded.",
@@ -1198,7 +1198,7 @@
     "todayDetail": "Created in this simulated workspace.",
     "environment": "Demo environment",
     "eyebrow": "Demo workspace",
-    "title": "See how Monero checkout works",
+    "title": "See how XMR Checkout works",
     "intro": "Explore sample invoices, customer checkout pages, payment links, an in-person terminal, and store notifications. All activity is simulated; no wallet connection or payment is required.",
     "sections": "Demo sections",
     "simulated": "Simulated",

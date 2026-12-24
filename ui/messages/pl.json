@@ -899,7 +899,7 @@
   "transactions": {
     "loadFailed": "Nie udało się wczytać zarejestrowanych transakcji.",
     "title": "Zarejestrowane transakcje",
-    "help": "To obserwacje zarejestrowane przez checkout dla tej prośby o płatność. Jeśli brakuje płatności, porównaj adres prośby i identyfikator transakcji z własnym portfelem. Portfel może pokazać płatność, zanim checkout ją wykryje.",
+    "help": "To obserwacje zarejestrowane przez XMR Checkout dla tej prośby o płatność. Jeśli brakuje płatności, porównaj adres prośby i identyfikator transakcji z własnym portfelem. Portfel może pokazać płatność, zanim XMR Checkout ją wykryje.",
     "recorded": "Transakcje zarejestrowane w tej prośbie o płatność",
     "loading": "Wczytywanie zarejestrowanych transakcji...",
     "none": "Brak zarejestrowanych transakcji.",
@@ -1222,7 +1222,7 @@
     "todayDetail": "Utworzone w tym symulowanym obszarze roboczym.",
     "environment": "Środowisko demo",
     "eyebrow": "Obszar roboczy demo",
-    "title": "Zobacz, jak działa checkout Monero",
+    "title": "Zobacz, jak działa XMR Checkout",
     "intro": "Przejrzyj przykładowe prośby o płatność, strony płatności dla klientów, linki płatności, terminal do sprzedaży na miejscu i powiadomienia dla sklepu. Cała aktywność jest symulowana; nie trzeba łączyć portfela ani płacić.",
     "sections": "Sekcje demo",
     "simulated": "Symulowane",

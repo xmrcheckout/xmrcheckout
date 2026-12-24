@@ -883,7 +883,7 @@
   "transactions": {
     "loadFailed": "No se pudieron cargar las transacciones registradas.",
     "title": "Transacciones registradas",
-    "help": "Estas son las observaciones registradas por el sistema de pago para esta factura. Si falta un pago, compara la dirección de la factura y el ID de transacción con tu propia billetera. Tu billetera puede mostrar un pago antes de que el sistema lo detecte.",
+    "help": "Estas son las observaciones registradas por XMR Checkout para esta factura. Si falta un pago, compara la dirección de la factura y el ID de transacción con tu propia billetera. Tu billetera puede mostrar un pago antes de que XMR Checkout lo detecte.",
     "recorded": "Transacciones registradas en esta factura",
     "loading": "Cargando transacciones registradas...",
     "none": "No hay transacciones registradas.",
@@ -1198,7 +1198,7 @@
     "todayDetail": "Creadas en este espacio de trabajo simulado.",
     "environment": "Entorno de demostración",
     "eyebrow": "Espacio de demostración",
-    "title": "Descubre cómo funcionan los pagos con Monero",
+    "title": "Descubre cómo funciona XMR Checkout",
     "intro": "Explora facturas de ejemplo, páginas de pago para clientes, enlaces de pago, un terminal presencial y notificaciones a la tienda. Toda la actividad es simulada; no hace falta conectar una billetera ni pagar.",
     "sections": "Secciones de la demostración",
     "simulated": "Simulado",

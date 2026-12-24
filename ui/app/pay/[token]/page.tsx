@@ -1,8 +1,8 @@
-import AutomaticPaymentLink from "../../../../components/automatic-payment-link";
-import CustomerAmountForm, { type AmountError } from "../../../../components/customer-amount-form";
+import AutomaticPaymentLink from "../../../components/automatic-payment-link";
+import CustomerAmountForm, { type AmountError } from "../../../components/customer-amount-form";
 import { notFound } from "next/navigation";
-import { formatFiatAmount, formatXmrAmount } from "../../../../lib/formatting";
-import { getI18n } from "../../../../lib/i18n/server";
+import { formatFiatAmount, formatXmrAmount } from "../../../lib/formatting";
+import { getI18n } from "../../../lib/i18n/server";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata() {

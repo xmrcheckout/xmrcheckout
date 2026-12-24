@@ -10,3 +10,8 @@ export function donationLink(): string | null {
 export function areDonationsEnabled() {
   return donationLink() !== null;
 }
+
+// Whether a payment link token is the one DONATION_LINK points to.
+export function isDonationToken(token: string) {
+  return donationLink()?.endsWith(`/pay/${token}`) ?? false;
+}

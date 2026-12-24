@@ -468,7 +468,7 @@ Donations use an ordinary payment link. To show a "Donate" link in the header an
 - Connect your wallet and create a payment link with "Customer enters the amount"
 - Set `DONATION_LINK` to its path, for example `DONATION_LINK=/pay/<token>`, or to a full `https://` URL, then rebuild the UI. Any other value leaves donations off
 
-`/donate` then redirects to that payment link. Without `DONATION_LINK`, `/donate` is not found and no "Donate" link is shown.
+`/donate` then redirects to that payment link, which keeps the site navigation that other payment links leave out. Without `DONATION_LINK`, `/donate` is not found and no "Donate" link is shown.
 
 ## Self-hosted deployment (no Docker)
 

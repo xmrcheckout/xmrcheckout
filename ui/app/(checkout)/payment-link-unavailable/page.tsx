@@ -1,4 +1,4 @@
-import PaymentLinkNotFound from "../pay/[token]/not-found";
+import PaymentLinkNotFound from "../../pay/[token]/not-found";
 import { getI18n } from "../../../lib/i18n/server";
 
 export async function generateMetadata() {

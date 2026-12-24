@@ -8,12 +8,15 @@ type CopyIconButtonProps = {
   value: string;
   label: string;
   className?: string;
+  // On sample pages: the button stays reachable but does nothing, and this element says why.
+  disabledNoteId?: string;
 };
 
 export default function CopyIconButton({
   value,
   label,
   className,
+  disabledNoteId,
 }: CopyIconButtonProps) {
   const { t } = useI18n();
   const [copyFailed, setCopyFailed] = useState(false);
@@ -44,8 +47,11 @@ export default function CopyIconButton({
         type="button"
         aria-label={label}
         title={copied ? t("common.copied") : label}
-        onClick={handleCopy}
+        onClick={disabledNoteId ? undefined : handleCopy}
+        aria-disabled={disabledNoteId ? true : undefined}
+        aria-describedby={disabledNoteId}
         className={`js-only ${
+          disabledNoteId ? "inline-flex h-11 w-11 shrink-0 cursor-not-allowed items-center justify-center rounded-xl border border-stroke bg-white/80 text-ink-soft opacity-70" :
           className ??
           "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-stroke bg-white/80 text-ink-soft transition hover:border-ink/30 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 print:hidden"
         }`}

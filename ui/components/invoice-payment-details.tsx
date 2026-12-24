@@ -14,7 +14,7 @@ import {
   formatXmrAmount,
 } from "../lib/formatting";
 import { useXmrUsdRate } from "../lib/use-xmr-usd-rate";
-import { buildMoneroUri, paymentQrDataUrl } from "../lib/payment-qr";
+import { buildMoneroUri, paymentQrDataUrl, SAMPLE_QR_TEXT } from "../lib/payment-qr";
 import { fill } from "../lib/i18n/rich";
 import { useI18n } from "./i18n-provider";
 import {
@@ -47,6 +47,9 @@ type InvoicePaymentDetailsProps = {
   qrLogoDataUrl?: string | null;
   enableFiatEstimate?: boolean;
   quote?: InvoiceFiatQuote | null;
+  // Marks a sample page (the tour): no wallet URI, scannable QR code, rate request or working button.
+  // Names the element that explains this next to the panel.
+  sampleNoteId?: string;
 };
 
 export default function InvoicePaymentDetails({
@@ -64,13 +67,14 @@ export default function InvoicePaymentDetails({
   qrLogoDataUrl,
   enableFiatEstimate = true,
   quote = null,
+  sampleNoteId,
 }: InvoicePaymentDetailsProps) {
   const { locale, t } = useI18n();
   const {
     rate: usdRate,
     updatedAt: usdRateUpdatedAt,
     source: usdRateSource,
-  } = useXmrUsdRate(enableFiatEstimate && !quote);
+  } = useXmrUsdRate(enableFiatEstimate && !quote && !sampleNoteId);
   const isInvalid = status === "invalid";
   const isExpired = status === "expired";
   const hasPartial = hasPartialAmount(amountPaid, amountRemaining);
@@ -92,12 +96,12 @@ export default function InvoicePaymentDetails({
     [amountPaid],
   );
   const uri = useMemo(
-    () => buildMoneroUri(address, formattedAmount),
-    [address, formattedAmount],
+    () => sampleNoteId ? "" : buildMoneroUri(address, formattedAmount),
+    [address, formattedAmount, sampleNoteId],
   );
   const qrDataUrl = useMemo(
-    () => paymentQrDataUrl(uri, (qrLogoMode ?? "monero") !== "none"),
-    [uri, qrLogoMode],
+    () => sampleNoteId ? paymentQrDataUrl(SAMPLE_QR_TEXT, false) : paymentQrDataUrl(uri, (qrLogoMode ?? "monero") !== "none"),
+    [uri, qrLogoMode, sampleNoteId],
   );
   const amountValue = useMemo(() => {
     const parsed = Number.parseFloat(requestedAmount);
@@ -143,11 +147,11 @@ export default function InvoicePaymentDetails({
           : t("pay.headingDetected", { confirmations, target: confirmationTarget })
         : t("pay.headingSend");
   const showCopyActions = canSendPayment;
-  const showPaymentUri = canSendPayment;
+  const showPaymentUri = canSendPayment && !sampleNoteId;
   const statusTone: StatusTone = invoiceStatusTones[status];
 
   return (
-    <section className="overflow-hidden rounded-surface border border-stroke bg-card shadow-card">
+    <section className={`overflow-hidden rounded-surface border border-stroke bg-card shadow-card${sampleNoteId ? " sample-payment" : ""}`}>
       <header className="bg-ink px-5 py-5 text-cream sm:px-7 sm:py-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
@@ -176,8 +180,8 @@ export default function InvoicePaymentDetails({
 
       <InvoiceRefreshFeedback className="border-b border-stroke px-5 py-3 text-xs text-ink-soft sm:px-7" />
 
-      <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
-        <div className="min-w-0 px-5 py-6 sm:px-7 lg:border-r lg:border-stroke">
+      <div className={sampleNoteId ? "sample-payment-columns grid" : "grid lg:grid-cols-[minmax(0,1fr)_300px]"}>
+        <div className={`min-w-0 px-5 py-6 sm:px-7 ${sampleNoteId ? "border-stroke" : "lg:border-r lg:border-stroke"}`}>
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-ink-soft">
@@ -191,13 +195,23 @@ export default function InvoicePaymentDetails({
               <CopyIconButton
                 value={formattedAmount}
                 label={isPartiallyPaid ? t("pay.copyRemaining") : t("pay.copyExact")}
+                disabledNoteId={sampleNoteId}
               />
             ) : null}
           </div>
 
-          {canSendPayment ? <InvoiceExpiry expiresAt={expiresAt ?? null} retrievedAt={expiryRetrievedAt} /> : null}
+          {canSendPayment ? <InvoiceExpiry expiresAt={expiresAt ?? null} retrievedAt={expiryRetrievedAt} sample={Boolean(sampleNoteId)} /> : null}
 
-          {canSendPayment ? (
+          {canSendPayment && sampleNoteId ? (
+            <button
+              type="button"
+              aria-disabled="true"
+              aria-describedby={sampleNoteId}
+              className="mt-4 inline-flex min-h-11 w-full cursor-not-allowed items-center justify-center rounded-xl bg-ink/70 px-5 py-2.5 text-sm font-semibold text-cream"
+            >
+              {t("pay.openWallet")}
+            </button>
+          ) : canSendPayment ? (
               <a
                 className="mt-4 min-h-11 inline-flex w-full items-center justify-center rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-cream shadow-soft transition hover:bg-ink-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2"
                 href={uri}
@@ -259,7 +273,7 @@ export default function InvoicePaymentDetails({
                   {t("pay.address")}
                 </p>
                 {showCopyActions ? (
-                  <CopyIconButton value={address} label={t("pay.copyAddress")} />
+                  <CopyIconButton value={address} label={t("pay.copyAddress")} disabledNoteId={sampleNoteId} />
                 ) : null}
               </div>
               <p className="mt-3 select-all break-all bg-sand/60 px-3 py-3 font-mono text-xs leading-relaxed text-ink sm:text-sm">
@@ -288,7 +302,7 @@ export default function InvoicePaymentDetails({
         </div>
 
         <div className="grid content-center justify-items-center bg-sand/60 px-5 py-6 sm:px-7">
-          <p className="justify-self-start text-xs font-semibold text-ink-soft lg:justify-self-center">
+          <p className={`justify-self-start text-xs font-semibold text-ink-soft${sampleNoteId ? "" : " lg:justify-self-center"}`}>
             {canSendPayment ? t("pay.scan") : status === "payment_detected" ? t("pay.progress") : status === "confirmed" ? t("pay.complete") : t("pay.unavailable")}
           </p>
           {canSendPayment && qrDataUrl ? (
@@ -297,12 +311,14 @@ export default function InvoicePaymentDetails({
                 <Image
                   className="h-full w-full bg-white [image-rendering:pixelated]"
                   src={qrDataUrl}
-                  alt={t("pay.qrAlt")}
+                  alt={sampleNoteId ? t("demo.qrPlaceholder") : t("pay.qrAlt")}
                   width={240}
                   height={240}
                   unoptimized
                 />
-                {resolvedLogoSrc ? (
+                {sampleNoteId ? (
+                  <span className="absolute inset-x-0 top-[30%] flex h-[40%] items-center justify-center border-y-2 border-ink bg-white text-2xl font-semibold" aria-hidden="true">{t("demo.sample")}</span>
+                ) : resolvedLogoSrc ? (
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                     <span className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-[0_4px_10px_rgba(16,18,23,0.12)]">
                       <Image

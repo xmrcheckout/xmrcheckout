@@ -696,7 +696,6 @@
       "demoNotice": "Modalità demo: visualizza una richiesta di pagamento simulata. Non viene salvato nulla.",
       "demoReady": "Richiesta di pagamento simulata pronta. Non è stato salvato nulla.",
       "customDateNotSet": "Data personalizzata non impostata",
-      "sixtyMinutes": "60 minuti",
       "done": "Fatto",
       "shareLink": "Condividi questo link della richiesta di pagamento con il tuo cliente:",
       "invoiceAmount": "Importo della richiesta di pagamento",
@@ -1146,43 +1145,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "In attesa di pagamento",
-      "payment_detected": "Pagamento rilevato",
-      "confirmed": "Confermata",
-      "expired": "Scaduta",
-      "invalid": "Non valida"
-    },
-    "timeline": {
-      "created": "Richiesta di pagamento creata",
-      "detected": "Pagamento rilevato",
-      "confirmed": "Pagamento confermato",
-      "expired": "Richiesta di pagamento scaduta",
-      "invalid": "Richiesta di pagamento contrassegnata come non valida"
-    },
     "previewLabel": "Anteprima simulata del pagamento",
-    "exampleConfirmations": "Conferme di esempio: {done}/{target}",
-    "doNotSend": "Non inviare il pagamento. In un pagamento reale, chiedi all'esercente una nuova richiesta di pagamento.",
-    "instructionsHere": "Un pagamento reale mostrerebbe qui le istruzioni di pagamento.",
-    "noFurther": "Non sono richiesti altri pagamenti.",
-    "exampleExpiry": "Scadenza di esempio: {expiry}. I cambi di stato sono manuali; non avvengono controlli sulla rete.",
     "simulatedNoPayment": "Simulato — nessun pagamento richiesto",
+    "buttonsOff": "I pulsanti di questa pagina di esempio sono disattivati.",
+    "sample": "Esempio",
+    "statesNoscript": "Per cambiare stato serve JavaScript. Ogni richiesta di pagamento di esempio nell'elenco si apre nel proprio stato.",
     "previewState": "Anteprima dello stato del pagamento",
     "zeroTarget": "Con un obiettivo di zero conferme, il rilevamento raggiunge subito l'obiettivo.",
     "qrPlaceholder": "Anteprima del QR — non scansionabile",
-    "noAddress": "Solo esempio — nessun indirizzo di pagamento",
     "invoice": {
       "view": "Visualizza la richiesta di pagamento",
-      "title": "Richiesta di pagamento per il cliente",
-      "intro": "Questa è la pagina pubblica che il cliente usa per controllare l'importo e seguire l'avanzamento delle conferme sulla blockchain.",
-      "back": "Torna alle richieste di pagamento",
-      "notice": "Modalità demo: questa richiesta di pagamento è simulata. Non viene richiesto alcun pagamento e lo stato non si aggiorna dalla rete.",
-      "details": "Dettagli della richiesta di pagamento",
-      "id": "ID della richiesta di pagamento",
-      "created": "Creata",
-      "expires": "Scade",
-      "public": "Questa pagina di stato è pubblica. Chiunque abbia il link può vedere lo stato attuale della richiesta di pagamento.",
-      "timeline": "Cronologia simulata della richiesta di pagamento"
+      "title": "Che cosa vede il tuo cliente",
+      "intro": "La pagina di pagamento che apre il tuo cliente. Scegli uno stato per vedere che cosa cambia.",
+      "back": "Torna alle richieste di pagamento"
     }
   },
   "tour": {

@@ -6,6 +6,10 @@ export const buildMoneroUri = (address: string, amount: string) => {
   return `monero:${address}?${params.toString()}`;
 };
 
+// Drawn instead of a payment QR code on sample pages, about as dense as a real one. It holds no address,
+// and the page covers its middle, so scanning it leads nowhere.
+export const SAMPLE_QR_TEXT = "SAMPLE ".repeat(16);
+
 // Pixels per QR module. The image is about as large as it is shown, so it stays
 // sharp even where the browser smooths scaled images.
 export const QR_MODULE_PIXELS = 4;

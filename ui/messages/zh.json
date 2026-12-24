@@ -690,7 +690,6 @@
       "demoNotice": "演示模式：预览模拟账单。不会保存任何内容。",
       "demoReady": "模拟账单已就绪。未保存任何内容。",
       "customDateNotSet": "未设置自定义日期",
-      "sixtyMinutes": "60 分钟",
       "done": "完成",
       "shareLink": "将此账单链接分享给你的顾客：",
       "invoiceAmount": "账单金额",
@@ -1134,43 +1133,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "等待付款",
-      "payment_detected": "已检测到付款",
-      "confirmed": "已确认",
-      "expired": "已过期",
-      "invalid": "无效"
-    },
-    "timeline": {
-      "created": "账单已创建",
-      "detected": "已检测到付款",
-      "confirmed": "付款已确认",
-      "expired": "账单已过期",
-      "invalid": "账单已被标记为无效"
-    },
     "previewLabel": "模拟结账预览",
-    "exampleConfirmations": "示例确认数：{done}/{target}",
-    "doNotSend": "请勿付款。在真实结账中，请联系商家申请新的账单。",
-    "instructionsHere": "真实结账会在此处显示付款说明。",
-    "noFurther": "无需再付款。",
-    "exampleExpiry": "示例过期时间：{expiry}。状态需手动切换；不会进行任何网络检查。",
     "simulatedNoPayment": "模拟——无需付款",
+    "buttonsOff": "此示例页面上的按钮已停用。",
+    "sample": "示例",
+    "statesNoscript": "切换状态需要 JavaScript。列表中的每个示例账单都会以各自的状态打开。",
     "previewState": "预览付款状态",
     "zeroTarget": "确认目标为零时，检测到付款即达到目标。",
     "qrPlaceholder": "二维码预览占位图——无法扫描",
-    "noAddress": "仅为示例——没有付款地址",
     "invoice": {
       "view": "查看账单",
-      "title": "面向顾客的付款请求",
-      "intro": "这是顾客用来核对金额并跟踪链上确认进度的公开页面。",
-      "back": "返回账单",
-      "notice": "演示模式：此账单为模拟账单。不会请求付款，状态也不会从网络刷新。",
-      "details": "账单详情",
-      "id": "账单 ID",
-      "created": "创建时间",
-      "expires": "过期时间",
-      "public": "此状态页面是公开的。任何拥有链接的人都可以查看账单的当前状态。",
-      "timeline": "模拟账单时间线"
+      "title": "你的顾客看到的页面",
+      "intro": "你的顾客打开的付款页面。选择一个状态，看看有什么变化。",
+      "back": "返回账单"
     }
   },
   "tour": {

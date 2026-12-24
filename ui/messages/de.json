@@ -696,7 +696,6 @@
       "demoNotice": "Demo-Modus: Vorschau einer simulierten Rechnung. Es wird nichts gespeichert.",
       "demoReady": "Simulierte Rechnung bereit. Es wurde nichts gespeichert.",
       "customDateNotSet": "Benutzerdefiniertes Datum nicht festgelegt",
-      "sixtyMinutes": "60 Minuten",
       "done": "Fertig",
       "shareLink": "Teilen Sie diesen Rechnungslink mit Ihrem Kunden:",
       "invoiceAmount": "Rechnungsbetrag",
@@ -1146,43 +1145,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "Warte auf Zahlung",
-      "payment_detected": "Zahlung erkannt",
-      "confirmed": "Bestätigt",
-      "expired": "Abgelaufen",
-      "invalid": "Ungültig"
-    },
-    "timeline": {
-      "created": "Rechnung erstellt",
-      "detected": "Zahlung erkannt",
-      "confirmed": "Zahlung bestätigt",
-      "expired": "Rechnung abgelaufen",
-      "invalid": "Rechnung als ungültig markiert"
-    },
     "previewLabel": "Simulierte Checkout-Vorschau",
-    "exampleConfirmations": "Beispielbestätigungen: {done}/{target}",
-    "doNotSend": "Senden Sie keine Zahlung. Bei einem echten Checkout fordern Sie beim Händler eine neue Rechnung an.",
-    "instructionsHere": "Ein echter Checkout würde hier die Zahlungsanweisungen anzeigen.",
-    "noFurther": "Es wird keine weitere Zahlung angefordert.",
-    "exampleExpiry": "Beispielablauf: {expiry}. Statusänderungen erfolgen manuell; es finden keine Netzwerkprüfungen statt.",
     "simulatedNoPayment": "Simuliert – keine Zahlung angefordert",
+    "buttonsOff": "Die Schaltflächen auf dieser Beispielseite sind deaktiviert.",
+    "sample": "Muster",
+    "statesNoscript": "Zum Wechseln des Status ist JavaScript nötig. Jede Beispielrechnung in der Liste öffnet sich in ihrem eigenen Status.",
     "previewState": "Zahlungsstatus in der Vorschau",
     "zeroTarget": "Bei einem Ziel von null Bestätigungen erreicht die Erkennung das Ziel sofort.",
     "qrPlaceholder": "Platzhalter für QR-Vorschau – nicht scanbar",
-    "noAddress": "Nur Beispiel – keine Zahlungsadresse",
     "invoice": {
       "view": "Rechnung anzeigen",
-      "title": "Zahlungsanforderung für Kunden",
-      "intro": "Dies ist die öffentliche Seite, auf der ein Kunde den Betrag prüft und den Bestätigungsfortschritt in der Blockchain verfolgt.",
-      "back": "Zurück zu den Rechnungen",
-      "notice": "Demo-Modus: Diese Rechnung ist simuliert. Es wird keine Zahlung angefordert, und der Status wird nicht aus dem Netzwerk aktualisiert.",
-      "details": "Rechnungsdetails",
-      "id": "Rechnungs-ID",
-      "created": "Erstellt",
-      "expires": "Läuft ab",
-      "public": "Diese Statusseite ist öffentlich. Jeder mit dem Link kann den aktuellen Rechnungsstatus sehen.",
-      "timeline": "Simulierter Rechnungsverlauf"
+      "title": "Was Ihr Kunde sieht",
+      "intro": "Die Zahlungsseite, die Ihr Kunde öffnet. Wählen Sie einen Status, um zu sehen, was sich ändert.",
+      "back": "Zurück zu den Rechnungen"
     }
   },
   "tour": {

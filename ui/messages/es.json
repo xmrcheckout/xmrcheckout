@@ -696,7 +696,6 @@
       "demoNotice": "Modo de demostración: previsualiza una factura simulada. No se guarda nada.",
       "demoReady": "Factura simulada lista. No se guardó nada.",
       "customDateNotSet": "Fecha personalizada sin definir",
-      "sixtyMinutes": "60 minutos",
       "done": "Listo",
       "shareLink": "Comparte este enlace de la factura con tu cliente:",
       "invoiceAmount": "Importe de la factura",
@@ -1146,43 +1145,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "Esperando el pago",
-      "payment_detected": "Pago detectado",
-      "confirmed": "Confirmada",
-      "expired": "Vencida",
-      "invalid": "No válida"
-    },
-    "timeline": {
-      "created": "Factura creada",
-      "detected": "Pago detectado",
-      "confirmed": "Pago confirmado",
-      "expired": "Factura vencida",
-      "invalid": "Factura marcada como no válida"
-    },
     "previewLabel": "Vista previa de pago simulada",
-    "exampleConfirmations": "Confirmaciones de ejemplo: {done}/{target}",
-    "doNotSend": "No envíes ningún pago. En un pago real, contacta con el comercio para obtener una factura nueva.",
-    "instructionsHere": "Un pago real mostraría aquí las instrucciones de pago.",
-    "noFurther": "No se solicita ningún pago adicional.",
-    "exampleExpiry": "Vencimiento de ejemplo: {expiry}. Los cambios de estado son manuales; no se consulta la red.",
     "simulatedNoPayment": "Simulado: no se solicita ningún pago",
+    "buttonsOff": "Los botones de esta página de ejemplo están desactivados.",
+    "sample": "Ejemplo",
+    "statesNoscript": "Para cambiar de estado se necesita JavaScript. Cada factura de ejemplo de la lista se abre en su propio estado.",
     "previewState": "Previsualizar el estado del pago",
     "zeroTarget": "Con un objetivo de cero confirmaciones, la detección alcanza el objetivo de inmediato.",
     "qrPlaceholder": "Marcador de la vista previa del QR: no se puede escanear",
-    "noAddress": "Solo un ejemplo: sin dirección de pago",
     "invoice": {
       "view": "Ver factura",
-      "title": "Solicitud de pago para el cliente",
-      "intro": "Esta es la página pública en la que el cliente revisa el importe y sigue el avance de las confirmaciones en la cadena de bloques.",
-      "back": "Volver a las facturas",
-      "notice": "Modo de demostración: esta factura es simulada. No se solicita ningún pago y el estado no se actualiza desde la red.",
-      "details": "Detalles de la factura",
-      "id": "ID de factura",
-      "created": "Creada",
-      "expires": "Vence",
-      "public": "Esta página de estado es pública. Cualquier persona con el enlace puede ver el estado actual de la factura.",
-      "timeline": "Cronología simulada de la factura"
+      "title": "Lo que ve tu cliente",
+      "intro": "La página de pago que abre tu cliente. Elige un estado para ver qué cambia.",
+      "back": "Volver a las facturas"
     }
   },
   "tour": {

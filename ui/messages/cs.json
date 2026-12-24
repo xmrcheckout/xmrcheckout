@@ -708,7 +708,6 @@
       "demoNotice": "Režim dema: náhled simulované platební výzvy. Nic se neukládá.",
       "demoReady": "Simulovaná platební výzva je připravena. Nic nebylo uloženo.",
       "customDateNotSet": "Vlastní datum není nastaveno",
-      "sixtyMinutes": "60 minut",
       "done": "Hotovo",
       "shareLink": "Sdílejte tento odkaz na platební výzvu se zákazníkem:",
       "invoiceAmount": "Částka platební výzvy",
@@ -1170,43 +1169,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "Čeká na platbu",
-      "payment_detected": "Platba zjištěna",
-      "confirmed": "Potvrzeno",
-      "expired": "Vypršela",
-      "invalid": "Neplatná"
-    },
-    "timeline": {
-      "created": "Platební výzva vytvořena",
-      "detected": "Platba zjištěna",
-      "confirmed": "Platba potvrzena",
-      "expired": "Platnost platební výzvy vypršela",
-      "invalid": "Platební výzva označena jako neplatná"
-    },
     "previewLabel": "Náhled simulované platby",
-    "exampleConfirmations": "Ukázková potvrzení: {done}/{target}",
-    "doNotSend": "Neposílejte platbu. U skutečné platby požádejte obchodníka o novou platební výzvu.",
-    "instructionsHere": "Skutečná platba by zde zobrazila platební pokyny.",
-    "noFurther": "Žádná další platba není požadována.",
-    "exampleExpiry": "Ukázková platnost: {expiry}. Stavy se mění ručně; neprobíhají žádné kontroly v síti.",
     "simulatedNoPayment": "Simulace — žádná platba není požadována",
+    "buttonsOff": "Tlačítka na této ukázkové stránce jsou vypnutá.",
+    "sample": "Ukázka",
+    "statesNoscript": "Přepínání stavů vyžaduje JavaScript. Každá ukázková platební výzva v seznamu se otevře ve vlastním stavu.",
     "previewState": "Náhled stavu platby",
     "zeroTarget": "Při nulovém požadovaném počtu potvrzení dosáhne detekce požadovaného počtu okamžitě.",
     "qrPlaceholder": "Zástupný náhled QR kódu — nelze naskenovat",
-    "noAddress": "Pouze ukázka — bez platební adresy",
     "invoice": {
       "view": "Zobrazit platební výzvu",
-      "title": "Platební výzva pro zákazníka",
-      "intro": "Toto je veřejná stránka, na které zákazník zkontroluje částku a sleduje průběh potvrzování na blockchainu.",
-      "back": "Zpět na platební výzvy",
-      "notice": "Režim dema: tato platební výzva je simulovaná. Žádná platba není požadována a stav se ze sítě neobnovuje.",
-      "details": "Podrobnosti platební výzvy",
-      "id": "ID platební výzvy",
-      "created": "Vytvořeno",
-      "expires": "Platnost do",
-      "public": "Tato stránka se stavem je veřejná. Aktuální stav platební výzvy uvidí každý, kdo má odkaz.",
-      "timeline": "Průběh simulované platební výzvy"
+      "title": "Co vidí váš zákazník",
+      "intro": "Platební stránka, kterou váš zákazník otevře. Vyberte stav a uvidíte, co se změní.",
+      "back": "Zpět na platební výzvy"
     }
   },
   "tour": {

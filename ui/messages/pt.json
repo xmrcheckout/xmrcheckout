@@ -696,7 +696,6 @@
       "demoNotice": "Modo de demonstração: veja uma fatura simulada. Nada é salvo.",
       "demoReady": "Fatura simulada pronta. Nada foi salvo.",
       "customDateNotSet": "Data personalizada não definida",
-      "sixtyMinutes": "60 minutos",
       "done": "Concluir",
       "shareLink": "Compartilhe este link da fatura com o seu cliente:",
       "invoiceAmount": "Valor da fatura",
@@ -1146,43 +1145,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "Aguardando pagamento",
-      "payment_detected": "Pagamento detectado",
-      "confirmed": "Confirmada",
-      "expired": "Expirada",
-      "invalid": "Inválida"
-    },
-    "timeline": {
-      "created": "Fatura criada",
-      "detected": "Pagamento detectado",
-      "confirmed": "Pagamento confirmado",
-      "expired": "Fatura expirada",
-      "invalid": "Fatura marcada como inválida"
-    },
     "previewLabel": "Prévia simulada do pagamento",
-    "exampleConfirmations": "Confirmações de exemplo: {done}/{target}",
-    "doNotSend": "Não envie o pagamento. Em um pagamento real, peça ao comerciante uma nova fatura.",
-    "instructionsHere": "Um pagamento real mostraria as instruções de pagamento aqui.",
-    "noFurther": "Nenhum pagamento adicional é solicitado.",
-    "exampleExpiry": "Expiração de exemplo: {expiry}. As mudanças de estado são manuais; nenhuma verificação na rede é feita.",
     "simulatedNoPayment": "Simulado — nenhum pagamento solicitado",
+    "buttonsOff": "Os botões desta página de exemplo estão desativados.",
+    "sample": "Exemplo",
+    "statesNoscript": "Para trocar de estado é preciso ter JavaScript. Cada fatura de exemplo da lista abre no próprio estado.",
     "previewState": "Prévia do estado do pagamento",
     "zeroTarget": "Com uma meta de zero confirmações, a detecção atinge a meta imediatamente.",
     "qrPlaceholder": "Prévia do QR — não escaneável",
-    "noAddress": "Apenas exemplo — sem endereço de pagamento",
     "invoice": {
       "view": "Ver fatura",
-      "title": "Solicitação de pagamento para o cliente",
-      "intro": "Esta é a página pública que o cliente usa para conferir o valor e acompanhar o progresso das confirmações na blockchain.",
-      "back": "Voltar às faturas",
-      "notice": "Modo de demonstração: esta fatura é simulada. Nenhum pagamento é solicitado e o status não é atualizado a partir da rede.",
-      "details": "Detalhes da fatura",
-      "id": "ID da fatura",
-      "created": "Criada",
-      "expires": "Expira",
-      "public": "Esta página de status é pública. Qualquer pessoa com o link pode ver o estado atual da fatura.",
-      "timeline": "Linha do tempo simulada da fatura"
+      "title": "O que seu cliente vê",
+      "intro": "A página de pagamento que seu cliente abre. Escolha um estado para ver o que muda.",
+      "back": "Voltar às faturas"
     }
   },
   "tour": {

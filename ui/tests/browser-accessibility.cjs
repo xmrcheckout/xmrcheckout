@@ -28,10 +28,12 @@ async function keyboard(page, dialog) {
    const page=await browser.newPage({viewport:{width,height:844},reducedMotion:'reduce'});
    await page.goto(base+'/tour?tab=invoice',{waitUntil:'networkidle'});
    const preview=page.getByRole('region',{name:'Simulated checkout preview'});
-   assert.equal(await preview.getByLabel('Preview payment state').inputValue(),'payment_detected');
-   for(const [status,count,events] of [['pending','0/2',['Invoice created']],['payment_detected','1/2',['Invoice created','Payment detected']],['confirmed','2/2',['Invoice created','Payment detected','Payment confirmed']],['expired','0/2',['Invoice created','Invoice expired']],['invalid','0/2',['Invoice created','Invoice marked invalid']]]) {
-    await preview.getByLabel('Preview payment state').selectOption(status);
-    assert.equal(await preview.getByText('QR preview placeholder', {exact:false}).count(), status === 'pending' ? 1 : 0);
+   const states=page.getByRole('group',{name:'Preview payment state'});
+   assert.deepEqual(await states.locator('[aria-pressed=true]').allTextContents(),['Awaiting payment']);
+   for(const [status,count,events] of [['Awaiting payment','0/2',['Invoice created']],['Payment detected','1/2',['Invoice created','Payment detected']],['Confirmed','2/2',['Invoice created','Payment detected','Payment confirmed']],['Expired','0/2',['Invoice created','Invoice expired']],['Invalid','0/2',['Invoice created']]]) {
+    await states.getByRole('button',{name:status,exact:true}).click();
+    assert.deepEqual(await states.locator('[aria-pressed=true]').allTextContents(),[status]);
+    assert.equal(await preview.getByRole('img',{name:'QR preview placeholder — not scannable'}).count(), status === 'Awaiting payment' ? 1 : 0);
     assert.equal(await page.getByTestId('context-confirmations').innerText(),count);
     assert.deepEqual(await page.locator('#tour-invoice-timeline + ol li > p:first-child').allTextContents(),events);
     await scan(page,`tour ${width} ${status}`);
@@ -53,9 +55,10 @@ async function keyboard(page, dialog) {
      await page.locator('#wizard_confirmation_target').fill(String(target));
      await dialog.getByLabel('Amount (XMR)',{exact:true}).fill('0.125');await dialog.locator('button[type=submit]').click();
      await page.getByText('Simulated invoice ready. Nothing was saved.',{exact:true}).waitFor();await keyboard(page,dialog);await scan(page,`success ${width}`);
-     const state=dialog.getByLabel('Preview payment state');
-     assert.equal(await state.locator('option[value=payment_detected]').count(),target===0?0:1);
-     await state.selectOption('confirmed');await dialog.getByText(`Example confirmations: ${target}/${target}`,{exact:true}).waitFor();
+     const state=dialog.getByRole('group',{name:'Preview payment state'});
+     assert.equal(await state.getByRole('button',{name:'Payment detected',exact:true}).count(),target===0?0:1);
+     await state.getByRole('button',{name:'Confirmed',exact:true}).click();
+     await dialog.getByRole('heading',{name:target===0?/^Payment seen on the network/:/^Payment confirmed on-chain/}).waitFor();
     }
     if(close==='Escape') await page.keyboard.press('Escape');else await dialog.getByRole('button',{name:close,exact:true}).click();
     await dialog.waitFor({state:'detached'});assert.ok(await create.evaluate(e=>e===document.activeElement),'creation focus return');

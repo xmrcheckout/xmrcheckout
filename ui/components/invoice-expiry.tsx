@@ -7,9 +7,11 @@ import { useInvoiceRefresh } from "./invoice-status-auto-refresh";
 import { useI18n } from "./i18n-provider";
 import Timestamp from "./timestamp";
 
-export default function InvoiceExpiry({ expiresAt, retrievedAt }: {
+export default function InvoiceExpiry({ expiresAt, retrievedAt, sample = false }: {
   expiresAt: string | null;
   retrievedAt?: string;
+  // Sample pages check nothing, so their countdown stops at zero instead of saying the status is being checked.
+  sample?: boolean;
 }) {
   const { t } = useI18n();
   const [now, setNow] = useState<number | null>(null);
@@ -18,7 +20,7 @@ export default function InvoiceExpiry({ expiresAt, retrievedAt }: {
   const refresh = refreshState?.refresh;
   const expires = timestampMs(expiresAt);
   const retrieved = timestampMs(retrievedAt);
-  const past = expires !== null && (now ?? retrieved ?? 0) >= expires;
+  const past = !sample && expires !== null && (now ?? retrieved ?? 0) >= expires;
 
   useEffect(() => {
     if (expires === null) return;

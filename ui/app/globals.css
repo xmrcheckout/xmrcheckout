@@ -57,6 +57,25 @@ img {
   }
 }
 
+/* The tour shows the payment panel beside its navigation or in a dialog, so the panel's own width sets its columns. */
+.sample-payment {
+  container: sample-payment / inline-size;
+}
+
+@container sample-payment (min-width: 45rem) {
+  .sample-payment-columns {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+
+  .sample-payment-columns > :first-child {
+    border-right-width: 1px;
+  }
+
+  .sample-payment-columns > :last-child > p:first-child {
+    justify-self: center;
+  }
+}
+
 /* Long public identifiers and enlarged text must fit the page. */
 main {
   min-width: 0;

@@ -696,7 +696,6 @@
       "demoNotice": "Demo mode: preview a simulated invoice. Nothing is saved.",
       "demoReady": "Simulated invoice ready. Nothing was saved.",
       "customDateNotSet": "Custom date not set",
-      "sixtyMinutes": "60 minutes",
       "done": "Done",
       "shareLink": "Share this invoice link with your customer:",
       "invoiceAmount": "Invoice amount",
@@ -1146,43 +1145,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "Awaiting payment",
-      "payment_detected": "Payment detected",
-      "confirmed": "Confirmed",
-      "expired": "Expired",
-      "invalid": "Invalid"
-    },
-    "timeline": {
-      "created": "Invoice created",
-      "detected": "Payment detected",
-      "confirmed": "Payment confirmed",
-      "expired": "Invoice expired",
-      "invalid": "Invoice marked invalid"
-    },
     "previewLabel": "Simulated checkout preview",
-    "exampleConfirmations": "Example confirmations: {done}/{target}",
-    "doNotSend": "Do not send payment. In a real checkout, contact the merchant for a new invoice.",
-    "instructionsHere": "A real checkout would show payment instructions here.",
-    "noFurther": "No further payment is requested.",
-    "exampleExpiry": "Example expiry: {expiry}. State changes are manual; no network checks occur.",
     "simulatedNoPayment": "Simulated—no payment requested",
+    "buttonsOff": "The buttons on this sample page are switched off.",
+    "sample": "Sample",
+    "statesNoscript": "Switching states needs JavaScript. Each sample invoice in the list opens in its own state.",
     "previewState": "Preview payment state",
     "zeroTarget": "With a zero-confirmation target, detection immediately reaches the target.",
     "qrPlaceholder": "QR preview placeholder — not scannable",
-    "noAddress": "Example only — no payment address",
     "invoice": {
       "view": "View invoice",
-      "title": "Customer-facing payment request",
-      "intro": "This is the public page a customer uses to review the amount and follow on-chain confirmation progress.",
-      "back": "Back to invoices",
-      "notice": "Demo mode: this invoice is simulated. No payment is requested and the status does not refresh from the network.",
-      "details": "Invoice details",
-      "id": "Invoice ID",
-      "created": "Created",
-      "expires": "Expires",
-      "public": "This status page is public. Anyone with the link can view the current invoice state.",
-      "timeline": "Simulated invoice timeline"
+      "title": "What your customer sees",
+      "intro": "The payment page your customer opens. Choose a state to see what changes.",
+      "back": "Back to invoices"
     }
   },
   "tour": {

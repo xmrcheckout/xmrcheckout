@@ -18,7 +18,7 @@ import WorkspaceNav from "../../../components/workspace-nav";
 import { FIAT_CURRENCY_SUGGESTIONS } from "../../../lib/fiat-currencies";
 import { demoInvoiceHref } from "../../../lib/demo-links";
 import { invoiceStatuses, invoiceStatusName, type InvoiceStatus } from "../../../lib/invoice-status";
-import type { SimulatedStatus } from "../../../lib/simulated-invoice";
+import { SAMPLE_ADDRESS, type SimulatedStatus } from "../../../lib/simulated-invoice";
 import { rich } from "../../../lib/i18n/rich";
 import { getI18n } from "../../../lib/i18n/server";
 import { utcTimestamp } from "../../../lib/timestamps";
@@ -87,7 +87,7 @@ type InvoiceSummary = {
   archived_at: string | null;
   detected_at: string | null;
   confirmed_at: string | null;
-  expires_at: string | null;
+  expires_at: string;
 };
 
 type WebhookSummary = {
@@ -118,13 +118,11 @@ type WebhookDeliverySummary = {
 const buildNowFixture = (t: T) => {
   const now = Date.now();
   const iso = (offsetMs: number) => new Date(now + offsetMs).toISOString();
-  const exampleAddress =
-    "4DEMO_ADDRESS_EXAMPLE_ONLY_DO_NOT_USE_FOR_PAYMENTS_XXXXXXXXXXXXXXXXXXXXXX";
 
   const invoices: InvoiceSummary[] = [
     {
       id: "demo_inv_pending",
-      address: `${exampleAddress}_001`,
+      address: `${SAMPLE_ADDRESS}_001`,
       subaddress_index: 12,
       amount_xmr: "0.125",
       status: "pending",
@@ -142,7 +140,7 @@ const buildNowFixture = (t: T) => {
     },
     {
       id: "demo_inv_terminal",
-      address: `${exampleAddress}_005`,
+      address: `${SAMPLE_ADDRESS}_005`,
       subaddress_index: 16,
       amount_xmr: "0.031",
       status: "confirmed",
@@ -157,7 +155,7 @@ const buildNowFixture = (t: T) => {
     },
     {
       id: "demo_inv_detected",
-      address: `${exampleAddress}_002`,
+      address: `${SAMPLE_ADDRESS}_002`,
       subaddress_index: 13,
       amount_xmr: "0.420",
       status: "payment_detected",
@@ -172,7 +170,7 @@ const buildNowFixture = (t: T) => {
     },
     {
       id: "demo_inv_confirmed",
-      address: `${exampleAddress}_003`,
+      address: `${SAMPLE_ADDRESS}_003`,
       subaddress_index: 14,
       amount_xmr: "1.000",
       status: "confirmed",
@@ -187,7 +185,7 @@ const buildNowFixture = (t: T) => {
     },
     {
       id: "demo_inv_expired",
-      address: `${exampleAddress}_004`,
+      address: `${SAMPLE_ADDRESS}_004`,
       subaddress_index: 15,
       amount_xmr: "0.050",
       status: "expired",
@@ -226,7 +224,7 @@ const buildNowFixture = (t: T) => {
       event: "invoice.payment_detected",
       url: "https://example.com/xmrcheckout/webhook",
       invoice_id: "demo_inv_detected",
-      invoice_address: `${exampleAddress}_002`,
+      invoice_address: `${SAMPLE_ADDRESS}_002`,
       invoice_subaddress_index: 13,
       invoice_amount_xmr: "0.420",
       invoice_status: "payment_detected",
@@ -240,7 +238,7 @@ const buildNowFixture = (t: T) => {
       event: "invoice.confirmed",
       url: "https://example.com/xmrcheckout/webhook",
       invoice_id: "demo_inv_confirmed",
-      invoice_address: `${exampleAddress}_003`,
+      invoice_address: `${SAMPLE_ADDRESS}_003`,
       invoice_subaddress_index: 14,
       invoice_amount_xmr: "1.000",
       invoice_status: "confirmed",
@@ -330,21 +328,22 @@ const buildNowFixture = (t: T) => {
   // What a customer gets after opening a sample link; the tip jar shows an example amount.
   const linkInvoice = (link: PaymentLinkData): InvoiceSummary => ({
     id: link.id.replace("demo_link_", "demo_inv_link_"),
-    address: `${exampleAddress}_006`,
+    address: `${SAMPLE_ADDRESS}_006`,
     subaddress_index: 17,
     amount_xmr: link.amount_xmr ?? "0.01",
     status: "pending",
     confirmation_target: link.confirmation_target,
     confirmations: 0,
-    created_at: iso(0),
+    created_at: iso(-3 * 60 * 1000),
     archived_at: null,
     detected_at: null,
     confirmed_at: null,
-    expires_at: iso(30 * 60 * 1000),
+    expires_at: iso(27 * 60 * 1000),
     metadata: { description: link.title },
   });
 
   return {
+    now: iso(0),
     defaultConfirmationTarget: 1,
     invoices,
     linkInvoice,
@@ -413,11 +412,10 @@ export default async function TourPage({
 
   const fixture = buildNowFixture(t);
   const previewLink = fixture.paymentLinks.find((link) => link.id === resolvedSearchParams?.link);
-  const previewInvoice =
-    (previewLink ? fixture.linkInvoice(previewLink) : null) ??
-    fixture.invoices.find((invoice) => invoice.id === resolvedSearchParams?.id) ??
-    fixture.invoices.find((invoice) => invoice.status === "payment_detected") ??
-    fixture.invoices[0]!;
+  // Without an ID, the visitor sees an invoice that still awaits payment.
+  const previewInvoice = previewLink
+    ? fixture.linkInvoice(previewLink)
+    : fixture.invoices.find((invoice) => invoice.id === resolvedSearchParams?.id) ?? fixture.invoices[0]!;
   const invoices = includeArchived
     ? fixture.invoices
     : fixture.invoices.filter((invoice) => !invoice.archived_at);
@@ -765,7 +763,7 @@ export default async function TourPage({
           ) : null}
 
           {activeTab === "invoice" ? (
-            <TourInvoicePreview key={previewInvoice.id} invoice={previewInvoice} />
+            <TourInvoicePreview invoice={previewInvoice} now={fixture.now} fromPaymentLink={Boolean(previewLink)} />
           ) : null}
 
           {activeTab === "payment-links" ? (

@@ -696,7 +696,6 @@
       "demoNotice": "Mode démo : prévisualisez une facture simulée. Rien n’est enregistré.",
       "demoReady": "Facture simulée prête. Rien n’a été enregistré.",
       "customDateNotSet": "Date personnalisée non définie",
-      "sixtyMinutes": "60 minutes",
       "done": "Terminé",
       "shareLink": "Partagez ce lien de facture avec votre client :",
       "invoiceAmount": "Montant de la facture",
@@ -1146,43 +1145,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "En attente du paiement",
-      "payment_detected": "Paiement détecté",
-      "confirmed": "Confirmée",
-      "expired": "Expirée",
-      "invalid": "Invalide"
-    },
-    "timeline": {
-      "created": "Facture créée",
-      "detected": "Paiement détecté",
-      "confirmed": "Paiement confirmé",
-      "expired": "Facture expirée",
-      "invalid": "Facture marquée comme invalide"
-    },
     "previewLabel": "Aperçu de paiement simulé",
-    "exampleConfirmations": "Exemple de confirmations : {done}/{target}",
-    "doNotSend": "N’envoyez pas de paiement. Dans un vrai paiement, contactez le commerçant pour obtenir une nouvelle facture.",
-    "instructionsHere": "Un vrai paiement afficherait les instructions de paiement ici.",
-    "noFurther": "Aucun autre paiement n’est demandé.",
-    "exampleExpiry": "Exemple d’expiration : {expiry}. Les changements d’état sont manuels ; aucune vérification réseau n’a lieu.",
     "simulatedNoPayment": "Simulé — aucun paiement demandé",
+    "buttonsOff": "Les boutons de cette page d’exemple sont désactivés.",
+    "sample": "Exemple",
+    "statesNoscript": "Le changement d’état nécessite JavaScript. Chaque facture d’exemple de la liste s’ouvre dans son propre état.",
     "previewState": "Prévisualiser l’état du paiement",
     "zeroTarget": "Avec un objectif de zéro confirmation, la détection atteint immédiatement l’objectif.",
     "qrPlaceholder": "Aperçu de QR code factice — non scannable",
-    "noAddress": "Exemple uniquement — aucune adresse de paiement",
     "invoice": {
       "view": "Voir la facture",
-      "title": "Demande de paiement côté client",
-      "intro": "Voici la page publique qu’un client utilise pour vérifier le montant et suivre la progression des confirmations sur la blockchain.",
-      "back": "Retour aux factures",
-      "notice": "Mode démo : cette facture est simulée. Aucun paiement n’est demandé et le statut n’est pas actualisé depuis le réseau.",
-      "details": "Détails de la facture",
-      "id": "Identifiant de facture",
-      "created": "Créée",
-      "expires": "Expire",
-      "public": "Cette page de statut est publique. Toute personne disposant du lien peut voir l’état actuel de la facture.",
-      "timeline": "Chronologie simulée de la facture"
+      "title": "Ce que voit votre client",
+      "intro": "La page de paiement que votre client ouvre. Choisissez un état pour voir ce qui change.",
+      "back": "Retour aux factures"
     }
   },
   "tour": {

@@ -24,10 +24,10 @@ async function checkInvoices(page) {
   if (await pill.isVisible()) assert.equal(await pill.evaluate(e => getComputedStyle(e).backgroundColor), ink, "Active is highlighted");
 
   // Every invoice opens its own page, from its ID, from Open and from the overview.
-  for (const [id, title, state] of [
-    ["demo_inv_pending", "Order #1027", "pending"],
-    ["demo_inv_detected", "Subscription renewal", "payment_detected"],
-    ["demo_inv_confirmed", "Invoice #8841", "confirmed"],
+  for (const [id, title, heading] of [
+    ["demo_inv_pending", "Order #1027", "Send the exact amount to this address"],
+    ["demo_inv_detected", "Subscription renewal", "Payment detected. 1/2 confirmations"],
+    ["demo_inv_confirmed", "Invoice #8841", "Payment confirmed on-chain at 1 confirmation"],
   ]) {
     for (const from of ["id", "open", "overview"]) {
       await page.goto(base + (from === "overview" ? "/tour" : "/tour?tab=invoices"), { waitUntil: "load" });
@@ -35,8 +35,8 @@ async function checkInvoices(page) {
       await (from === "open" ? link.filter({ hasText: /^Open$/ }) : link.first()).click();
       await page.waitForURL(base + "/tour?tab=invoice&id=" + id);
       const preview = page.getByRole("region", { name: "Simulated checkout preview" });
-      await preview.getByText(title, { exact: true }).waitFor();
-      assert.equal(await preview.locator("select").inputValue(), state, id + " opens in its own state");
+      await preview.getByRole("heading", { name: title, exact: true }).waitFor();
+      await preview.getByRole("heading", { name: heading, exact: true }).waitFor();
       await list.getByText(id, { exact: true }).waitFor();
     }
   }
@@ -51,9 +51,9 @@ async function checkPaymentLinks(page, request) {
     await page.goto(base + "/pay/" + id, { waitUntil: "load" });
     assert.equal(page.url(), base + target);
     const preview = page.getByRole("region", { name: "Simulated checkout preview" });
-    await preview.getByText(title, { exact: true }).waitFor();
+    await preview.getByRole("heading", { name: title, exact: true }).waitFor();
     await preview.getByText(amount, { exact: true }).waitFor();
-    assert.equal(await preview.locator("select").inputValue(), "pending");
+    await preview.getByRole("heading", { name: "Send the exact amount to this address", exact: true }).waitFor();
 
     await page.goto(base + "/tour?tab=payment-links", { waitUntil: "load" });
     assert.equal(await page.getByRole("link", { name: new RegExp("^Open .*" + title) }).getAttribute("href"), target);
@@ -63,6 +63,37 @@ async function checkPaymentLinks(page, request) {
     await sign.getByText("Simulated—no payment requested", { exact: true }).waitFor();
     assert.ok((await sign.getByRole("img", { name: "QR code for this payment link" }).getAttribute("data-qr-url")).endsWith("/pay/" + id));
   }
+}
+
+// The sample page looks like the real one but can never start a payment, and says why its buttons do nothing.
+async function checkSamplePage(page) {
+  const rates = [];
+  page.on("request", request => { if (/rate/i.test(new URL(request.url()).pathname)) rates.push(request.url()); });
+  await page.goto(base + "/tour?tab=invoice", { waitUntil: "load" });
+  const preview = page.getByRole("region", { name: "Simulated checkout preview" });
+  await preview.getByRole("heading", { name: "Send the exact amount to this address" }).waitFor();
+  for (const name of ["Copy exact amount", "Copy payment address", "Open wallet"]) {
+    const button = preview.getByRole("button", { name, exact: true });
+    assert.equal(await button.getAttribute("aria-disabled"), "true", name);
+    const note = await button.evaluate(e => document.getElementById(e.getAttribute("aria-describedby"))?.innerText);
+    assert.match(note ?? "", /buttons on this sample page are switched off/, name + " says why it does nothing");
+    await button.focus();
+    assert.ok(await button.evaluate(e => e === document.activeElement), name + " can be reached by keyboard");
+    const before = await preview.innerHTML();
+    await page.keyboard.press("Enter");
+    assert.equal((await preview.innerHTML()).replace(/\d+h \d+m \d+s/, ""), before.replace(/\d+h \d+m \d+s/, ""), name + " does nothing");
+  }
+  assert.equal(await preview.locator("a, details").count(), 0);
+  assert.ok(!(await page.content()).includes("monero:"), "no payment URI anywhere in the page");
+  const states = page.getByRole("group", { name: "Preview payment state" });
+  await states.getByRole("button", { name: "Expired", exact: true }).click();
+  await preview.getByRole("heading", { name: "Invoice expired. Do not send payment" }).waitFor();
+  const expired = await preview.locator("ol li").last().locator("time").getAttribute("datetime");
+  assert.ok(Date.parse(expired) < Date.now(), "an expired sample expired in the past");
+  await page.goto(base + "/tour?tab=invoice&id=demo_inv_terminal", { waitUntil: "load" });
+  await preview.getByRole("heading", { name: "Payment seen on the network. It is not yet in a block" }).waitFor();
+  assert.equal(await states.getByRole("button", { name: "Payment detected", exact: true }).count(), 0);
+  assert.deepEqual(rates, [], "the sample page asks for no exchange rate");
 }
 
 async function checkWebhookTabs(page, path) {
@@ -92,6 +123,7 @@ async function checkWebhookTabs(page, path) {
       page.on("request", request => { if (request.method() === "POST") posts.push(request.url()); });
       await checkInvoices(page);
       await checkPaymentLinks(page, context.request);
+      await checkSamplePage(page);
       await checkWebhookTabs(page, "/tour");
       for (const path of ["/tour", "/tour?tab=invoices", "/tour?tab=invoice&id=demo_inv_expired", "/tour?tab=webhooks"]) {
         await page.goto(base + path, { waitUntil: "load" });
@@ -107,6 +139,13 @@ async function checkWebhookTabs(page, path) {
     const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "en-US", javaScriptEnabled: false });
     const page = await context.newPage();
     await checkInvoices(page);
+    await page.goto(base + "/tour?tab=invoice", { waitUntil: "load" });
+    // Playwright's text locators skip <noscript>, so find the line by element.
+    const hint = page.locator(".simulated-checkout-preview noscript p");
+    assert.match(await hint.innerText(), /^Switching states needs JavaScript\./);
+    assert.ok(await hint.isVisible());
+    assert.equal(await page.getByRole("group", { name: "Preview payment state" }).isVisible(), false);
+    await page.getByRole("img", { name: "QR preview placeholder — not scannable" }).waitFor();
     await context.close();
     console.log("Tour controls passed without JavaScript.");
   } finally {

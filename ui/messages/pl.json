@@ -708,7 +708,6 @@
       "demoNotice": "Tryb demo: podgląd symulowanej prośby o płatność. Nic nie jest zapisywane.",
       "demoReady": "Symulowana prośba o płatność gotowa. Nic nie zapisano.",
       "customDateNotSet": "Nie ustawiono własnej daty",
-      "sixtyMinutes": "60 minut",
       "done": "Gotowe",
       "shareLink": "Udostępnij klientowi ten link do prośby o płatność:",
       "invoiceAmount": "Kwota prośby o płatność",
@@ -1170,43 +1169,19 @@
     }
   },
   "demo": {
-    "status": {
-      "pending": "Oczekuje na płatność",
-      "payment_detected": "Wykryto płatność",
-      "confirmed": "Potwierdzona",
-      "expired": "Wygasła",
-      "invalid": "Nieprawidłowa"
-    },
-    "timeline": {
-      "created": "Utworzono prośbę o płatność",
-      "detected": "Wykryto płatność",
-      "confirmed": "Płatność potwierdzona",
-      "expired": "Prośba o płatność wygasła",
-      "invalid": "Prośba o płatność oznaczona jako nieprawidłowa"
-    },
     "previewLabel": "Symulowany podgląd płatności",
-    "exampleConfirmations": "Przykładowe potwierdzenia: {done}/{target}",
-    "doNotSend": "Nie wysyłaj płatności. W prawdziwej płatności poproś sprzedawcę o nową prośbę o płatność.",
-    "instructionsHere": "Prawdziwa płatność pokazałaby tu instrukcje płatności.",
-    "noFurther": "Dalsza płatność nie jest wymagana.",
-    "exampleExpiry": "Przykładowy termin ważności: {expiry}. Zmiany stanu są ręczne; nie są wykonywane żadne sprawdzenia w sieci.",
     "simulatedNoPayment": "Symulacja — płatność nie jest wymagana",
+    "buttonsOff": "Przyciski na tej przykładowej stronie są wyłączone.",
+    "sample": "Przykład",
+    "statesNoscript": "Zmiana stanu wymaga JavaScriptu. Każda przykładowa prośba o płatność na liście otwiera się we własnym stanie.",
     "previewState": "Podgląd stanu płatności",
     "zeroTarget": "Przy zerze wymaganych potwierdzeń wykrycie od razu oznacza osiągnięcie celu.",
     "qrPlaceholder": "Podgląd kodu QR — nie do zeskanowania",
-    "noAddress": "Tylko przykład — brak adresu płatności",
     "invoice": {
       "view": "Zobacz prośbę o płatność",
-      "title": "Prośba o płatność widziana przez klienta",
-      "intro": "To publiczna strona, na której klient sprawdza kwotę i śledzi postęp potwierdzeń w blockchainie.",
-      "back": "Wróć do próśb o płatność",
-      "notice": "Tryb demo: ta prośba o płatność jest symulowana. Płatność nie jest wymagana, a status nie jest odświeżany z sieci.",
-      "details": "Szczegóły prośby o płatność",
-      "id": "Identyfikator prośby o płatność",
-      "created": "Utworzono",
-      "expires": "Wygasa",
-      "public": "Ta strona statusu jest publiczna. Każdy, kto ma link, może zobaczyć bieżący stan prośby o płatność.",
-      "timeline": "Symulowana historia prośby o płatność"
+      "title": "Co widzi twój klient",
+      "intro": "Strona płatności, którą otwiera twój klient. Wybierz stan, aby zobaczyć, co się zmienia.",
+      "back": "Wróć do próśb o płatność"
     }
   },
   "tour": {

@@ -23,8 +23,10 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
       await page.locator('[role=dialog] button[type=submit]').click();
       await page.getByText('Simulated invoice ready. Nothing was saved.',{exact:true}).waitFor();
       const preview=page.getByRole('region',{name:'Simulated checkout preview'});
-      for(const state of ['payment_detected','confirmed','expired','invalid','pending']) await preview.getByLabel('Preview payment state').selectOption(state);
-      assert.equal(await preview.locator('a[href^="monero:"],img,canvas').count(),0);
+      for(const state of ['Payment detected','Confirmed','Expired','Invalid','Awaiting payment']) await page.getByRole('group',{name:'Preview payment state'}).getByRole('button',{name:state,exact:true}).click();
+      await preview.getByText('0.125 XMR',{exact:true}).waitFor();
+      assert.equal(await preview.locator('a,canvas').count(),0,'the sample page has nothing to open');
+      assert.ok(!(await preview.innerHTML()).includes('monero:'),'the sample page holds no payment URI');
       assert.equal(creations.length,0);
       for(let n=0;n<12;n++) {await page.keyboard.press('Tab');assert.ok(await page.evaluate(()=>!!document.activeElement.closest('[role=dialog]')));}
       await page.keyboard.press('Escape');

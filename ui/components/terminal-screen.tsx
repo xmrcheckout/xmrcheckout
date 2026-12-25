@@ -487,9 +487,9 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
         <div className="grid w-full min-w-0 max-w-md justify-items-center gap-4 break-words text-center [grid-template-columns:minmax(0,1fr)]">
           {(waiting || confirmed) && <p className={`grid size-28 max-w-full place-items-center rounded-full text-6xl ${waiting ? "bg-amber-100 text-amber-800" : "bg-emerald-600 text-white"}`} aria-hidden="true">{waiting ? "…" : "✓"}</p>}
           <h1 ref={heading} tabIndex={-1} className={`font-sans font-semibold ${payable ? "text-lg" : "text-3xl"}`}>{stateHeading}</h1>
-          {payable && <p className="text-sm text-ink-soft">{terminal?.name} · {t("pay.scan")}</p>}
+          {payable && <p className="text-sm text-ink-soft">{terminal?.name} | {t("pay.scan")}</p>}
           {!expired && !invalid && <p className={`break-all font-sans font-semibold ${waiting || confirmed ? "text-xl" : "text-4xl"}`}>
-            {formatXmrAmount(due ?? sale.amount_xmr)} XMR{(waiting || confirmed) && fiat ? ` · ${fiat}` : ""}
+            {formatXmrAmount(due ?? sale.amount_xmr)} XMR{(waiting || confirmed) && fiat ? ` (${fiat})` : ""}
           </p>}
           {statusNotice}
           {lastCheck}
@@ -510,7 +510,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
               <p className="min-w-0 flex-1 select-all break-all rounded-xl bg-white px-3 py-2 text-left font-mono text-xs">{sale.address}</p>
               <CopyIconButton value={sale.address} label={t("pay.copyAddress")} />
             </div>}
-            <p className="text-sm text-ink-soft">{seconds !== null && Number.isFinite(seconds) ? t("terminal.expiresIn", { time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` }) : null}{!demo ? <>{seconds !== null && Number.isFinite(seconds) ? " · " : ""}{t("terminal.watching")}</> : null}</p>
+            <p className="text-sm text-ink-soft">{seconds !== null && Number.isFinite(seconds) ? t("terminal.expiresIn", { time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}` }) : null}{!demo ? <>{seconds !== null && Number.isFinite(seconds) ? " | " : ""}{t("terminal.watching")}</> : null}</p>
             {demo && <DemoControls label={t("demo.previewState")} onSelect={simulate} steps={[["payment_detected", t("terminal.demoSimulateSeen")], ["confirmed", t("terminal.demoSimulateConfirmed")], ["expired", t("terminal.demoSimulateExpired")]]} />}
           </>}
           {waiting && demo && <DemoControls label={t("demo.previewState")} onSelect={simulate} steps={[["confirmed", t("terminal.demoSimulateConfirmed")]]} />}

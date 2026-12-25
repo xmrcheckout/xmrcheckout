@@ -46,7 +46,7 @@ export default function SimulatedCheckoutPreview({ id, title, address = SAMPLE_A
 
       <section className="min-w-0 overflow-hidden rounded-surface border border-stroke bg-white" aria-label={t("demo.previewLabel")}>
         <p className="border-b border-stroke bg-sand px-4 py-3 text-sm sm:px-5" id={noteId}>
-          <strong className="font-semibold">{t("demo.simulatedNoPayment")}</strong>{" · "}{t("demo.buttonsOff")}
+          <strong className="block font-semibold">{t("demo.simulatedNoPayment")}</strong>{" "}{t("demo.buttonsOff")}
         </p>
         <div className="grid min-w-0 gap-6 px-2 pb-2 pt-4 sm:p-5">
           <div className="min-w-0 px-2 sm:px-0">

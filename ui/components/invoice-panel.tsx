@@ -589,7 +589,7 @@ function CreateInvoiceModal({
                           <details className="w-fit text-xs text-ink-soft sm:col-span-2">
                             <summary className="cursor-pointer select-none underline underline-offset-4">
                               {t("dashboard.invoices.xmrValue", { value: draftXmrEstimateLabel })}
-                              {fiatCurrencyFlag ? ` · ${fiatCurrencyLabel}` : ""}
+                              {fiatCurrencyFlag ? ` (${fiatCurrencyLabel})` : ""}
                             </summary>
                             <p className="mt-2 max-w-[46ch] leading-relaxed">
                               {fiatEstimateTime ? t("dashboard.invoices.referenceFrom", { source: fiatEstimateMeta, time: fiatEstimateTime }) : t("dashboard.invoices.reference", { source: fiatEstimateMeta })}

@@ -15,7 +15,7 @@
     "confirmed": "Confirmada",
     "expired": "Expirada",
     "invalid": "Inválida",
-    "expiredUnderpaid": "Expirada · paga a menos"
+    "expiredUnderpaid": "Expirada, paga a menos"
   },
   "time": {
     "unavailable": "Horário indisponível",
@@ -338,7 +338,7 @@
     "notFoundDescription": "Verifique o link ou volte à página inicial."
   },
   "footer": {
-    "tagline": "XMR Checkout · Código aberto. Auto-hospedável.",
+    "tagline": "XMR Checkout: código aberto, auto-hospedável.",
     "donate": "Doar",
     "sourceCommit": "Commit em execução {commit}"
   },
@@ -370,7 +370,7 @@
     "donationTip": "Para contribuições, use um título como “Apoie o meu projeto” e escolha “O cliente informa o valor” para que os doadores digitem o próprio valor. Depois, na aba “Botão para o seu site”, coloque “Doar com Monero” na primeira linha do botão. Cobranças recorrentes não são suportadas.",
     "guide": "Guia de configuração de links de pagamento",
     "allowance": "Cota pública de faturas",
-    "allowanceSummary": "{remaining} restantes · {used} usadas · Limite de {limit} a cada {hours} horas (janela móvel)",
+    "allowanceSummary": "{remaining} restantes, {used} usadas, limite de {limit} a cada {hours} horas (janela móvel)",
     "allowanceUnavailable": "Cota indisponível. Atualize para tentar novamente.",
     "sharedNote": "A cota e a capacidade de endereços são compartilhadas entre os seus links de pagamento. Estes instantâneos não reservam capacidade.",
     "refreshAllowance": "Atualizar cota e endereços",
@@ -824,7 +824,7 @@
     "guide": "Guia de pagamento presencial",
     "none": "Nenhum terminal ainda.",
     "disabled": "Desativado",
-    "summary": "Padrão {currency} · {confirmations} · Expira após {minutes} minutos",
+    "summary": "Padrão {currency}. {confirmations}. Expira após {minutes} minutos.",
     "noConfirmations": "Nenhuma confirmação exigida",
     "confirmationCount": {
       "one": "{count} confirmação",
@@ -1363,7 +1363,7 @@
     "inPerson": {
       "title": "Aceite Monero presencialmente com um terminal",
       "metaDescription": "Transforme um tablet ou celular em um caixa Monero. Digite o valor, mostre um QR code e veja o pagamento chegar em segundos, direto na sua carteira.",
-      "eyebrow": "Guia · Terminais",
+      "eyebrow": "Guia: Terminais",
       "intro": "Para cafés, barracas de feira, encontros e lojas. Um terminal é uma página em um tablet ou celular no seu caixa. Cada venda é uma fatura XMR normal, paga diretamente na sua carteira.",
       "sectionsLabel": "Seções do guia do terminal",
       "setup": {
@@ -1401,7 +1401,7 @@
     "buttons": {
       "title": "Aceite Monero com links de pagamento e doação",
       "metaDescription": "Aceite pagamentos ou doações diretamente na sua carteira. Compartilhe um link Monero reutilizável ou incorpore um botão HTML sem programar.",
-      "eyebrow": "Guia · Links de pagamento",
+      "eyebrow": "Guia: Links de pagamento",
       "intro": "Aceite Monero em um site independente sem WooCommerce nem integração por API. Use links de pagamento para produtos, serviços ou doações na sua própria carteira. Configure no painel um valor fixo ou deixe o cliente informar o valor e depois cole um botão em um bloco HTML ou compartilhe um link reutilizável.",
       "sectionsLabel": "Seções do guia do botão de pagamento",
       "donateButton": "Doar com Monero",
@@ -1520,7 +1520,7 @@
       "navDocker": "Implante com Docker",
       "navVerify": "Verifique a detecção",
       "navTroubleshoot": "Solucione problemas",
-      "eyebrow": "Guia · Auto-hospedagem",
+      "eyebrow": "Guia: Auto-hospedagem",
       "title": "Como rodar um checkout Monero auto-hospedado",
       "intro": "Este guia cobre o caminho de implantação para operadores que querem o XMR Checkout rodando junto a uma infraestrutura que eles controlam. Ele usa apenas um endereço de carteira e uma chave de visualização privada para detectar pagamentos.",
       "sectionsLabel": "Seções do guia de auto-hospedagem",
@@ -1571,7 +1571,7 @@
       "navStatus": "Leia o status",
       "navWebhooks": "Receba webhooks",
       "navSecurity": "Mantenha a integração segura",
-      "eyebrow": "Guia · API e webhooks",
+      "eyebrow": "Guia: API e webhooks",
       "title": "Integração com a API de pagamentos Monero e webhooks",
       "intro": "Conecte um fluxo de pedidos existente à criação de faturas, à página de pagamento hospedada, às consultas públicas de status e aos eventos de webhook sem expor credenciais no código do navegador.",
       "sectionsLabel": "Seções do guia de integração da API",

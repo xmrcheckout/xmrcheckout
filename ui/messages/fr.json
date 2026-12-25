@@ -15,7 +15,7 @@
     "confirmed": "Confirmée",
     "expired": "Expirée",
     "invalid": "Invalide",
-    "expiredUnderpaid": "Expirée · paiement insuffisant"
+    "expiredUnderpaid": "Expirée, paiement insuffisant"
   },
   "time": {
     "unavailable": "Heure indisponible",
@@ -338,7 +338,7 @@
     "notFoundDescription": "Vérifiez le lien ou revenez à la page d’accueil."
   },
   "footer": {
-    "tagline": "XMR Checkout · Open source. Auto-hébergeable.",
+    "tagline": "XMR Checkout : open source et auto-hébergeable.",
     "donate": "Faire un don",
     "sourceCommit": "Commit en service {commit}"
   },
@@ -370,7 +370,7 @@
     "donationTip": "Pour les contributions, utilisez un titre tel que « Soutenir mon projet » et choisissez « Le client saisit le montant » pour que les donateurs indiquent leur propre montant. Ensuite, dans l’onglet « Bouton pour votre site web », mettez « Faire un don en Monero » sur la première ligne du bouton. La collecte récurrente n’est pas prise en charge.",
     "guide": "Guide de configuration des liens de paiement",
     "allowance": "Quota de factures publiques",
-    "allowanceSummary": "{remaining} restantes · {used} utilisées · Limite de {limit} sur {hours} heures glissantes",
+    "allowanceSummary": "{remaining} restantes, {used} utilisées, limite de {limit} sur {hours} heures glissantes",
     "allowanceUnavailable": "Quota indisponible. Actualisez pour réessayer.",
     "sharedNote": "Le quota et la capacité d’adresses sont partagés entre vos liens de paiement. Ces aperçus ne réservent aucune capacité.",
     "refreshAllowance": "Actualiser le quota et les adresses",
@@ -824,7 +824,7 @@
     "guide": "Guide du paiement en personne",
     "none": "Aucun terminal pour l’instant.",
     "disabled": "Désactivé",
-    "summary": "{currency} par défaut · {confirmations} · Expire après {minutes} minutes",
+    "summary": "{currency} par défaut. {confirmations}. Expire après {minutes} minutes.",
     "noConfirmations": "Aucune confirmation requise",
     "confirmationCount": {
       "one": "{count} confirmation",
@@ -1363,7 +1363,7 @@
     "inPerson": {
       "title": "Acceptez Monero en personne avec un terminal",
       "metaDescription": "Transformez une tablette ou un téléphone en caisse Monero. Saisissez le montant, affichez un QR code et voyez le paiement arriver en quelques secondes, directement dans votre portefeuille.",
-      "eyebrow": "Guide · Terminaux",
+      "eyebrow": "Guide : Terminaux",
       "intro": "Pour les cafés, les stands de marché, les rencontres et les boutiques. Un terminal est une page affichée sur une tablette ou un téléphone à votre caisse. Chaque vente est une facture XMR normale, payée directement à votre portefeuille.",
       "sectionsLabel": "Sections du guide du terminal",
       "setup": {
@@ -1401,7 +1401,7 @@
     "buttons": {
       "title": "Acceptez Monero avec des liens de paiement et de don",
       "metaDescription": "Acceptez des paiements ou des dons directement dans votre portefeuille. Partagez un lien Monero réutilisable ou intégrez un bouton HTML sans programmation.",
-      "eyebrow": "Guide · Liens de paiement",
+      "eyebrow": "Guide : Liens de paiement",
       "intro": "Acceptez Monero sur un site web indépendant sans WooCommerce ni intégration d’API. Utilisez des liens de paiement pour des produits, des services ou des dons vers votre propre portefeuille. Définissez un montant fixe ou laissez le client en saisir un dans le tableau de bord, puis collez un bouton dans un bloc HTML ou partagez un lien réutilisable.",
       "sectionsLabel": "Sections du guide du bouton de paiement",
       "donateButton": "Faire un don en Monero",
@@ -1520,7 +1520,7 @@
       "navDocker": "Déployer avec Docker",
       "navVerify": "Vérifier la détection",
       "navTroubleshoot": "Dépanner",
-      "eyebrow": "Guide · Auto-hébergement",
+      "eyebrow": "Guide : Auto-hébergement",
       "title": "Comment exploiter un paiement Monero auto-hébergé",
       "intro": "Ce guide décrit le déploiement pour les opérateurs qui souhaitent faire fonctionner XMR Checkout sur une infrastructure qu’ils contrôlent. Il n’utilise qu’une adresse de portefeuille et une clé de visualisation privée pour détecter les paiements.",
       "sectionsLabel": "Sections du guide d’auto-hébergement",
@@ -1571,7 +1571,7 @@
       "navStatus": "Lire le statut",
       "navWebhooks": "Recevoir les webhooks",
       "navSecurity": "Sécuriser l’intégration",
-      "eyebrow": "Guide · API et webhooks",
+      "eyebrow": "Guide : API et webhooks",
       "title": "Intégrer l’API de paiement Monero et les webhooks",
       "intro": "Reliez un processus de commande existant à la création de factures, à la page de paiement hébergée, aux vérifications de statut publiques et aux événements de webhook, sans exposer d’identifiants dans le code du navigateur.",
       "sectionsLabel": "Sections du guide d’intégration de l’API",

@@ -54,7 +54,7 @@ const { contrast } = require('./browser-contrast.cjs');
         assert.equal(await page.getByRole('main').getByRole('heading',{level:1}).count(),1,tab+' h1');
         assert.equal(await page.getByRole('navigation',{name:'Dashboard sections'}).getByRole('link').first().innerText(),'Overview\nActivity and connectivity'.replace(width<1024?'\nActivity and connectivity':'',''));
         assert.equal(await page.title(),'Dashboard | XMR Checkout');
-        assert.ok((await page.locator('footer').innerText()).includes('XMR Checkout · Open source. Self-hostable.'));
+        assert.ok((await page.locator('footer').innerText()).includes('XMR Checkout: open source and self-hostable.'));
         assert.equal((await page.locator('footer').innerText()).includes('xmrcheckout.com'),false);
         if(tab==='overview') {
           await page.getByText('Fixture order description',{exact:true}).waitFor();

@@ -15,7 +15,7 @@
     "confirmed": "Potwierdzona",
     "expired": "Wygasła",
     "invalid": "Nieprawidłowa",
-    "expiredUnderpaid": "Wygasła · niedopłata"
+    "expiredUnderpaid": "Wygasła, niedopłata"
   },
   "time": {
     "unavailable": "Czas niedostępny",
@@ -344,7 +344,7 @@
     "notFoundDescription": "Sprawdź link lub wróć na stronę główną."
   },
   "footer": {
-    "tagline": "XMR Checkout · Otwarte oprogramowanie. Do samodzielnego hostowania.",
+    "tagline": "XMR Checkout: otwarte oprogramowanie do samodzielnego hostowania.",
     "donate": "Wesprzyj",
     "sourceCommit": "Działający commit {commit}"
   },
@@ -376,7 +376,7 @@
     "donationTip": "Przy wpłatach użyj tytułu takiego jak „Wesprzyj mój projekt” i wybierz „Klient wpisuje kwotę”, aby darczyńcy sami podawali kwotę. Następnie na karcie „Przycisk na Twoją stronę” ustaw pierwszy wiersz przycisku na „Wesprzyj w Monero”. Płatności cykliczne nie są obsługiwane.",
     "guide": "Poradnik konfiguracji linków płatności",
     "allowance": "Publiczny limit próśb o płatność",
-    "allowanceSummary": "Pozostało: {remaining} · Wykorzystano: {used} · Limit {limit} w ruchomym oknie {hours} godz.",
+    "allowanceSummary": "Pozostało: {remaining}, wykorzystano: {used}, limit {limit} w ruchomym oknie {hours} godz.",
     "allowanceUnavailable": "Limit niedostępny. Odśwież, aby spróbować ponownie.",
     "sharedNote": "Limit i pula adresów są wspólne dla wszystkich twoich linków płatności. Te migawki niczego nie rezerwują.",
     "refreshAllowance": "Odśwież limit i adresy",
@@ -838,7 +838,7 @@
     "guide": "Poradnik płatności na miejscu",
     "none": "Nie masz jeszcze terminali.",
     "disabled": "Wyłączony",
-    "summary": "Domyślnie {currency} · {confirmations} · Wygasa po {minutes} min",
+    "summary": "Domyślnie {currency}. {confirmations}. Wygasa po {minutes} min.",
     "noConfirmations": "Potwierdzenia nie są wymagane",
     "confirmationCount": {
       "one": "{count} potwierdzenie",
@@ -1389,7 +1389,7 @@
     "inPerson": {
       "title": "Przyjmuj Monero na miejscu za pomocą terminala",
       "metaDescription": "Zamień tablet lub telefon w kasę Monero. Wpisz kwotę, pokaż kod QR i zobacz, jak płatność trafia w kilka sekund bezpośrednio do twojego portfela.",
-      "eyebrow": "Poradnik · Terminale",
+      "eyebrow": "Poradnik: Terminale",
       "intro": "Dla kawiarni, stoisk, spotkań i sklepów. Terminal to strona na tablecie lub telefonie przy kasie. Każda sprzedaż to zwykła prośba o płatność w XMR, opłacana bezpośrednio na twój portfel.",
       "sectionsLabel": "Sekcje poradnika terminala",
       "setup": {
@@ -1427,7 +1427,7 @@
     "buttons": {
       "title": "Przyjmuj Monero przez linki płatności i darowizn",
       "metaDescription": "Przyjmuj płatności lub darowizny bezpośrednio na swój portfel. Udostępnij link Monero wielokrotnego użytku lub osadź przycisk HTML bez programowania.",
-      "eyebrow": "Poradnik · Linki płatności",
+      "eyebrow": "Poradnik: Linki płatności",
       "intro": "Przyjmuj Monero na niezależnej stronie bez WooCommerce i bez integracji przez API. Używaj linków płatności przy produktach, usługach lub darowiznach na własny portfel. W panelu ustaw stałą kwotę lub pozwól klientowi ją wpisać, a potem wklej przycisk do bloku HTML lub udostępnij link wielokrotnego użytku.",
       "sectionsLabel": "Sekcje poradnika przycisku płatności",
       "donateButton": "Wesprzyj w Monero",
@@ -1546,7 +1546,7 @@
       "navDocker": "Wdróż z Dockerem",
       "navVerify": "Sprawdź wykrywanie",
       "navTroubleshoot": "Rozwiązywanie problemów",
-      "eyebrow": "Poradnik · Samodzielny hosting",
+      "eyebrow": "Poradnik: Samodzielny hosting",
       "title": "Jak uruchomić samodzielnie hostowany checkout Monero",
       "intro": "Ten poradnik opisuje wdrożenie dla operatorów, którzy chcą uruchomić XMR Checkout obok kontrolowanej przez siebie infrastruktury. Do wykrywania płatności używa wyłącznie adresu portfela i prywatnego klucza widoku.",
       "sectionsLabel": "Sekcje poradnika samodzielnego hostingu",
@@ -1597,7 +1597,7 @@
       "navStatus": "Odczytaj status",
       "navWebhooks": "Odbieraj webhooki",
       "navSecurity": "Bezpieczna integracja",
-      "eyebrow": "Poradnik · API i webhooki",
+      "eyebrow": "Poradnik: API i webhooki",
       "title": "Integracja API płatności Monero i webhooków",
       "intro": "Połącz istniejący proces zamówień z tworzeniem próśb o płatność, hostowaną stroną płatności, publicznym sprawdzaniem statusu i zdarzeniami webhooków, bez ujawniania danych dostępowych w kodzie przeglądarki.",
       "sectionsLabel": "Sekcje poradnika integracji API",

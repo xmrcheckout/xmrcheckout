@@ -25,7 +25,7 @@ const listHref = (mode: Mode) => mode === "tour" ? "/demo?tab=payment-links" : "
 const detailHref = (mode: Mode, id: string) => `${listHref(mode)}&link=${encodeURIComponent(id)}`;
 
 const priceLabel = (link: PaymentLinkData, t: Translate) => link.customer_amount
-  ? `${t("paymentLinks.customerAmount")}${link.minimum_amount_xmr ? ` · ${t("paymentLinks.minimum", { amount: formatXmrAmount(link.minimum_amount_xmr) })}` : ""}`
+  ? `${t("paymentLinks.customerAmount")}${link.minimum_amount_xmr ? ` (${t("paymentLinks.minimum", { amount: formatXmrAmount(link.minimum_amount_xmr) })})` : ""}`
   : link.amount_xmr ? `${formatXmrAmount(link.amount_xmr)} XMR` : t("paymentLink.fiatReference", { amount: link.amount_fiat ?? "", currency: link.currency ?? "" });
 
 const statusBadge = (link: PaymentLinkData, t: Translate) =>

@@ -444,7 +444,7 @@ export default async function DashboardPage({
   const recentInvoiceItems = allInvoices.slice(0, 5).map((invoice) => ({
     title: invoiceContext(invoice.metadata, (order) => t("dashboard.invoices.orderLabel", { order })).title ?? invoice.id,
     invoiceId: invoice.id,
-    detail: [sourceLabel(invoiceContext(invoice.metadata).source, t), t("dashboard.page.createdAt", { date: utcTimestamp(invoice.created_at, t) })].filter(Boolean).join(" · "),
+    detail: [sourceLabel(invoiceContext(invoice.metadata).source, t), t("dashboard.page.createdAt", { date: utcTimestamp(invoice.created_at, t) })].filter(Boolean).join(" | "),
     href: `/invoice/${invoice.id}`,
     status: invoiceStatusLabel(
       invoice.status,

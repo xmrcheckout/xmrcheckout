@@ -4,7 +4,7 @@
 
 # XMR Checkout
 
-[Website](https://xmrcheckout.com) · [Interactive demo](https://xmrcheckout.com/demo) · [API documentation](https://xmrcheckout.com/docs) · [Integration recipes](https://xmrcheckout.com/docs/integrations) · [Guides](https://xmrcheckout.com/guides) · [FAQ](https://xmrcheckout.com/faq)
+[Website](https://xmrcheckout.com) | [Interactive demo](https://xmrcheckout.com/demo) | [API documentation](https://xmrcheckout.com/docs) | [Integration recipes](https://xmrcheckout.com/docs/integrations) | [Guides](https://xmrcheckout.com/guides) | [FAQ](https://xmrcheckout.com/faq)
 
 Self-hosted Monero checkout software for merchants who want payments sent to their own wallet.
 
@@ -69,7 +69,7 @@ dashboard need JavaScript.
 
 Sell an item or take donations from a link or button on your website, without
 writing API code.
-[Setup guide](https://xmrcheckout.com/guides/monero-payment-buttons) · [API reference](https://xmrcheckout.com/docs)
+[Setup guide](https://xmrcheckout.com/guides/monero-payment-buttons) | [API reference](https://xmrcheckout.com/docs)
 
 - Create a link in **Dashboard → Payment links** with a fixed XMR amount, a fiat
   reference amount (for example 20 EUR), or an amount the customer enters. Copy
@@ -105,7 +105,7 @@ For API clients creating invoices from a link:
 ### In-person terminals
 
 Take payments at a till from a phone or tablet.
-[In-person checkout guide](https://xmrcheckout.com/guides/in-person-monero-checkout) · [API reference](https://xmrcheckout.com/docs)
+[In-person checkout guide](https://xmrcheckout.com/guides/in-person-monero-checkout) | [API reference](https://xmrcheckout.com/docs)
 
 - Create a terminal in **Dashboard → Terminals** and open its link on the device
   at the till. The terminal key is in the link's URL fragment. *Show link* shows it again;

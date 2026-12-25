@@ -20,7 +20,7 @@ test('invoice context reports where the invoice came from', () => {
   assert.equal(invoiceContext({origin:'payment_link', payment_link:{title:'Guide'}}).source,'payment_link');
   const sale = invoiceContext({origin:'terminal', terminal:{name:'Front counter', note:'2 coffees'}});
   assert.equal(sale.source,'terminal');
-  assert.equal(sale.title,'Front counter · 2 coffees');
+  assert.equal(sale.title,'Front counter: 2 coffees');
   assert.equal(invoiceContext({payment_link:{title:'Guide'}}).source,'payment_link');
   assert.equal(invoiceContext({description:'Manual'}).source,null);
   assert.equal(invoiceContext({origin:'other', payment_link:{title:'Guide'}}).source,null);

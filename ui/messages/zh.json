@@ -15,7 +15,7 @@
     "confirmed": "已确认",
     "expired": "已过期",
     "invalid": "无效",
-    "expiredUnderpaid": "已过期 · 付款不足"
+    "expiredUnderpaid": "已过期，付款不足"
   },
   "time": {
     "unavailable": "时间不可用",
@@ -335,7 +335,7 @@
     "notFoundDescription": "请检查链接或返回首页。"
   },
   "footer": {
-    "tagline": "XMR Checkout · 开源，可自托管。",
+    "tagline": "XMR Checkout：开源，可自托管。",
     "donate": "捐赠",
     "sourceCommit": "运行中的提交 {commit}"
   },
@@ -367,7 +367,7 @@
     "donationTip": "如用于接收捐助，可将标题设为“支持我的项目”，并选择“由顾客输入金额”，让捐赠者自行填写金额。然后在“网站按钮”标签页中将按钮第一行设为“用门罗币捐赠”。不支持定期收款。",
     "guide": "付款链接设置指南",
     "allowance": "公开账单限额",
-    "allowanceSummary": "剩余 {remaining} · 已用 {used} · 每滚动 {hours} 小时限 {limit}",
+    "allowanceSummary": "剩余 {remaining}，已用 {used}，每滚动 {hours} 小时限 {limit}",
     "allowanceUnavailable": "限额信息不可用。请刷新后重试。",
     "sharedNote": "限额和地址容量由你的所有付款链接共享。这些快照不会预留容量。",
     "refreshAllowance": "刷新限额和地址",
@@ -817,7 +817,7 @@
     "guide": "线下结账指南",
     "none": "尚无收款终端。",
     "disabled": "已停用",
-    "summary": "默认 {currency} · {confirmations} · {minutes} 分钟后过期",
+    "summary": "默认 {currency}。{confirmations}。{minutes} 分钟后过期。",
     "noConfirmations": "无需确认",
     "confirmationCount": {
       "other": "{count} 个确认"
@@ -1350,7 +1350,7 @@
     "inPerson": {
       "title": "使用收款终端线下接收门罗币",
       "metaDescription": "把平板电脑或手机变成门罗币收银台。输入金额、展示二维码，几秒钟内就能看到付款到达，款项直接付到你的钱包。",
-      "eyebrow": "指南 · 收款终端",
+      "eyebrow": "指南：收款终端",
       "intro": "适用于咖啡馆、市场摊位、聚会和商店。收款终端是收银台平板电脑或手机上的一个页面。每笔销售都是一张普通的 XMR 账单，款项直接付到你的钱包。",
       "sectionsLabel": "收款终端指南章节",
       "setup": {
@@ -1388,7 +1388,7 @@
     "buttons": {
       "title": "使用付款和捐赠链接接收门罗币",
       "metaDescription": "将付款或捐赠直接收入你的钱包。无需编程，即可分享可重复使用的门罗币链接或嵌入 HTML 按钮。",
-      "eyebrow": "指南 · 付款链接",
+      "eyebrow": "指南：付款链接",
       "intro": "无需 WooCommerce 或 API 集成，即可在独立网站上接收门罗币。付款链接可用于商品、服务或捐赠，款项直接进入你自己的钱包。在控制台中设定固定金额或让顾客自行输入金额，然后将按钮粘贴到 HTML 区块中，或分享可重复使用的链接。",
       "sectionsLabel": "付款按钮指南章节",
       "donateButton": "用门罗币捐赠",
@@ -1507,7 +1507,7 @@
       "navDocker": "使用 Docker 部署",
       "navVerify": "验证检测",
       "navTroubleshoot": "故障排查",
-      "eyebrow": "指南 · 自托管",
+      "eyebrow": "指南：自托管",
       "title": "如何运行自托管的门罗币结账",
       "intro": "本指南介绍了部署路径，适合希望在自己掌控的基础设施上运行 XMR Checkout 的运维人员。付款检测只使用钱包地址和私有查看密钥。",
       "sectionsLabel": "自托管指南章节",
@@ -1558,7 +1558,7 @@
       "navStatus": "读取状态",
       "navWebhooks": "接收 Webhook",
       "navSecurity": "确保集成安全",
-      "eyebrow": "指南 · API 和 Webhook",
+      "eyebrow": "指南：API 和 Webhook",
       "title": "集成门罗币付款 API 和 Webhook",
       "intro": "将现有的订单流程连接到账单创建、托管付款页面、公开状态检查和 Webhook 事件，而无需在浏览器代码中暴露凭据。",
       "sectionsLabel": "API 集成指南章节",

@@ -15,7 +15,7 @@
     "confirmed": "Bestätigt",
     "expired": "Abgelaufen",
     "invalid": "Ungültig",
-    "expiredUnderpaid": "Abgelaufen · unterbezahlt"
+    "expiredUnderpaid": "Abgelaufen, unterbezahlt"
   },
   "time": {
     "unavailable": "Zeit nicht verfügbar",
@@ -338,7 +338,7 @@
     "notFoundDescription": "Prüfen Sie den Link oder kehren Sie zur Startseite zurück."
   },
   "footer": {
-    "tagline": "XMR Checkout · Open Source. Selbst hostbar.",
+    "tagline": "XMR Checkout: Open Source, selbst hostbar.",
     "donate": "Spenden",
     "sourceCommit": "Laufender Commit {commit}"
   },
@@ -370,7 +370,7 @@
     "donationTip": "Für Beiträge verwenden Sie einen Titel wie „Unterstütze mein Projekt“ und wählen „Kunde gibt den Betrag ein“, damit Spender ihren eigenen Betrag eintippen. Setzen Sie dann im Tab „Button für Ihre Website“ die erste Zeile der Schaltfläche auf „Mit Monero spenden“. Wiederkehrende Zahlungen werden nicht unterstützt.",
     "guide": "Anleitung zur Einrichtung von Zahlungslinks",
     "allowance": "Kontingent für öffentliche Rechnungen",
-    "allowanceSummary": "{remaining} übrig · {used} verwendet · Limit {limit} pro gleitende {hours} Stunden",
+    "allowanceSummary": "{remaining} übrig, {used} verwendet, Limit {limit} pro gleitende {hours} Stunden",
     "allowanceUnavailable": "Kontingent nicht verfügbar. Aktualisieren Sie, um es erneut zu versuchen.",
     "sharedNote": "Kontingent und Adresskapazität werden von allen Ihren Zahlungslinks geteilt. Diese Momentaufnahmen reservieren keine Kapazität.",
     "refreshAllowance": "Kontingent und Adressen aktualisieren",
@@ -824,7 +824,7 @@
     "guide": "Anleitung für den Checkout vor Ort",
     "none": "Noch keine Terminals.",
     "disabled": "Deaktiviert",
-    "summary": "Standard {currency} · {confirmations} · Läuft nach {minutes} Minuten ab",
+    "summary": "Standard {currency}. {confirmations}. Läuft nach {minutes} Minuten ab.",
     "noConfirmations": "Keine Bestätigungen erforderlich",
     "confirmationCount": {
       "one": "{count} Bestätigung",
@@ -1363,7 +1363,7 @@
     "inPerson": {
       "title": "Monero vor Ort mit einem Terminal annehmen",
       "metaDescription": "Machen Sie ein Tablet oder Smartphone zur Monero-Kasse. Betrag eintippen, QR-Code zeigen und die Zahlung in Sekunden eintreffen sehen – direkt an Ihre Wallet bezahlt.",
-      "eyebrow": "Anleitung · Terminals",
+      "eyebrow": "Anleitung: Terminals",
       "intro": "Für Cafés, Marktstände, Treffen und Läden. Ein Terminal ist eine Seite auf einem Tablet oder Smartphone an Ihrer Kasse. Jeder Verkauf ist eine normale XMR-Rechnung, die direkt an Ihre Wallet bezahlt wird.",
       "sectionsLabel": "Abschnitte der Terminal-Anleitung",
       "setup": {
@@ -1401,7 +1401,7 @@
     "buttons": {
       "title": "Monero mit Zahlungs- und Spendenlinks annehmen",
       "metaDescription": "Nehmen Sie Zahlungen oder Spenden direkt in Ihre Wallet an. Teilen Sie einen wiederverwendbaren Monero-Link oder binden Sie ohne Programmierung eine HTML-Schaltfläche ein.",
-      "eyebrow": "Anleitung · Zahlungslinks",
+      "eyebrow": "Anleitung: Zahlungslinks",
       "intro": "Nehmen Sie Monero auf einer unabhängigen Website an – ohne WooCommerce oder API-Integration. Nutzen Sie Zahlungslinks für Produkte, Dienstleistungen oder Spenden an Ihre eigene Wallet. Legen Sie im Dashboard einen festen Betrag fest oder lassen Sie den Kunden einen eingeben, und fügen Sie dann eine Schaltfläche in einen HTML-Block ein oder teilen Sie einen wiederverwendbaren Link.",
       "sectionsLabel": "Abschnitte der Anleitung zur Zahlungsschaltfläche",
       "donateButton": "Mit Monero spenden",
@@ -1520,7 +1520,7 @@
       "navDocker": "Mit Docker bereitstellen",
       "navVerify": "Erkennung überprüfen",
       "navTroubleshoot": "Fehlerbehebung",
-      "eyebrow": "Anleitung · Selbsthosten",
+      "eyebrow": "Anleitung: Selbsthosten",
       "title": "Einen selbst gehosteten Monero-Checkout betreiben",
       "intro": "Diese Anleitung beschreibt die Bereitstellung für Betreiber, die XMR Checkout auf eigener Infrastruktur betreiben möchten. Für die Zahlungserkennung werden nur eine Wallet-Adresse und ein privater View-Key verwendet.",
       "sectionsLabel": "Abschnitte der Anleitung zum Selbsthosten",
@@ -1571,7 +1571,7 @@
       "navStatus": "Status lesen",
       "navWebhooks": "Webhooks empfangen",
       "navSecurity": "Integration sicher halten",
-      "eyebrow": "Anleitung · API und Webhooks",
+      "eyebrow": "Anleitung: API und Webhooks",
       "title": "Monero-Zahlungs-API und Webhooks integrieren",
       "intro": "Verbinden Sie einen bestehenden Bestellablauf mit Rechnungserstellung, gehosteter Zahlungsseite, öffentlichen Statusabfragen und Webhook-Ereignissen, ohne Zugangsdaten im Browser-Code offenzulegen.",
       "sectionsLabel": "Abschnitte der Anleitung zur API-Integration",

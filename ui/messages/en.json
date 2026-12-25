@@ -15,7 +15,7 @@
     "confirmed": "Confirmed",
     "expired": "Expired",
     "invalid": "Invalid",
-    "expiredUnderpaid": "Expired · underpaid"
+    "expiredUnderpaid": "Expired, underpaid"
   },
   "time": {
     "unavailable": "Time unavailable",
@@ -338,7 +338,7 @@
     "notFoundDescription": "Check the link or return to the homepage."
   },
   "footer": {
-    "tagline": "XMR Checkout · Open source. Self-hostable.",
+    "tagline": "XMR Checkout: open source and self-hostable.",
     "donate": "Donate",
     "sourceCommit": "Running commit {commit}"
   },
@@ -370,7 +370,7 @@
     "donationTip": "For contributions, use a title such as “Support my project” and choose “Customer enters the amount” so donors type their own amount. Then set the button's first line to “Donate with Monero” on the link's “Button for your website” tab. Recurring collection is not supported.",
     "guide": "Payment link setup guide",
     "allowance": "Public invoice allowance",
-    "allowanceSummary": "{remaining} remaining · {used} used · Limit {limit} per rolling {hours} hours",
+    "allowanceSummary": "{remaining} remaining, {used} used, limit {limit} per rolling {hours} hours",
     "allowanceUnavailable": "Allowance unavailable. Refresh to try again.",
     "sharedNote": "Allowance and address capacity are shared across your payment links. These snapshots do not reserve capacity.",
     "refreshAllowance": "Refresh allowance and addresses",
@@ -824,7 +824,7 @@
     "guide": "In-person checkout guide",
     "none": "No terminals yet.",
     "disabled": "Disabled",
-    "summary": "{currency} default · {confirmations} · Expires after {minutes} minutes",
+    "summary": "{currency} default. {confirmations}. Expires after {minutes} minutes.",
     "noConfirmations": "No confirmations required",
     "confirmationCount": {
       "one": "{count} confirmation",
@@ -1363,7 +1363,7 @@
     "inPerson": {
       "title": "Accept Monero in person with a terminal",
       "metaDescription": "Turn a tablet or phone into a Monero till. Type the amount, show a QR code, and see the payment arrive in seconds, paid directly to your wallet.",
-      "eyebrow": "Guide · Terminals",
+      "eyebrow": "Guide: Terminals",
       "intro": "For cafés, market stalls, meetups, and shops. A terminal is a page on a tablet or phone at your till. Each sale is a normal XMR invoice paid directly to your wallet.",
       "sectionsLabel": "Terminal guide sections",
       "setup": {
@@ -1401,7 +1401,7 @@
     "buttons": {
       "title": "Accept Monero with payment and donation links",
       "metaDescription": "Accept payments or donations directly to your wallet. Share a reusable Monero link or embed an HTML button without programming.",
-      "eyebrow": "Guide · Payment links",
+      "eyebrow": "Guide: Payment links",
       "intro": "Accept Monero on an independent website without WooCommerce or an API integration. Use payment links for products, services, or donations to your own wallet. Configure a fixed amount or let the customer enter one in the dashboard, then paste a button into an HTML block or share a reusable link.",
       "sectionsLabel": "Payment button guide sections",
       "donateButton": "Donate with Monero",
@@ -1520,7 +1520,7 @@
       "navDocker": "Deploy with Docker",
       "navVerify": "Verify detection",
       "navTroubleshoot": "Troubleshoot",
-      "eyebrow": "Guide · Self-hosting",
+      "eyebrow": "Guide: Self-hosting",
       "title": "How to run a self-hosted Monero checkout",
       "intro": "This guide covers the deployment path for operators who want XMR Checkout running alongside infrastructure they control. It uses only a wallet address and private view key for payment detection.",
       "sectionsLabel": "Self-hosting guide sections",
@@ -1571,7 +1571,7 @@
       "navStatus": "Read status",
       "navWebhooks": "Receive webhooks",
       "navSecurity": "Keep integration safe",
-      "eyebrow": "Guide · API and webhooks",
+      "eyebrow": "Guide: API and webhooks",
       "title": "Integrating the Monero payment API and webhooks",
       "intro": "Connect an existing order flow to invoice creation, the hosted payment page, public status checks, and webhook events without exposing credentials in browser code.",
       "sectionsLabel": "API integration guide sections",

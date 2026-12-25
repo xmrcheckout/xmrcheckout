@@ -32,7 +32,7 @@ async function main() {
       await page.setViewportSize({ width, height: 900 });
       await visit(page, "/demo?tab=payment-links");
       const allowance = page.getByRole("region", { name: "Public invoice allowance", exact: true });
-      await allowance.getByText("7 remaining · 3 used · Limit 10 per rolling 24 hours", { exact: true }).waitFor();
+      await allowance.getByText("7 remaining, 3 used, limit 10 per rolling 24 hours", { exact: true }).waitFor();
       const linkEditor = page.locator("details").filter({
         has: page.locator("summary").filter({ hasText: /^Create payment link$/ }),
       });

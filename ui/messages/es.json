@@ -15,7 +15,7 @@
     "confirmed": "Confirmada",
     "expired": "Vencida",
     "invalid": "No válida",
-    "expiredUnderpaid": "Vencida · pago incompleto"
+    "expiredUnderpaid": "Vencida, pago incompleto"
   },
   "time": {
     "unavailable": "Hora no disponible",
@@ -338,7 +338,7 @@
     "notFoundDescription": "Comprueba el enlace o vuelve a la página de inicio."
   },
   "footer": {
-    "tagline": "XMR Checkout · Código abierto. Autoalojable.",
+    "tagline": "XMR Checkout: código abierto y autoalojable.",
     "donate": "Donar",
     "sourceCommit": "Commit en ejecución {commit}"
   },
@@ -370,7 +370,7 @@
     "donationTip": "Para aportaciones, usa un título como «Apoya mi proyecto» y elige «El cliente introduce el importe» para que cada donante escriba su propio importe. Después, en la pestaña «Botón para tu sitio web», pon «Dona con Monero» en la primera línea del botón. Los cobros recurrentes no están disponibles.",
     "guide": "Guía para configurar enlaces de pago",
     "allowance": "Cupo público de facturas",
-    "allowanceSummary": "{remaining} disponibles · {used} usadas · Límite de {limit} cada {hours} horas móviles",
+    "allowanceSummary": "{remaining} disponibles, {used} usadas, límite de {limit} cada {hours} horas móviles",
     "allowanceUnavailable": "Cupo no disponible. Actualiza para volver a intentarlo.",
     "sharedNote": "El cupo y la capacidad de direcciones se comparten entre tus enlaces de pago. Estas instantáneas no reservan capacidad.",
     "refreshAllowance": "Actualizar cupo y direcciones",
@@ -824,7 +824,7 @@
     "guide": "Guía de cobro en persona",
     "none": "Todavía no hay terminales.",
     "disabled": "Desactivado",
-    "summary": "{currency} predeterminada · {confirmations} · Vence a los {minutes} minutos",
+    "summary": "{currency} predeterminada. {confirmations}. Vence a los {minutes} minutos.",
     "noConfirmations": "Sin confirmaciones requeridas",
     "confirmationCount": {
       "one": "{count} confirmación",
@@ -1363,7 +1363,7 @@
     "inPerson": {
       "title": "Acepta Monero en persona con un terminal",
       "metaDescription": "Convierte una tableta o un teléfono en una caja para Monero. Escribe el importe, muestra un código QR y ve llegar el pago en segundos, directamente a tu billetera.",
-      "eyebrow": "Guía · Terminales",
+      "eyebrow": "Guía: Terminales",
       "intro": "Para cafeterías, puestos de mercado, encuentros y tiendas. Un terminal es una página en una tableta o un teléfono en tu caja. Cada venta es una factura normal en XMR pagada directamente a tu billetera.",
       "sectionsLabel": "Secciones de la guía del terminal",
       "setup": {
@@ -1401,7 +1401,7 @@
     "buttons": {
       "title": "Acepta Monero con enlaces de pago y de donación",
       "metaDescription": "Acepta pagos o donaciones directamente en tu billetera. Comparte un enlace de Monero reutilizable o inserta un botón HTML sin programar.",
-      "eyebrow": "Guía · Enlaces de pago",
+      "eyebrow": "Guía: Enlaces de pago",
       "intro": "Acepta Monero en un sitio web independiente sin WooCommerce ni una integración con la API. Usa enlaces de pago para productos, servicios o donaciones a tu propia billetera. Configura en el panel un importe fijo o deja que el cliente lo introduzca, y después pega un botón en un bloque HTML o comparte un enlace reutilizable.",
       "sectionsLabel": "Secciones de la guía de botones de pago",
       "donateButton": "Dona con Monero",
@@ -1520,7 +1520,7 @@
       "navDocker": "Despliega con Docker",
       "navVerify": "Verifica la detección",
       "navTroubleshoot": "Resuelve problemas",
-      "eyebrow": "Guía · Autoalojamiento",
+      "eyebrow": "Guía: Autoalojamiento",
       "title": "Cómo alojar tú mismo un sistema de pagos con Monero",
       "intro": "Esta guía describe el despliegue para operadores que quieren ejecutar XMR Checkout junto a una infraestructura que controlan. Para detectar pagos solo usa una dirección de billetera y una clave privada de visualización.",
       "sectionsLabel": "Secciones de la guía de autoalojamiento",
@@ -1571,7 +1571,7 @@
       "navStatus": "Consulta el estado",
       "navWebhooks": "Recibe webhooks",
       "navSecurity": "Mantén segura la integración",
-      "eyebrow": "Guía · API y webhooks",
+      "eyebrow": "Guía: API y webhooks",
       "title": "Integración de la API de pagos con Monero y los webhooks",
       "intro": "Conecta un flujo de pedidos existente con la creación de facturas, la página de pago alojada, las consultas públicas de estado y los eventos de webhook sin exponer credenciales en el código del navegador.",
       "sectionsLabel": "Secciones de la guía de integración de la API",

@@ -133,7 +133,7 @@ export default function WebhookHistoryPanel({
                     <p className="mt-2 text-xs text-ink-soft">
                       {formatTimestamp(delivery.created_at)}
                       {delivery.attempt && delivery.attempt > 1
-                        ? ` · ${t("webhooks.history.attempt", { attempt: delivery.attempt })}`
+                        ? ` | ${t("webhooks.history.attempt", { attempt: delivery.attempt })}`
                         : null}
                     </p>
                     {delivery.next_attempt_at && !queued ? (

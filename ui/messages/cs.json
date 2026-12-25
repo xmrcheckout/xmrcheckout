@@ -15,7 +15,7 @@
     "confirmed": "Potvrzeno",
     "expired": "Vypršela",
     "invalid": "Neplatná",
-    "expiredUnderpaid": "Vypršela · nedoplaceno"
+    "expiredUnderpaid": "Vypršela, nedoplaceno"
   },
   "time": {
     "unavailable": "Čas není k dispozici",
@@ -344,7 +344,7 @@
     "notFoundDescription": "Zkontrolujte odkaz nebo se vraťte na úvodní stránku."
   },
   "footer": {
-    "tagline": "XMR Checkout · Otevřený zdrojový kód. Lze hostovat samostatně.",
+    "tagline": "XMR Checkout: otevřený zdrojový kód, lze hostovat samostatně.",
     "donate": "Přispět",
     "sourceCommit": "Běžící commit {commit}"
   },
@@ -376,7 +376,7 @@
     "donationTip": "Pro příspěvky použijte název jako „Podpořte můj projekt“ a zvolte „Částku zadává zákazník“, aby dárci zadali vlastní částku. Pak na kartě „Tlačítko pro váš web“ nastavte první řádek tlačítka na „Přispět v Monero“. Opakované platby nejsou podporovány.",
     "guide": "Návod k nastavení platebních odkazů",
     "allowance": "Limit veřejných platebních výzev",
-    "allowanceSummary": "Zbývá {remaining} · využito {used} · limit {limit} za posledních {hours} hodin",
+    "allowanceSummary": "Zbývá {remaining}, využito {used}, limit {limit} za posledních {hours} hodin",
     "allowanceUnavailable": "Limit není k dispozici. Obnovte stránku a zkuste to znovu.",
     "sharedNote": "Limit a zásoba adres jsou sdíleny mezi všemi vašimi platebními odkazy. Tyto snímky kapacitu nerezervují.",
     "refreshAllowance": "Obnovit limit a adresy",
@@ -838,7 +838,7 @@
     "guide": "Návod k platbám na místě",
     "none": "Zatím žádné terminály.",
     "disabled": "Vypnuto",
-    "summary": "Výchozí {currency} · {confirmations} · Platnost {minutes} minut",
+    "summary": "Výchozí {currency}. {confirmations}. Platnost {minutes} minut.",
     "noConfirmations": "Bez požadovaných potvrzení",
     "confirmationCount": {
       "one": "{count} potvrzení",
@@ -1389,7 +1389,7 @@
     "inPerson": {
       "title": "Přijímejte Monero osobně pomocí terminálu",
       "metaDescription": "Proměňte tablet nebo telefon v pokladnu pro Monero. Zadejte částku, ukažte QR kód a během několika sekund uvidíte platbu, zaplacenou přímo do vaší peněženky.",
-      "eyebrow": "Návod · Terminály",
+      "eyebrow": "Návod: Terminály",
       "intro": "Pro kavárny, stánky, setkání a obchody. Terminál je stránka na tabletu nebo telefonu u pokladny. Každý prodej je běžná platební výzva v XMR placená přímo do vaší peněženky.",
       "sectionsLabel": "Sekce návodu k terminálu",
       "setup": {
@@ -1427,7 +1427,7 @@
     "buttons": {
       "title": "Přijímejte Monero pomocí platebních a darovacích odkazů",
       "metaDescription": "Přijímejte platby nebo dary přímo do své peněženky. Sdílejte opakovaně použitelný odkaz pro Monero nebo vložte HTML tlačítko bez programování.",
-      "eyebrow": "Návod · Platební odkazy",
+      "eyebrow": "Návod: Platební odkazy",
       "intro": "Přijímejte Monero na nezávislém webu bez WooCommerce či integrace API. Platební odkazy použijte pro produkty, služby nebo dary do vlastní peněženky. V panelu nastavte pevnou částku nebo ji nechte zadat zákazníka a pak vložte tlačítko do HTML bloku nebo sdílejte opakovaně použitelný odkaz.",
       "sectionsLabel": "Sekce návodu k platebnímu tlačítku",
       "donateButton": "Přispět v Monero",
@@ -1546,7 +1546,7 @@
       "navDocker": "Nasaďte přes Docker",
       "navVerify": "Ověřte detekci",
       "navTroubleshoot": "Řešení problémů",
-      "eyebrow": "Návod · Vlastní hosting",
+      "eyebrow": "Návod: Vlastní hosting",
       "title": "Jak provozovat samostatně hostované platby v Monero",
       "intro": "Tento návod popisuje nasazení pro provozovatele, kteří chtějí XMR Checkout provozovat na infrastruktuře, kterou sami spravují. K detekci plateb používá pouze adresu peněženky a soukromý klíč pro prohlížení.",
       "sectionsLabel": "Sekce návodu k vlastnímu hostingu",
@@ -1597,7 +1597,7 @@
       "navStatus": "Čtení stavu",
       "navWebhooks": "Příjem webhooků",
       "navSecurity": "Bezpečná integrace",
-      "eyebrow": "Návod · API a webhooky",
+      "eyebrow": "Návod: API a webhooky",
       "title": "Integrace platebního API Monero a webhooků",
       "intro": "Propojte stávající tok objednávek s vytvářením platebních výzev, hostovanou platební stránkou, veřejnými kontrolami stavu a událostmi webhooků, aniž byste odhalili přístupové údaje v kódu prohlížeče.",
       "sectionsLabel": "Sekce návodu k integraci API",

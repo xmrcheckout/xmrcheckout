@@ -33,7 +33,7 @@ export function invoiceContext(
   const order = text(data.order_id) || text(woo['Order Number']) || text(woo['Order ID']) || (typeof woo['Order ID'] === 'number' ? String(woo['Order ID']) : null);
   const terminal = record(data.terminal);
   // The source badge names the terminal, so the sale line carries only its name and note.
-  const sale = text(terminal.name) ? `${text(terminal.name)}${text(terminal.note) ? ` · ${text(terminal.note)}` : ''}` : null;
+  const sale = text(terminal.name) ? `${text(terminal.name)}${text(terminal.note) ? `: ${text(terminal.note)}` : ''}` : null;
   const source: InvoiceSource | null = data.origin === 'terminal' || (data.origin === undefined && sale) ? 'terminal'
     : data.origin === 'payment_link' || (data.origin === undefined && text(product.title)) ? 'payment_link' : null;
   const details = [text(data.description), text(product.title), sale, order ? orderLabel(order) : null, text(data.recipient_name)].filter((value): value is string => Boolean(value));

@@ -456,7 +456,7 @@ export default async function TourPage({
     title: invoiceContext(invoice.metadata, (order) => t("dashboard.invoices.orderLabel", { order })).title ?? invoice.id,
     invoiceId: invoice.id,
     href: demoInvoiceHref(invoice.id),
-    detail: [sourceLabel(invoiceContext(invoice.metadata).source, t), t("dashboard.page.createdAt", { date: utcTimestamp(invoice.created_at, t) })].filter(Boolean).join(" · "),
+    detail: [sourceLabel(invoiceContext(invoice.metadata).source, t), t("dashboard.page.createdAt", { date: utcTimestamp(invoice.created_at, t) })].filter(Boolean).join(" | "),
     status: invoiceStatusName(invoice.status, t),
     tone:
       invoice.status === "confirmed"

@@ -18,7 +18,7 @@ export default async function SourceLinks() {
       </Link>
       {commit ? (
         <>
-          {" · "}
+          {" | "}
           <Link
             className="underline underline-offset-4"
             href={`${repository}/commit/${commit}`}

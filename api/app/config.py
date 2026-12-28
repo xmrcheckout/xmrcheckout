@@ -78,3 +78,23 @@ if SUBADDRESS_REUSE_COOLDOWN_SECONDS <= LATE_PAYMENT_LOOKBACK_HOURS * 3600:
     raise RuntimeError(
         "SUBADDRESS_REUSE_COOLDOWN_SECONDS must be longer than LATE_PAYMENT_LOOKBACK_HOURS"
     )
+
+
+def _positive_limit(name: str, default: int) -> int:
+    limit = int(os.getenv(name, str(default)))
+    if limit < 1:
+        raise RuntimeError(f"{name} must be positive")
+    return limit
+
+
+REGISTRATION_LIMIT_ENABLED = _get_bool_env("REGISTRATION_LIMIT_ENABLED")
+SOURCE_WATCH_LIMIT_ENABLED = _get_bool_env("SOURCE_WATCH_LIMIT_ENABLED")
+REGISTRATION_HOURLY_LIMIT = _positive_limit("REGISTRATION_HOURLY_LIMIT", 3)
+REGISTRATION_DAILY_LIMIT = _positive_limit("REGISTRATION_DAILY_LIMIT", 5)
+SOURCE_WATCH_LIMIT = _positive_limit("SOURCE_WATCH_LIMIT", 2)
+SOURCE_EXCEPTION_HOURS = _positive_limit("SOURCE_EXCEPTION_HOURS", 24)
+REGISTRATION_SOURCE_KEY = os.getenv("REGISTRATION_SOURCE_KEY", "")
+REGISTRATION_PROXIES = os.getenv("REGISTRATION_PROXIES", "nginx,ui")
+if REGISTRATION_SOURCE_KEY or REGISTRATION_LIMIT_ENABLED or SOURCE_WATCH_LIMIT_ENABLED:
+    if len(REGISTRATION_SOURCE_KEY) < 32 or REGISTRATION_SOURCE_KEY == API_KEY_ENCRYPTION_KEY:
+        raise RuntimeError("Set a dedicated REGISTRATION_SOURCE_KEY of at least 32 characters")

@@ -1,6 +1,6 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { dashboardDestination, isMainnetWalletRequired } from "../../../lib/wallet-connection";
 import { getI18n } from "../../../lib/i18n/server";
@@ -23,13 +23,19 @@ export async function loginAction(
     return { error: t("login.required") };
   }
 
+  const visitor = (await headers()).get("x-real-ip");
   const response = await fetch(`${apiBaseUrl}/api/core/auth/login`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(visitor ? { "X-Real-IP": visitor } : {}) },
     body: JSON.stringify({ payment_address: paymentAddress, view_key: viewKey }),
     cache: "no-store",
   }).catch(() => new Response(null, { status: 503 }));
 
+  if (response.status === 429) {
+    return { error: t(response.headers.get("X-Checkout-Error") === "registration_limit"
+      ? "login.registrationLimit" : "login.requestLimit") };
+  }
+  if (response.status === 503) return { error: t("login.unableToConnect") };
   if (response.status === 403) {
     return { error: t("login.signupClosed") };
   }

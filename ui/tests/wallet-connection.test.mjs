@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { dashboardDestination, walletFormatErrors } from '../lib/wallet-connection.ts';
+import { newAccountLimitMessage, dashboardDestination, walletFormatErrors } from '../lib/wallet-connection.ts';
 import { createTranslator } from '../lib/i18n/translate.ts';
 const t = createTranslator('en', JSON.parse(readFileSync(new URL('../messages/en.json', import.meta.url), 'utf8')));
 
@@ -15,4 +15,13 @@ test('login keeps dashboard tabs and rejects external or ambiguous destinations'
   assert.equal(dashboardDestination('/dashboard?tab=invoices'), '/dashboard?tab=invoices');
   assert.equal(dashboardDestination('/dashboard?tab=invoices&view_key=secret&payment_address=secret'), '/dashboard?tab=invoices');
   for (const value of ['https://evil.example/dashboard', '//evil.example/dashboard', '/dashboard.evil', '/dashboard/../pay/x', '/dashboard\\evil', '/dashboard%2f..%2fpay', '/dashboard\n?tab=invoices', null]) assert.equal(dashboardDestination(value), '/dashboard');
+});
+
+test('network, global and temporary capacity errors are distinct', () => {
+  const message = (status, code) => newAccountLimitMessage(new Response(null, {
+    status, headers: { "X-Checkout-Error": code },
+  }), t);
+  assert.equal(message(429, "new_merchant_source"), t("common.sourceCapacity"));
+  assert.equal(message(429, "new_merchant_capacity"), t("common.newAccountCapacity"));
+  assert.equal(message(503, "new_merchant_capacity"), t("common.creationBusy"));
 });

@@ -42,6 +42,7 @@ class SignupSwitchTests(unittest.TestCase):
             result = self.login(_db(user), enabled=False)
         self.assertEqual(result["api_key"], "api-key")
 
+    @patch("app.config.REGISTRATION_SOURCE_KEY", "")
     def test_open_signup_creates_new_wallet(self):
         db = _db(None)
         with patch.object(routes, "encrypt_secret", return_value="enc"), \
@@ -157,7 +158,7 @@ class ViewKeyFormTests(unittest.TestCase):
     def test_new_account_stores_the_key_in_lowercase(self):
         db = _db(None)
         payload = LoginRequest(payment_address=self.address, view_key=self.view_key.upper())
-        with patch.object(routes, "SIGNUP_ENABLED", True), \
+        with patch("app.config.REGISTRATION_SOURCE_KEY", ""), patch.object(routes, "SIGNUP_ENABLED", True), \
                 patch.object(routes, "encrypt_secret", side_effect=_encrypted), \
                 patch.object(routes, "encrypt_api_key", return_value="enc"):
             routes.login_user(payload, db)

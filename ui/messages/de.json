@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "Eine primäre Adresse im Monero-Mainnet ist erforderlich.",
+    "sourceCapacity": "In diesem Netzwerk ist das Limit für neue Konten erreicht, die auf eine Zahlung warten. Versuchen Sie es später erneut.",
+    "creationBusy": "Die Rechnungserstellung ist ausgelastet. Versuchen Sie es in einigen Sekunden erneut.",
     "newAccountCapacity": "Derzeit warten zu viele neue Konten auf ihre erste Zahlung, daher kann dieses Konto noch keine Rechnung erstellen. Versuchen Sie es später erneut. Diese Begrenzung entfällt, sobald das Konto eine bestätigte Zahlung erhalten hat.",
     "newAccountExpiry": "Bis dieses Konto seine erste bestätigte Zahlung erhält, müssen Rechnungen innerhalb von 24 Stunden ablaufen.",
     "print": "Drucken",
@@ -895,6 +897,8 @@
   "login": {
     "required": "Hauptadresse und privater View-Key sind erforderlich.",
     "unableToConnect": "Verbindung nicht möglich.",
+    "registrationLimit": "Die Registrierung ist in diesem Netzwerk vorübergehend eingeschränkt. Versuchen Sie es später erneut.",
+    "requestLimit": "Zu viele Anmeldeversuche. Warten Sie eine Minute und versuchen Sie es erneut.",
     "signupClosed": "Diese Instanz nimmt keine neuen Händler an. Bitten Sie den Betreiber um Zugang.",
     "validationFailed": "Adresse und View-Key haben die Prüfung nicht bestanden.",
     "validationUnavailable": "Adresse und View-Key können noch nicht geprüft werden. Sie können sich trotzdem verbinden, um sie zu bestätigen.",

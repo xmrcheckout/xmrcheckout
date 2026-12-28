@@ -190,12 +190,12 @@ function send(path, method, ip) { return new Promise((resolve, reject) => {
         assert set(results["post"]) <= {404, 429}
         assert results["other"] == 404
         assert set(results["get"]) == {200}
-        assert set(results["api"]) == {204}
+        assert set(results["api"]) == {204, 429}
         assert set(results["purchase"]) == {404, 429}
         assert results["product"] == 200
         assert 429 in results["global"] and 404 in results["global"]
         (artifacts / "rate-results.json").write_text(json.dumps(results, indent=2))
-        print("Trusted per-client limits, unaffected GET/API requests, and retained global limit: passed", flush=True)
+        print("Trusted per-client limits, authentication throttling, unaffected GET requests, and retained global limit: passed", flush=True)
         for name in (names["ui"], names["nginx"]):
             logs = subprocess.run(["docker", "logs", name], text=True, capture_output=True, check=True)
             for secret in (CANARY, "fixture-only-api-key", "fixture-only-webhook-secret", "1" * 64):

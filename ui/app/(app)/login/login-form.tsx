@@ -84,6 +84,11 @@ export default function LoginForm({ nextDestination }: { nextDestination?: strin
           signal: controller.signal,
         });
 
+        if (response.status === 429) {
+          setValidationStatus("error");
+          setValidationMessage(t("login.requestLimit"));
+          return;
+        }
         if (!response.ok) {
           const detail = await response.json().catch(() => null);
           const message = isMainnetWalletRequired(response)

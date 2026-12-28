@@ -18,4 +18,14 @@ if [ ! -f "$cert_path" ] || [ ! -f "$key_path" ]; then
     -subj "/CN=localhost"
 fi
 
+rate=${AUTH_REQUESTS_PER_MINUTE:-30}
+burst=${AUTH_REQUEST_BURST:-10}
+for value in "$rate" "$burst"; do
+  case "$value" in
+    *[!0-9]*|0*) echo "Authentication limits must be positive integers" >&2; exit 1 ;;
+  esac
+done
+printf 'limit_req_zone $auth_client zone=auth_limit:10m rate=%sr/m;\n' "$rate" > /tmp/auth-zone.conf
+printf 'limit_req zone=auth_limit burst=%s nodelay;\n' "$burst" > /tmp/auth-limit.conf
+
 exec "$@"

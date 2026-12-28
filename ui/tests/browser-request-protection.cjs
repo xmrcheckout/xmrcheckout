@@ -1,4 +1,5 @@
 const assert = require("node:assert/strict");
+const messages = require("../messages/en.json");
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || "playwright");
 
 async function main() {
@@ -37,7 +38,11 @@ async function main() {
     const dialog = page.getByRole("dialog");
     await dialog.getByLabel(/Amount \(XMR\)/i).fill("0.1");
     await dialog.locator("button[type=submit]").click();
-    await dialog.getByText("Fixture invoice service unavailable", { exact: true }).waitFor();
+    await dialog.getByText(messages.dashboard.actions.invoiceNotConfirmed, { exact: true }).waitFor();
+    await dialog.getByLabel(/Amount \(XMR\)/i).fill("0.6");
+    await dialog.locator("button[type=submit]").click();
+    await dialog.getByText(messages.common.sourceCapacity, { exact: true }).waitFor();
+    assert.equal(await dialog.getByLabel(/Amount \(XMR\)/i).inputValue(), "0.6");
     await dialog.getByLabel(/Amount \(XMR\)/i).fill("0.2");
     await dialog.locator("button[type=submit]").click();
     await dialog.getByText("Invoice created", { exact: true }).first().waitFor();

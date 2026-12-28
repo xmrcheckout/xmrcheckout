@@ -16,6 +16,7 @@ from .config import (
 )
 from .invoice_checks import watched_invoice_criteria
 from .models import Invoice, User
+from .registration import source_is_full
 from .wallet_network import require_mainnet_wallet
 
 # Until a merchant receives a confirmed payment, an invoice may expire at most
@@ -72,6 +73,7 @@ def _check_new_merchant_limits(
     if not db.execute(
         text("SELECT pg_try_advisory_xact_lock(:key)"), {"key": NEW_MERCHANT_LOCK_KEY}
     ).scalar():
+        db.info["admission_rejection"] = "contention"
         raise NewMerchantLimit(
             status.HTTP_503_SERVICE_UNAVAILABLE,
             "Invoice creation for new accounts is busy. Try again shortly.",
@@ -80,15 +82,21 @@ def _check_new_merchant_limits(
         )
     confirmed = aliased(Invoice)
     watched_new_merchants = (
-        db.query(func.count(func.distinct(Invoice.user_id)))
+        db.query(Invoice.user_id).distinct()
+        .filter(Invoice.user_id.is_not(None))
         .filter(
             watched_invoice_criteria(now=now),
             ~exists().where(confirmed.user_id == Invoice.user_id, confirmed.status == "confirmed"),
         )
-        .scalar()
-        or 0
     )
-    if watched_new_merchants >= NEW_MERCHANT_WATCH_LIMIT:
+    if source_is_full(db, user.id, watched_new_merchants, now):
+        db.info["admission_rejection"] = "source"
+        raise NewMerchantLimit(
+            429, "This network has reached its temporary new account limit.",
+            "new_merchant_source", retry_after=3600,
+        )
+    if watched_new_merchants.count() >= NEW_MERCHANT_WATCH_LIMIT:
+        db.info["admission_rejection"] = "global"
         raise NewMerchantLimit(
             status.HTTP_429_TOO_MANY_REQUESTS,
             "Too many new accounts are waiting for their first payment. Try again later. "

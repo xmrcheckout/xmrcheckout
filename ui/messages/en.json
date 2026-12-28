@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "A Monero Mainnet primary address is required.",
+    "sourceCapacity": "This network has reached its limit for new accounts awaiting payment. Try again later.",
+    "creationBusy": "Invoice creation is busy. Try again in a few seconds.",
     "newAccountCapacity": "Too many new accounts are waiting for their first payment right now, so this account can't create an invoice yet. Try again later. This limit stops applying once the account receives a confirmed payment.",
     "newAccountExpiry": "Until this account receives its first confirmed payment, invoices must expire within 24 hours.",
     "print": "Print",
@@ -895,6 +897,8 @@
   "login": {
     "required": "Primary address and private view key are required.",
     "unableToConnect": "Unable to connect.",
+    "registrationLimit": "Registration is temporarily limited on this network. Try again later.",
+    "requestLimit": "Too many sign-in requests. Wait a minute and try again.",
     "signupClosed": "This instance does not accept new merchants. Ask its operator for access.",
     "validationFailed": "Address and view key did not pass validation.",
     "validationUnavailable": "Unable to validate the address and view key yet. You can still connect to confirm.",

@@ -194,6 +194,11 @@ const server = http.createServer((request, response) => {
         availabilityState = "recovered";
         status = 201;
         result = { id: "fixture-invoice-created", address, subaddress_index: 1, amount_xmr: "0.2", warnings: [] };
+      } else if (JSON.parse(body).amount_xmr === "0.6") {
+        status = 429;
+        response.setHeader("X-Checkout-Error", "new_merchant_source");
+        response.setHeader("Retry-After", "3600");
+        result = { detail: "Fixture source limit" };
       } else if (["0.3", "0.4", "0.5"].includes(JSON.parse(body).amount_xmr)) {
         const amount = JSON.parse(body).amount_xmr;
         status = amount === "0.3" ? 429 : 503;

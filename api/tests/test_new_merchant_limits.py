@@ -1,5 +1,9 @@
 """Limits for merchants without a confirmed payment, against a real PostgreSQL schema."""
 import os
+from concurrent.futures import ThreadPoolExecutor
+from fastapi import Request
+from app import config, registration
+from app.models import RegistrationEvent, RegistrationSource, SourceException
 import unittest
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
@@ -16,6 +20,27 @@ from app.config import DATABASE_URL, LATE_PAYMENT_LOOKBACK_HOURS
 from app.db import Base
 from app.invoice_limits import NEW_MERCHANT_LOCK_KEY, reserve_invoice_creation
 from app.models import Invoice, User
+
+
+def visitor(ip="192.0.2.1", peer="127.0.0.1"):
+    return Request({"type": "http", "client": (peer, 8000),
+                    "headers": [(b"x-real-ip", ip.encode()), (b"x-forwarded-for", b"spoofed")]})
+
+
+@patch.multiple(config, REGISTRATION_PROXIES="127.0.0.1,127.0.0.2", REGISTRATION_SOURCE_KEY="x"*32)
+class SourceTests(unittest.TestCase):
+    def test_ui_and_nginx_use_same_source(self):
+        tag = registration.source_tag
+        self.assertEqual(tag(visitor()), tag(visitor("::ffff:192.0.2.1", "127.0.0.2")))
+        self.assertNotEqual(tag(visitor()), tag(visitor("192.0.2.2")))
+        self.assertEqual(tag(visitor("2001:db8::1")), tag(visitor("2001:db8::2")))
+        self.assertNotEqual(tag(visitor("2001:db8::1")), tag(visitor("2001:db8:0:1::1")))
+
+    def test_untrusted_or_invalid_source(self):
+        for req in (visitor(peer="127.0.0.3"), visitor(""), visitor("1.2.3.4,1.1.1.1")):
+            with self.assertRaises(HTTPException) as error:
+                registration.source_tag(req)
+            self.assertEqual(error.exception.status_code, 503)
 
 
 @unittest.skipUnless(os.getenv("SUBADDRESS_DATABASE_TESTS") == "1", "requires isolated PostgreSQL schema")
@@ -70,6 +95,64 @@ class NewMerchantLimitTests(unittest.TestCase):
         self.assertEqual(raised.exception.status_code, status_code)
         self.assertEqual(raised.exception.headers["X-Checkout-Error"], code)
         return raised.exception
+
+    @patch.multiple(config, REGISTRATION_LIMIT_ENABLED=True, REGISTRATION_HOURLY_LIMIT=3,
+                    REGISTRATION_DAILY_LIMIT=5, REGISTRATION_PROXIES="127.0.0.1", REGISTRATION_SOURCE_KEY="x"*32)
+    def test_rolling_signup_windows(self):
+        def attempt(_):
+            try:
+                with self.Session.begin() as db:
+                    registration.reserve_signup(db, visitor())
+                return 201
+            except HTTPException as error:
+                return error.status_code
+
+        with self.assertRaises(RuntimeError), self.Session.begin() as db:
+            registration.reserve_signup(db, visitor())
+            raise RuntimeError("signup failed")
+        with ThreadPoolExecutor(max_workers=10) as pool:
+            results = list(pool.map(attempt, range(50)))
+        self.assertEqual(results.count(201), 3)
+        self.assertEqual(results.count(429), 47)
+        with self.Session.begin() as db:
+            db.query(RegistrationEvent).update({"created_at": datetime.now(timezone.utc)-timedelta(hours=2)})
+        self.assertEqual([attempt(i) for i in range(3)], [201, 201, 429])
+        with self.Session.begin() as db:
+            registration.reserve_signup(db, visitor("192.0.2.2"))
+            db.query(RegistrationEvent).update({"created_at": datetime.now(timezone.utc)-timedelta(days=2)})
+        with self.Session() as db:
+            registration.prune_events(db)
+            self.assertEqual(db.query(RegistrationEvent).count(), 0)
+        self.assertEqual(attempt(0), 201)
+
+    @patch.multiple(config, SOURCE_WATCH_LIMIT_ENABLED=True, SOURCE_WATCH_LIMIT=2)
+    @patch.object(invoice_limits, "NEW_MERCHANT_WATCH_LIMIT", 4)
+    def test_source_cap_and_review(self):
+        first, second, third, fourth, other = (self.merchant() for _ in range(5))
+        with self.Session.begin() as db:
+            for uid in (first, second, third, fourth, other):
+                db.add(RegistrationSource(user_id=uid, source="other" if uid==other else "shared"))
+        self.create(first)
+        self.create(second)
+        self.create(second)
+        self.assertLimited(third, 429, "new_merchant_source")
+        self.create(other)
+        now = datetime.now(timezone.utc)
+        with self.Session.begin() as db:
+            for uid, expired, revoked in ((third, True, False), (third, False, True)):
+                db.add(SourceException(user_id=uid, created_at=now-timedelta(days=2), reason="fixture",
+                                       revoked_at=now if revoked else None,
+                                       expires_at=now+timedelta(hours=-1 if expired else 1)))
+        self.assertLimited(third, 429, "new_merchant_source")
+        with self.Session.begin() as db:
+            for uid in (third, fourth):
+                db.add(SourceException(user_id=uid, created_at=now, reason="fixture", expires_at=now+timedelta(hours=1)))
+        self.create(third)
+        self.assertLimited(fourth, 429, "new_merchant_capacity")
+        with self.Session.begin() as db:
+            db.query(Invoice).filter(Invoice.user_id == first).update({"status": "confirmed"})
+        self.create(fourth)
+        self.create(first)
 
     def test_new_merchants_beyond_the_limit_wait_and_watched_ones_continue(self):
         first, second, third = self.merchant(), self.merchant(), self.merchant()

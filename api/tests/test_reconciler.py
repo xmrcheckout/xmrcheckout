@@ -34,6 +34,12 @@ class _FakeQuery:
     def filter(self, *_args, **_kwargs):
         return self
 
+    def distinct(self):
+        return self
+
+    def delete(self, **_kwargs):
+        self.db.source_removed = True
+
     def order_by(self, *_args, **_kwargs):
         return self
 
@@ -179,6 +185,7 @@ class ReconcileSummaryTests(unittest.TestCase):
 
         self.assertEqual(summary, reconciler.ReconcileSummary(1, 1, 0))
         self.assertEqual(invoice.status, "confirmed")
+        self.assertTrue(db.source_removed)
         self.assertFalse(invoice.paid_after_expiry)
         self.assertIsNone(invoice.paid_after_expiry_at)
 
@@ -1433,6 +1440,7 @@ class OpenWalletOrderTests(unittest.TestCase):
         service.wallet_is_open.side_effect = lambda user: user.id == "c"
 
         self.assertEqual(reconciler._open_wallets_first(service, users), ["c", "a", "b", "d"])
+        self.assertEqual(reconciler._open_wallets_first(service, users, {"d"}), ["c", "d", "a", "b"])
 
 
 if __name__ == "__main__":

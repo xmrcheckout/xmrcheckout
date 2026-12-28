@@ -23,7 +23,8 @@ from .config import (
 )
 from .db import SessionLocal, engine
 from .invoice_checks import AWAITING_PAYMENT_STATUSES, watched_invoice_criteria
-from .models import Invoice, InvoiceTransfer, SubaddressAllocation, SystemStatus, User
+from .registration import prune_events
+from .models import RegistrationSource, Invoice, InvoiceTransfer, SubaddressAllocation, SystemStatus, User
 from .monero_service import MoneroWalletService, TransferDetail, wallet_error_summary
 from .payment_timing import classify_payment_timing, effective_confirmations
 from .webhooks import dispatch_webhooks, retry_due_deliveries
@@ -94,6 +95,11 @@ def main() -> None:
         finally:
             if status_db is not None:
                 status_db.close()
+        try:
+            with SessionLocal() as cleanup:
+                prune_events(cleanup)
+        except SQLAlchemyError:
+            logger.warning("Admission event cleanup failed")
         _wait_with_quick_checks(service, INVOICE_RECONCILE_INTERVAL_SECONDS)
 
 
@@ -227,7 +233,10 @@ def _reconcile_invoices(service: MoneroWalletService, *, quick: bool = False) ->
             user_id: db.query(User).filter(User.id == user_id).first()
             for user_id in user_groups
         }
-        for user_id in _open_wallets_first(service, users):
+        established = {row[0] for row in db.query(Invoice.user_id).filter(
+            Invoice.user_id.in_(users), Invoice.status == "confirmed"
+        ).distinct().all()} if users else set()
+        for user_id in _open_wallets_first(service, users, established):
             user_invoices = user_groups[user_id]
             maybe_heartbeat()
             user = users[user_id]
@@ -313,13 +322,13 @@ def _quick_check_invoices(
     return [invoice for invoice in invoices if invoice.user_id in covered]
 
 
-def _open_wallets_first(service: MoneroWalletService, users: dict) -> list:
+def _open_wallets_first(service: MoneroWalletService, users: dict, established=frozenset()) -> list:
     """Order merchants so wallets already open are checked before any wallet switch.
 
     A wallet-rpc shard holds one open wallet, so starting with it saves one
-    slow close-and-open per shard per pass. Otherwise the order is unchanged.
+    slow close-and-open per shard per pass. Within each group, check established merchants first.
     """
-    return sorted(users, key=lambda user_id: not service.wallet_is_open(users[user_id]))
+    return sorted(users, key=lambda uid: (not service.wallet_is_open(users[uid]), uid not in established))
 
 
 def _record_successful_checks(db: Session, invoice_ids: list, checked_at: datetime) -> None:
@@ -541,6 +550,9 @@ def _reconcile_invoice(
         if invoice.confirmed_at is None:
             invoice.confirmed_at = now
         db.add(invoice)
+        db.query(RegistrationSource).filter(RegistrationSource.user_id == user.id).delete(
+            synchronize_session=False
+        )
         db.commit()
         dispatch_webhooks(db, str(user.id), "invoice.confirmed", invoice, queue=True)
         dispatch_btcpay_webhooks(db, str(user.id), "InvoiceSettled", invoice, queue=True)

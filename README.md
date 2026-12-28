@@ -241,6 +241,8 @@ Optional settings (defaults in brackets):
   merchant record can connect. If the instance is only for you, connect your
   own wallet once, then set it to `false` and restart the API. Existing
   merchants can always log in.
+- [Registration and network limits](#registration-and-network-limits) protect
+  places for new merchants on a public instance.
 - `INVOICE_DEFAULT_EXPIRY_HOURS` (`1`): how long a new invoice stays open when
   the request does not set its own expiry.
 - `LATE_PAYMENT_LOOKBACK_HOURS` (`48`) keeps recently expired invoices eligible
@@ -469,6 +471,48 @@ Donations use an ordinary payment link. To show a "Donate" link in the header an
 - Set `DONATION_LINK` to its path, for example `DONATION_LINK=/pay/<token>`, or to a full `https://` URL, then rebuild the UI. Any other value leaves donations off
 
 `/donate` then redirects to that payment link, which keeps the site navigation that other payment links leave out. Without `DONATION_LINK`, `/donate` is not found and no "Donate" link is shown.
+
+### Registration and network limits
+
+To enable both limits, generate a dedicated random key with `openssl rand -hex 32`.
+Save it as `REGISTRATION_SOURCE_KEY` in the private environment file. Keep this key
+stable across workers and restarts. Changing it splits existing network groups.
+With the key set, new signups record a keyed tag for the IPv4 address or IPv6
+/64 supplied by the trusted proxy, even if enforcement is temporarily off.
+With no key and both switches off (the defaults), no tag is stored.
+
+Nginx must replace `X-Real-IP` with the visitor address. The dashboard forwards
+that value to the internal API. Keep both services behind nginx and set
+`REGISTRATION_PROXIES` to the trusted internal peer names (default `nginx,ui`).
+Disable automatic forwarded-address rewriting in the API server as in Compose.
+Verify both paths before enabling limits. Missing or untrusted source data
+returns 503 for new registrations when a key is configured.
+
+- `REGISTRATION_LIMIT_ENABLED=true` permits `REGISTRATION_HOURLY_LIMIT=3` and
+  `REGISTRATION_DAILY_LIMIT=5` successful signups per network in rolling windows.
+  Returning merchants skip these checks. Nginx independently limits authentication
+  requests to `AUTH_REQUESTS_PER_MINUTE=30` with `AUTH_REQUEST_BURST=10`.
+- `SOURCE_WATCH_LIMIT_ENABLED=true` permits `SOURCE_WATCH_LIMIT=2` watched
+  merchants per registration network until their first confirmed payment.
+  Payment links and terminals use the merchant's registration network.
+  Existing accounts without a tag remain subject to the global limit only.
+- The API removes the account link at first confirmation. Dormant unconfirmed
+  accounts retain it. The reconciler prunes separate signup events and anonymous
+  rejection counts after 24 hours. Normal proxy logs have their own retention.
+- After reviewing a shared network case, an operator can run
+  `docker compose exec api python -m app.source_exception grant MERCHANT_UUID --reason "Shared network reviewed"`.
+  The exception lasts `SOURCE_EXCEPTION_HOURS=24` hours and only bypasses the
+  network watch limit. To end it early, use
+  `docker compose exec api python -m app.source_exception revoke MERCHANT_UUID`.
+  Keep private information out of the audit reason.
+
+For example, after a 429 from `POST /api/core/auth/login` with
+`X-Checkout-Error: registration_limit`, wait for `Retry-After` seconds before
+trying again. Invoice creation returns 429 with `new_merchant_source` for the
+network limit or `new_merchant_capacity` for the global limit. A 503 with
+`new_merchant_capacity` indicates brief contention. Respect `Retry-After`
+and check the invoice list before retrying an uncertain request. Public
+payment links keep account details private.
 
 ## Self-hosted deployment (no Docker)
 

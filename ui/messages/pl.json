@@ -169,6 +169,8 @@
   },
   "common": {
     "mainnetWalletRequired": "Wymagany jest adres główny w głównej sieci Monero.",
+    "sourceCapacity": "W tej sieci osiągnięto limit nowych kont oczekujących na płatność. Spróbuj ponownie później.",
+    "creationBusy": "Nie można teraz utworzyć prośby o płatność. Spróbuj ponownie za kilka sekund.",
     "newAccountCapacity": "Zbyt wiele nowych kont czeka teraz na pierwszą płatność, więc to konto nie może jeszcze utworzyć prośby o płatność. Spróbuj ponownie później. Limit przestaje obowiązywać, gdy konto otrzyma potwierdzoną płatność.",
     "newAccountExpiry": "Dopóki to konto nie otrzyma pierwszej potwierdzonej płatności, prośby o płatność muszą wygasać w ciągu 24 godzin.",
     "print": "Drukuj",
@@ -913,6 +915,8 @@
   "login": {
     "required": "Adres główny i prywatny klucz widoku są wymagane.",
     "unableToConnect": "Nie można się połączyć.",
+    "registrationLimit": "Rejestracja w tej sieci jest chwilowo ograniczona. Spróbuj ponownie później.",
+    "requestLimit": "Zbyt wiele prób logowania. Odczekaj minutę i spróbuj ponownie.",
     "signupClosed": "Ta instancja nie przyjmuje nowych sprzedawców. Poproś jej operatora o dostęp.",
     "validationFailed": "Adres i klucz widoku nie przeszły weryfikacji.",
     "validationUnavailable": "Nie można jeszcze zweryfikować adresu i klucza widoku. Nadal możesz się połączyć, aby to potwierdzić.",

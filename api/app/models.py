@@ -249,3 +249,34 @@ class Terminal(Base):
     created_at = Column(DateTime(timezone=True), server_default=func.now())
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
     last_used_at = Column(DateTime(timezone=True), nullable=True)
+
+
+class RegistrationEvent(Base):
+    """Rolling signup counts have no merchant identifier."""
+    __tablename__ = "registration_events"
+    id = Column(BigInteger, primary_key=True)
+    source = Column(String(64), nullable=False, index=True)
+    created_at = Column(DateTime(timezone=True), nullable=False, index=True)
+
+
+class RegistrationSource(Base):
+    __tablename__ = "registration_sources"
+    user_id = Column(UUID(as_uuid=True), primary_key=True)
+    source = Column(String(64), nullable=False, index=True)
+
+
+class SourceException(Base):
+    __tablename__ = "source_exceptions"
+    id = Column(BigInteger, primary_key=True)
+    user_id = Column(UUID(as_uuid=True), nullable=False, index=True)
+    reason = Column(String(240), nullable=False)
+    created_at = Column(DateTime(timezone=True), nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    revoked_at = Column(DateTime(timezone=True))
+
+
+class AdmissionRejection(Base):
+    __tablename__ = "admission_rejections"
+    id = Column(BigInteger, primary_key=True)
+    kind = Column(String(32), nullable=False)
+    created_at = Column(DateTime(timezone=True), nullable=False, index=True)

@@ -73,6 +73,29 @@ class PaymentLinkIntegrationTests(unittest.TestCase):
         token = data["url"].rsplit("/", 1)[1]
         return data, self.base + f"/api/core/public/payment-links/{token}"
 
+    @patch.multiple("app.config", REGISTRATION_PROXIES="127.0.0.1", REGISTRATION_SOURCE_KEY="x"*32,
+                    REGISTRATION_LIMIT_ENABLED=True, REGISTRATION_HOURLY_LIMIT=1, REGISTRATION_DAILY_LIMIT=5)
+    @patch.object(routes, "SIGNUP_ENABLED", True)
+    def test_signup_and_returning_merchant(self):
+        from app.models import RegistrationSource, AdmissionRejection
+        def login(seed, ip):
+            return requests.post(self.base + "/api/core/auth/login",
+                                 headers={"X-Real-IP": ip},
+                                 json={"payment_address": str(seed.public_address()),
+                                       "view_key": seed.secret_view_key()}, timeout=10)
+        seed = Seed()
+        other = Seed()
+        first = login(seed, "192.0.2.17")
+        self.assertEqual(first.status_code, 200)
+        limited = login(other, "192.0.2.17")
+        self.assertEqual(limited.status_code, 429)
+        self.assertEqual(limited.headers["X-Checkout-Error"], "registration_limit")
+        self.assertEqual(login(seed, "192.0.2.17").status_code, 200)
+        self.assertEqual(login(other, "192.0.2.18").status_code, 200)
+        with SessionLocal() as db:
+            self.assertIsNotNone(db.get(RegistrationSource, first.json()["store_id"]))
+            self.assertTrue(db.query(AdmissionRejection).filter_by(kind="registration").count())
+
     def test_attempt_recovers_despite_forged_origin_headers(self):
         import os
         _, url = self.create()

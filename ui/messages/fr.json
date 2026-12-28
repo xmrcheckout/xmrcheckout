@@ -165,6 +165,8 @@
   },
   "common": {
     "mainnetWalletRequired": "Une adresse principale sur le réseau principal de Monero est requise.",
+    "sourceCapacity": "Ce réseau a atteint la limite de nouveaux comptes en attente de paiement. Réessayez plus tard.",
+    "creationBusy": "Le service de création de factures est occupé. Réessayez dans quelques secondes.",
     "newAccountCapacity": "Trop de nouveaux comptes attendent actuellement leur premier paiement, ce compte ne peut donc pas encore créer de facture. Réessayez plus tard. Cette limite ne s’applique plus dès que le compte a reçu un paiement confirmé.",
     "newAccountExpiry": "Tant que ce compte n’a pas reçu son premier paiement confirmé, les factures doivent expirer dans un délai de 24 heures.",
     "print": "Imprimer",
@@ -895,6 +897,8 @@
   "login": {
     "required": "L’adresse principale et la clé de visualisation privée sont obligatoires.",
     "unableToConnect": "Connexion impossible.",
+    "registrationLimit": "Les inscriptions sont temporairement limitées sur ce réseau. Réessayez plus tard.",
+    "requestLimit": "Trop de tentatives de connexion. Attendez une minute et réessayez.",
     "signupClosed": "Cette instance n’accepte pas de nouveaux commerçants. Demandez l’accès à son opérateur.",
     "validationFailed": "L’adresse et la clé de visualisation n’ont pas passé la validation.",
     "validationUnavailable": "Impossible de valider l’adresse et la clé de visualisation pour le moment. Vous pouvez tout de même vous connecter pour confirmer.",

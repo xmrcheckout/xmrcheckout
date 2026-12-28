@@ -27,6 +27,7 @@ from .config import (
 from .db import get_db
 from .formatting import atomic_to_xmr, format_xmr_amount, invoice_amounts
 from .invoice_checks import AWAITING_PAYMENT_STATUSES, check_is_delayed, watched_invoice_criteria
+from .registration import reserve_signup
 from .invoice_limits import reserve_invoice_creation
 from .wallet_network import require_mainnet_wallet
 from .models import (
@@ -34,6 +35,7 @@ from .models import (
     InvoiceTransfer,
     PaymentLink,
     ProfileHistory,
+    RegistrationSource,
     SystemStatus,
     User,
     Webhook,
@@ -942,7 +944,7 @@ def delete_webhook(
 
 
 @router.post("/api/core/auth/login", response_model=LoginResponse)
-def login_user(payload: LoginRequest, db: Session = Depends(get_db)):
+def login_user(payload: LoginRequest, db: Session = Depends(get_db), request: Request = None):
     payment_address = payload.payment_address.strip()
     view_key = _validate_payment_address_and_view_key(payment_address, payload.view_key)
     user = db.query(User).filter(User.payment_address == payment_address).first()
@@ -953,6 +955,7 @@ def login_user(payload: LoginRequest, db: Session = Depends(get_db)):
                 detail="New accounts are not accepted on this instance.",
             )
         require_mainnet_wallet(payment_address)
+        source = reserve_signup(db, request)
         api_key = generate_api_key()
         webhook_secret = generate_webhook_secret()
         user = User(
@@ -963,6 +966,9 @@ def login_user(payload: LoginRequest, db: Session = Depends(get_db)):
             webhook_secret_encrypted=encrypt_secret(webhook_secret),
         )
         db.add(user)
+        if source:
+            db.flush()
+            db.add(RegistrationSource(user_id=user.id, source=source))
         db.commit()
         db.refresh(user)
         return {

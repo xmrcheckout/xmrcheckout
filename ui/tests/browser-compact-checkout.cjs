@@ -9,6 +9,27 @@ const configure = options => fetch(fixture + '/__fixture', { method: 'POST', bod
   try {
     const page = await browser.newPage({ reducedMotion: 'reduce' });
     page.setDefaultTimeout(15000);
+    const headline = page.getByText('Amount paid', { exact: true }).locator('..').locator('p').last();
+    const detail = label => page.getByText(label, { exact: true }).locator('..').locator('dd');
+    for (const [currency, amount, amountPaid, expectedPaid, reference] of [
+      ['XMR', '0.1', '0.12', '0.12 XMR', '0.1 XMR'],
+      ['XMR', '0.1', '0.100000000001', '0.100000000001 XMR', '0.1 XMR'],
+      ['XMR', '0.1', '0.1', '0.1 XMR', '0.1 XMR'],
+      ['XMR', '0.1', null, '0.1 XMR', '0.1 XMR'],
+      ['USD', '20', '0.12', '$20.00', '$20.00'],
+      ['EUR', '20', '0.12', '€20.00', '€20.00'],
+    ]) {
+      await configure({ invoiceStatus: 'confirmed', invoiceResponseStatus: 200, btcpayOrder: { currency, amount }, amountPaid });
+      await page.goto(base + '/i/' + id + '/receipt');
+      assert.equal(await headline.innerText(), expectedPaid);
+      assert.equal(await detail('Reference total').innerText(), reference);
+      assert.equal(await detail('Monero received').innerText(), (amountPaid ?? '0.1') + ' XMR');
+      await page.emulateMedia({ media: 'print' });
+      assert.ok(await headline.isVisible());
+      assert.equal(await headline.innerText(), expectedPaid);
+      await page.emulateMedia({ media: 'screen' });
+    }
+    await configure({ btcpayOrder: null, amountPaid: null });
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       for (const receipt of [false, true]) {
@@ -54,5 +75,5 @@ const configure = options => fetch(fixture + '/__fixture', { method: 'POST', bod
     await frame.getByRole('heading', { name: 'Status unavailable', exact: true }).waitFor();
     await frame.getByRole('button', { name: 'Retry', exact: true }).waitFor();
     assert.equal(await page.evaluate(() => window.checkoutMessages.some(message => message?.status)), false, 'An outage invents no BTCPay invoice state');
-  } finally { await configure({ invoiceStatus: 'pending', invoiceResponseStatus: 200, dashboardFailure: null }); await browser.close(); }
+  } finally { await configure({ invoiceStatus: 'pending', invoiceResponseStatus: 200, dashboardFailure: null, btcpayOrder: null, amountPaid: null }); await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

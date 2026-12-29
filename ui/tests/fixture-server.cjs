@@ -23,6 +23,7 @@ let amountPaid = null;
 let amountRemaining = null;
 let invoiceTransportFailure = false;
 let checkoutStyle = "standard";
+let btcpayOrder = null;
 let layoutFixture = false;
 let availabilityDelay = 0;
 let dashboardFailure = null;
@@ -94,6 +95,7 @@ const server = http.createServer((request, response) => {
       if (Object.hasOwn(options, "amountRemaining")) amountRemaining = options.amountRemaining;
       invoiceTransportFailure = options.invoiceTransportFailure ?? invoiceTransportFailure;
       checkoutStyle = options.checkoutStyle ?? checkoutStyle;
+      if (Object.hasOwn(options, "btcpayOrder")) btcpayOrder = options.btcpayOrder;
       layoutFixture = options.layoutFixture ?? layoutFixture;
       if (Object.hasOwn(options, "profileStyle")) {
         if (options.profileStyle === null) delete profile.btcpay_checkout_style;
@@ -171,7 +173,11 @@ const server = http.createServer((request, response) => {
       if (invoiceExpiry !== undefined && invoiceExpiry !== "default") {
         result.expires_at = invoiceExpiry;
       }
-      if (checkoutStyle === "btcpay_classic") Object.assign(result, { btcpay_amount: "0.1", btcpay_currency: "XMR", btcpay_checkout_style: checkoutStyle });
+      if (btcpayOrder || checkoutStyle === "btcpay_classic") {
+        result.btcpay_amount = btcpayOrder?.amount ?? "0.1";
+        result.btcpay_currency = btcpayOrder?.currency ?? "XMR";
+        result.btcpay_checkout_style = checkoutStyle;
+      }
     } else if (path.startsWith("/api/core/public/invoice/")) {
       status = /^[0-9a-f-]{36}$/i.test(path.split("/").pop()) ? 404 : 422;
       result = { detail: "Fixture invoice unavailable" };

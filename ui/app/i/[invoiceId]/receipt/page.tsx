@@ -153,18 +153,17 @@ export default async function BtcpayReceiptPage({
   const orderId =
     invoice.btcpay_order_number ?? invoice.btcpay_order_id ?? null;
   const receiptTimestamp = invoice.confirmed_at ?? invoice.created_at;
-  const totalFiat =
-    invoice.btcpay_amount &&
-    invoice.btcpay_currency &&
-    invoice.btcpay_currency !== "XMR"
-      ? formatFiatAmount(invoice.btcpay_amount, invoice.btcpay_currency, locale)
-      : invoice.btcpay_amount && invoice.btcpay_currency
-        ? `${invoice.btcpay_amount} ${invoice.btcpay_currency}`
-        : null;
-  const paidXmr = invoice.amount_paid_xmr ?? invoice.amount_xmr;
+  const referenceTotal =
+    invoice.btcpay_amount && invoice.btcpay_currency
+      ? invoice.btcpay_currency === "XMR"
+        ? `${invoice.btcpay_amount} XMR`
+        : formatFiatAmount(invoice.btcpay_amount, invoice.btcpay_currency, locale)
+      : null;
+  const paidXmr = `${invoice.amount_paid_xmr ?? invoice.amount_xmr} XMR`;
+  const amountPaidLabel =
+    invoice.btcpay_currency === "XMR" ? paidXmr : referenceTotal ?? paidXmr;
   const redirectUrl = safeHttpUrl(invoice.btcpay_redirect_url);
   const storeTitle = receiptTitle(invoice.product_title, redirectUrl, t);
-  const amountPaidLabel = totalFiat ? totalFiat : `${paidXmr} XMR`;
   const returnLabel = redirectUrl
     ? t("classic.returnTo", { host: storeTitle })
     : t("receipt.returnToInvoice");
@@ -268,13 +267,13 @@ export default async function BtcpayReceiptPage({
                   <dt className="text-xs font-semibold text-ink-soft">
                     {t("receipt.referenceTotal")}
                   </dt>
-                  <dd className="mt-1 font-semibold">{totalFiat ?? "-"}</dd>
+                  <dd className="mt-1 font-semibold">{referenceTotal ?? "-"}</dd>
                 </div>
                 <div className="py-4 sm:px-4 sm:last:pr-0">
                   <dt className="text-xs font-semibold text-ink-soft">
                     {t("receipt.moneroReceived")}
                   </dt>
-                  <dd className="mt-1 font-semibold">{paidXmr} XMR</dd>
+                  <dd className="mt-1 font-semibold">{paidXmr}</dd>
                 </div>
               </dl>
 

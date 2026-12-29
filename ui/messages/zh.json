@@ -720,6 +720,7 @@
       "expiry": "过期",
       "defaultExpiry": "默认（60 分钟）",
       "expiryDate": "过期时间",
+      "expiryTime": "过期时间（时、分）",
       "customerDisplay": "顾客看到的信息",
       "customerDisplayHelp": "收款人名称和描述会显示在付款页面上，因此任何拥有账单链接的人都能看到。",
       "recipientName": "收款人名称",

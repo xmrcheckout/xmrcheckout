@@ -738,6 +738,7 @@
       "expiry": "Termin ważności",
       "defaultExpiry": "Domyślny (60 minut)",
       "expiryDate": "Data wygaśnięcia",
+      "expiryTime": "Godzina wygaśnięcia",
       "customerDisplay": "Widok dla klienta",
       "customerDisplayHelp": "Nazwa odbiorcy i opis są widoczne na stronie płatności, więc może je zobaczyć każdy, kto ma link do prośby o płatność.",
       "recipientName": "Nazwa odbiorcy",

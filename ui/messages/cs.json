@@ -738,6 +738,7 @@
       "expiry": "Platnost",
       "defaultExpiry": "Výchozí (60 minut)",
       "expiryDate": "Datum vypršení",
+      "expiryTime": "Čas vypršení",
       "customerDisplay": "Zobrazení pro zákazníka",
       "customerDisplayHelp": "Jméno příjemce a popis se zobrazují na platební stránce, takže je uvidí každý, kdo má odkaz na platební výzvu.",
       "recipientName": "Jméno příjemce",

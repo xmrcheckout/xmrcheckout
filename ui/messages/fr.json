@@ -726,6 +726,7 @@
       "expiry": "Expiration",
       "defaultExpiry": "Par défaut (60 minutes)",
       "expiryDate": "Date d’expiration",
+      "expiryTime": "Heure d’expiration",
       "customerDisplay": "Affichage pour le client",
       "customerDisplayHelp": "Le nom du destinataire et la description s’affichent sur la page de paiement : toute personne disposant du lien de la facture peut les voir.",
       "recipientName": "Nom du destinataire",

@@ -731,6 +731,7 @@ function CreateInvoiceModal({
                                 id="wizard_expires_time"
                                 name="expires_time"
                                 type="time"
+                                aria-label={t("dashboard.invoices.expiryTime")}
                                 value={expiresTime}
                                 onChange={(event) =>
                                   setExpiresTime(event.target.value)

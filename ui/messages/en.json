@@ -726,6 +726,7 @@
       "expiry": "Expiry",
       "defaultExpiry": "Default (60 minutes)",
       "expiryDate": "Expiry date",
+      "expiryTime": "Expiry time",
       "customerDisplay": "Customer display",
       "customerDisplayHelp": "The recipient name and description appear on the payment page, so anyone with the invoice link can see them.",
       "recipientName": "Recipient name",

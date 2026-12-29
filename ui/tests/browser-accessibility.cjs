@@ -36,6 +36,8 @@ async function keyboard(page, dialog) {
     assert.equal(await preview.getByRole('img',{name:'QR preview placeholder — not scannable'}).count(), status === 'Awaiting payment' ? 1 : 0);
     assert.equal(await page.getByTestId('context-confirmations').innerText(),count);
     assert.deepEqual(await page.locator('#tour-invoice-timeline + ol li > p:first-child').allTextContents(),events);
+    // Measure contrast after the selected and previous buttons finish changing color.
+    await states.evaluate(group=>Promise.all(group.getAnimations({subtree:true}).map(animation=>animation.finished)));
     await scan(page,`tour ${width} ${status}`);
    }
    assert.match(await preview.ariaSnapshot(),/Simulated—no payment requested/);
@@ -45,7 +47,18 @@ async function keyboard(page, dialog) {
    for(const close of ['Escape','Close','Cancel','Done']) {
     await create.focus();await create.click();const dialog=page.getByRole('dialog');
     await page.locator('#wizard_amount_mode').waitFor();assert.equal(await page.locator('#wizard_amount_mode').evaluate(e=>e===document.activeElement),true);
-    await dialog.locator('summary').first().click();await keyboard(page,dialog);
+    await dialog.locator('summary').first().click();
+    if(close==='Escape') {
+     const mode=dialog.locator('#wizard_expiry_mode');
+     await mode.selectOption('custom');
+     assert.equal(await dialog.getByLabel('Expiry date',{exact:true}).getAttribute('type'),'date');
+     assert.equal(await dialog.getByLabel('Expiry time',{exact:true}).getAttribute('type'),'time');
+     await keyboard(page,dialog);
+     await scan(page,`custom expiry ${width}`);
+     await mode.selectOption('default');
+     assert.equal(await dialog.locator('input[type=date],input[type=time]').count(),0);
+    }
+    await keyboard(page,dialog);
     await dialog.locator('summary').first().click();await keyboard(page,dialog);
     await scan(page,`create ${width} ${close}`);
     if(close==='Done') {

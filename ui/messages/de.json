@@ -726,6 +726,7 @@
       "expiry": "Ablauf",
       "defaultExpiry": "Standard (60 Minuten)",
       "expiryDate": "Ablaufdatum",
+      "expiryTime": "Ablaufzeit",
       "customerDisplay": "Anzeige für Kunden",
       "customerDisplayHelp": "Name des Empfängers und Beschreibung erscheinen auf der Zahlungsseite, daher kann jeder mit dem Rechnungslink sie sehen.",
       "recipientName": "Name des Empfängers",

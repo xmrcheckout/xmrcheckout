@@ -57,8 +57,11 @@ async function contrast(page, edge = "top") {
     for(const element of root.querySelectorAll('input:not([disabled]),textarea,select')) {
       const rect=element.getBoundingClientRect(); if(!rect.width || !rect.height || !element.checkVisibility() || (element.closest('[role=dialog]') && (rect.y<0 || rect.bottom>innerHeight))) continue;
       if([...document.querySelectorAll('details:not([open])')].some(detail=>detail.contains(element) && !detail.querySelector('summary')?.contains(element))) continue;
+      const x=rect.x+rect.width/2, y=rect.y+rect.height/2;
+      // The dialog can clip a control inside the viewport, leaving the backdrop at its center.
+      if(element.closest('[role=dialog]') && document.elementFromPoint(x,y)!==element) continue;
       const color=getComputedStyle(element).borderTopColor.match(/[\d.]+/g)?.map(Number);
-      if(color) samples.push({text:'Control boundary: '+(element.id || element.tagName),color:color.slice(0,3),alpha:color[3]??1,required:3,points:[[rect.x+scrolledX+rect.width/2,rect.y+scrolledY+rect.height/2]]});
+      if(color) samples.push({text:'Control boundary: '+(element.id || element.tagName),color:color.slice(0,3),alpha:color[3]??1,required:3,points:[[x+scrolledX,y+scrolledY]]});
     }
     return samples;
   });

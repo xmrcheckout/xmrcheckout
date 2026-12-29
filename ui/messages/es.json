@@ -726,6 +726,7 @@
       "expiry": "Vencimiento",
       "defaultExpiry": "Predeterminado (60 minutos)",
       "expiryDate": "Fecha de vencimiento",
+      "expiryTime": "Hora de vencimiento",
       "customerDisplay": "Vista del cliente",
       "customerDisplayHelp": "El nombre del destinatario y la descripción aparecen en la página de pago, así que cualquiera con el enlace de la factura puede verlos.",
       "recipientName": "Nombre del destinatario",

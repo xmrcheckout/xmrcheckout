@@ -726,6 +726,7 @@
       "expiry": "Scadenza",
       "defaultExpiry": "Predefinita (60 minuti)",
       "expiryDate": "Data di scadenza",
+      "expiryTime": "Ora di scadenza",
       "customerDisplay": "Visualizzazione per il cliente",
       "customerDisplayHelp": "Il nome del destinatario e la descrizione compaiono nella pagina di pagamento, quindi chiunque abbia il link della richiesta di pagamento può vederli.",
       "recipientName": "Nome del destinatario",

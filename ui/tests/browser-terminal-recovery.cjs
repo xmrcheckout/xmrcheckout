@@ -56,7 +56,16 @@ async function configure(options) {
     const saved = page.getByRole("region", { name: "Saved sales" });
     const resume = saved.getByRole("button", { name: /Resume sale/ });
     await resume.waitFor();
+    await saved.getByText('0.5 XMR (€100.00)', { exact: true }).waitFor();
+    await saved.getByText('Fixture sale note', { exact: true }).waitFor();
+    await saved.getByText('Payment detected', { exact: true }).waitFor();
+    assert.equal(await saved.locator('time').count(), 2);
+    await configure({ dashboardFailure: { path: salePath, method: 'GET', status: 503 } });
     await page.reload();
+    await saved.getByText(/could not load this invoice status/).waitFor();
+    await configure({ dashboardFailure: null });
+    await saved.getByRole('button', { name: 'Retry', exact: true }).click();
+    await saved.getByText('Fixture sale note', { exact: true }).waitFor();
     await resume.click();
     await heading("Payment seen").waitFor();
     await page.waitForFunction(() => document.activeElement?.tagName === "H1");
@@ -70,6 +79,7 @@ async function configure(options) {
     await button("Charge").click();
     await button("Copy payment address").waitFor();
     await heading("Status unavailable").waitFor();
+    await page.getByText('Do not send payment after the expiry time.', { exact: true }).waitFor();
     assert.equal(await button("Copy payment address").count(), 0, "an elapsed expiry pauses payment while the API still reports pending");
     await page.close();
     console.log("Terminal failure recovery, payment freshness, focus, reflow, and reopening passed.");

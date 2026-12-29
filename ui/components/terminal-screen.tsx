@@ -11,7 +11,7 @@ import { demoRates } from "../lib/simulated-invoice";
 import { isMainnetWalletRequired, newAccountLimitMessage } from "../lib/wallet-connection";
 import CopyIconButton from "./copy-icon-button";
 import Timestamp from "./timestamp";
-import { invoiceStatuses, type InvoiceStatus } from "../lib/invoice-status";
+import { invoiceStatusLabel, invoiceStatuses, type InvoiceStatus } from "../lib/invoice-status";
 
 type TerminalStatus = {
   id?: string;
@@ -21,7 +21,7 @@ type TerminalStatus = {
 type Sale = {
   id: string; address: string; amount_xmr: string; amount_paid_xmr: string | null; amount_remaining_xmr: string | null;
   status: InvoiceStatus;
-  confirmation_target: number; confirmations: number; expires_at: string | null; note: string | null;
+  confirmation_target: number; confirmations: number; expires_at: string | null; note: string | null; created_at?: string;
   quote?: { fiat_amount: string; fiat_currency: string } | null; invoice_url: string;
 };
 
@@ -106,9 +106,61 @@ function demoSale(id: number, amount: string, currency: string, note: string): S
     id: `demo-${id}`, address: "", amount_xmr: rate ? (Number(amount) / rate).toFixed(6) : amount,
     amount_paid_xmr: null, amount_remaining_xmr: null, status: "pending",
     confirmation_target: DEMO_TERMINAL.confirmation_target, confirmations: 0,
-    expires_at: new Date(Date.now() + DEMO_TERMINAL.expiry_minutes * 60000).toISOString(),
+    created_at: new Date().toISOString(), expires_at: new Date(Date.now() + DEMO_TERMINAL.expiry_minutes * 60000).toISOString(),
     note: note || null, quote: rate ? { fiat_amount: amount, fiat_currency: currency } : null, invoice_url: "",
   };
+}
+
+function SavedSalesList({ items, loadSale, resume, disabled }: {
+  items: SavedSale[];
+  loadSale: (id: string) => Promise<Sale | null>;
+  resume: (item: SavedSale) => void;
+  disabled: boolean;
+}) {
+  const { locale, t } = useI18n();
+  const [details, setDetails] = useState<Record<string, { sale: Sale; retrievedAt: string } | null>>({});
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    async function load() {
+      // Fetch sequentially so recovering a long list does not overwhelm the till connection.
+      for (const item of items) {
+        if (item.demoSale) continue;
+        let current: Sale | null = null;
+        try { current = await loadSale(item.id); } catch { /* The cashier can retry or resume the sale. */ }
+        if (!active) return;
+        const detail = current ? { sale: current, retrievedAt: new Date().toISOString() } : null;
+        setDetails(previous => ({ ...previous, [item.id]: detail }));
+      }
+    }
+    void load();
+    return () => { active = false; };
+  }, [items, loadSale, attempt]);
+
+  return <section className="grid min-w-0 gap-2 border-t border-stroke pt-3" aria-labelledby="terminal-saved-sales">
+    <h2 id="terminal-saved-sales" className="font-semibold">{t("terminal.savedSales")}</h2>
+    <ul className="grid gap-2">
+      {items.map(item => {
+        const detail = details[item.id];
+        const current = item.demoSale ?? detail?.sale;
+        return <li key={item.id} className="grid min-w-0 gap-2 rounded-xl border border-stroke p-3">
+          {current ? <div id={`saved-sale-${item.id}`} className="grid min-w-0 gap-1 text-sm">
+            <p className="font-semibold break-words">{formatXmrAmount(current.amount_xmr)} XMR{current.quote ? ` (${formatFiatAmount(current.quote.fiat_amount, current.quote.fiat_currency, locale)})` : ""}</p>
+            {current.note && <p className="[overflow-wrap:anywhere]">{current.note}</p>}
+            <p>{invoiceStatusLabel(current.status, current.amount_paid_xmr, current.amount_remaining_xmr, t)}</p>
+            {current.created_at && <p className="text-xs text-ink-soft">{t("checkout.created")} <Timestamp value={current.created_at} /></p>}
+            {detail && <p className="text-xs text-ink-soft">{t("refresh.retrieved")} <Timestamp value={detail.retrievedAt} /></p>}
+          </div> : <p className="text-sm text-ink-soft" role="status">{t(detail === null ? "checkout.loadFailed" : "refresh.refreshingStatus")}</p>}
+          <p className="break-all font-mono text-xs text-ink-soft">{item.id}</p>
+          <button type="button" disabled={disabled} onClick={() => resume(item)} className={`w-full ${button}`} aria-label={`${t("terminal.resumeSale")} ${item.id}`} aria-describedby={current ? `saved-sale-${item.id}` : undefined}>
+            {t("terminal.resumeSale")}
+          </button>
+        </li>;
+      })}
+    </ul>
+    {items.some(item => !item.demoSale && details[item.id] === null) && <button type="button" disabled={disabled} className={button} onClick={() => { setDetails({}); setAttempt(current => current + 1); }}>{t("refresh.retry")}</button>}
+  </section>;
 }
 
 function errorDetail(data: unknown, fallback: string) {
@@ -178,6 +230,11 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
       window.clearTimeout(timeout);
     }
   }, [key, t]);
+
+  const loadSavedSale = useCallback(async (id: string) => {
+    const { response, data } = await call(`/invoices/${encodeURIComponent(id)}`);
+    return response.ok && isSale(data) && data.id === id ? data : null;
+  }, [call]);
 
   // The key stays out of the address bar after opening the terminal link.
   useEffect(() => {
@@ -449,7 +506,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
   const statusNotice = (statusUnavailable || deadlinePassed) && !demo ? (
     <div className="grid justify-items-center gap-2 text-sm">
       <p role="status">{t(statusUnavailable ? (retrievedAt ? "refresh.errorWithLast" : "refresh.error") : checking ? "expiry.passedChecking" : "expiry.passedRefresh")}</p>
-      <p>{t("terminal.waitForStatus")}</p>
+      <p>{t(deadlinePassed ? "expiry.doNotSend" : "terminal.waitForStatus")}</p>
       {retryStatus}
     </div>
   ) : null;
@@ -543,17 +600,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
           {error && <p role="alert" className="text-red-700">{error}</p>}
           <button type="button" onClick={charge} disabled={busy || checking || !terminal} aria-busy={busy} className="min-h-16 rounded-xl bg-ink text-xl font-semibold text-cream disabled:opacity-60">{busy ? t("terminal.creating") : t("terminal.charge")}</button>
           {currency !== "XMR" && <p className="text-center text-xs text-ink-soft">{t("terminal.conversionNote", { currency })}</p>}
-          {savedSales.length > 0 && <section className="grid min-w-0 gap-2 border-t border-stroke pt-3" aria-labelledby="terminal-saved-sales">
-            <h2 id="terminal-saved-sales" className="font-semibold">{t("terminal.savedSales")}</h2>
-            <ul className="grid gap-2">
-              {savedSales.map(item => <li key={item.id}>
-                <button type="button" disabled={busy || checking} onClick={() => resume(item)} className={`grid w-full gap-1 text-left ${button}`}>
-                  {t("terminal.resumeSale")}
-                  <span className="break-all font-mono text-xs font-normal">{item.demoSale ? `${formatXmrAmount(item.demoSale.amount_xmr)} XMR` : item.id}</span>
-                </button>
-              </li>)}
-            </ul>
-          </section>}
+          {savedSales.length > 0 && <SavedSalesList items={savedSales} loadSale={loadSavedSale} resume={resume} disabled={busy || checking} />}
           <LanguageSwitcher className="mx-auto min-w-0 text-ink-soft" />
         </div>
       )}

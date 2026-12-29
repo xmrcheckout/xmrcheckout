@@ -39,6 +39,12 @@ async function setQuote(invoiceQuote) {
     await page.clock.fastForward(fiveMinutes);
     await page.getByText("About 0.08 XMR", { exact: true }).waitFor();
     assert.equal(await amount.inputValue(), "20");
+    await page.locator("#customer-currency").selectOption("XMR");
+    assert.equal(await amount.inputValue(), "", "switching currency clears the old amount");
+    assert.equal(await page.locator("#customer-amount-estimate").textContent(), "");
+    await amount.fill("0.1");
+    await page.locator("#customer-currency").selectOption("EUR");
+    assert.equal(await amount.inputValue(), "", "switching from XMR also clears the amount");
 
     await page.context().addCookies([{ name: "xmrcheckout_api_key", value: "fixture-only-api-key", url: base }]);
     await page.goto(base + "/dashboard?tab=invoices", { waitUntil: "networkidle" });

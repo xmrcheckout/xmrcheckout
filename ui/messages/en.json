@@ -30,6 +30,7 @@
     "passedRefresh": "Expiry time has passed. Refresh to check current invoice status.",
     "passedUnavailable": "Expiry time has passed. Status unavailable. Retry to check current invoice status.",
     "passedChecking": "Expiry time has passed. Status is being checked.",
+    "doNotSend": "Do not send payment after the expiry time.",
     "noscript": "The expiry time alone does not determine invoice status."
   },
   "refresh": {
@@ -382,6 +383,7 @@
     "minimum": "minimum {amount} XMR",
     "htmlButton": "HTML button",
     "buttonPreview": "Button preview",
+    "buttonNotSaved": "Changes are not saved. Copy the HTML to keep your customized button.",
     "buttonAlt": "{text} via xmrcheckout",
     "buttonStyle": "Color",
     "themeDark": "Dark, for light backgrounds",
@@ -800,6 +802,9 @@
     "save": "Save terminal",
     "create": "Create terminal",
     "linkOnce": "Open this link on the device at your till.",
+    "openLink": "Open terminal in a new tab",
+    "copyLink": "Copy terminal link",
+    "linkLabel": "Terminal link",
     "linkWarning": "Anyone with this link can create invoices to your wallet and see their status. It cannot move funds or open your dashboard. Create a new link if it is lost.",
     "linkQrAlt": "QR code for the terminal link",
     "name": "Name",
@@ -1065,6 +1070,7 @@
     "allSelected": "All invoice events are selected by default. Clear any event you do not need to reduce delivery volume.",
     "defaultUrl": "Default webhook URL",
     "defaultUrlHelp": "Used for any selected event without a specific override URL.",
+    "urlRequirements": "All webhook URLs must use HTTPS and resolve only to public addresses.",
     "eventsLegend": "Invoice events to relay",
     "overridePlaceholder": "Optional override URL",
     "save": "Save webhook",

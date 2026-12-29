@@ -117,10 +117,12 @@ export default function WebhookSection({
             onChange={event => setDefaultUrl(event.target.value)}
             type="url"
             placeholder="https://xmrcheckout.com/webhooks"
+            aria-describedby="webhook-default-url-help webhook-url-requirements"
           />
-          <p className="text-sm text-ink-soft">
+          <p id="webhook-default-url-help" className="text-sm text-ink-soft">
             {t("webhooks.defaultUrlHelp")}
           </p>
+          <p id="webhook-url-requirements" className="text-sm text-ink-soft">{t("webhooks.urlRequirements")}</p>
         </div>
         <fieldset className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
           <legend className="sr-only">{t("webhooks.eventsLegend")}</legend>
@@ -140,10 +142,12 @@ export default function WebhookSection({
                 <span className="min-w-0 break-all">{label}</span>
               </label>
               <input
-                className="mt-3 w-full rounded-xl border border-stroke bg-white/80 px-4 py-3 text-sm text-ink outline-none transition focus:border-ink/40 focus:ring-2 focus:ring-ink/10"
+                className="mt-3 w-full rounded-xl border border-stroke bg-white/80 px-4 py-3 text-sm text-ink outline-none transition focus:border-ink/40 focus:ring-2 focus:ring-ink/10 disabled:opacity-60"
                 id={`event_url_${key}`}
                 name={`event_url_${key}`}
                 aria-label={`${label}: ${t("webhooks.overridePlaceholder")}`}
+                aria-describedby="webhook-url-requirements"
+                disabled={!events[key].checked}
                 value={events[key].url}
                 onChange={event => setEvents(current => ({ ...current, [key]: { ...current[key], url: event.target.value } }))}
                 type="url"

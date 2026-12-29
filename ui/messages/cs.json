@@ -30,6 +30,7 @@
     "passedRefresh": "Doba platnosti uplynula. Obnovte stránku a zkontrolujte aktuální stav platební výzvy.",
     "passedUnavailable": "Doba platnosti uplynula. Stav není k dispozici. Zkuste to znovu a zkontrolujte aktuální stav platební výzvy.",
     "passedChecking": "Doba platnosti uplynula. Stav se ověřuje.",
+    "doNotSend": "Po vypršení platnosti platbu neposílejte.",
     "noscript": "Samotná doba platnosti o stavu platební výzvy nerozhoduje."
   },
   "refresh": {
@@ -388,6 +389,7 @@
     "minimum": "minimum {amount} XMR",
     "htmlButton": "HTML tlačítko",
     "buttonPreview": "Náhled tlačítka",
+    "buttonNotSaved": "Změny se neukládají. Zkopírujte HTML, abyste si zachovali upravené tlačítko.",
     "buttonAlt": "{text} přes xmrcheckout",
     "buttonStyle": "Barva",
     "themeDark": "Tmavé, pro světlé pozadí",
@@ -812,6 +814,9 @@
     "save": "Uložit terminál",
     "create": "Vytvořit terminál",
     "linkOnce": "Otevřete tento odkaz na zařízení u pokladny.",
+    "openLink": "Otevřít terminál na nové kartě",
+    "copyLink": "Kopírovat odkaz na terminál",
+    "linkLabel": "Odkaz na terminál",
     "linkWarning": "Kdokoli s tímto odkazem může vytvářet platební výzvy do vaší peněženky a vidět jejich stav. Nemůže přesouvat prostředky ani otevřít váš panel. Pokud odkaz ztratíte, vytvořte nový.",
     "linkQrAlt": "QR kód odkazu na terminál",
     "name": "Název",
@@ -1089,6 +1094,7 @@
     "allSelected": "Ve výchozím stavu jsou zvoleny všechny události platebních výzev. Pro snížení objemu doručení zrušte výběr událostí, které nepotřebujete.",
     "defaultUrl": "Výchozí URL webhooku",
     "defaultUrlHelp": "Použije se pro každou zvolenou událost bez vlastní URL.",
+    "urlRequirements": "Všechny adresy URL webhooků musí používat HTTPS a překládat se pouze na veřejné adresy.",
     "eventsLegend": "Události platebních výzev k předávání",
     "overridePlaceholder": "Volitelná vlastní URL",
     "save": "Uložit webhook",

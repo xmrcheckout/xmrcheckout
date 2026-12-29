@@ -36,7 +36,8 @@ function NewLink({ url }: { url: string }) {
     <p className="font-semibold">{t("terminals.linkOnce")}</p>
     <p className="text-sm text-ink-soft">{t("terminals.linkWarning")}</p>
     {qr ? <Image src={qr} alt={t("terminals.linkQrAlt")} width={200} height={200} unoptimized className="rounded-lg bg-white" /> : null}
-    <CopyCodeBlock className="overflow-x-auto rounded-xl bg-ink p-5 pt-16 font-mono text-sm text-cream">{url}</CopyCodeBlock>
+    <CopyCodeBlock label={t("terminals.linkLabel")} copyLabel={t("terminals.copyLink")} className="overflow-x-auto rounded-xl bg-ink p-5 pt-16 font-mono text-sm text-cream">{url}</CopyCodeBlock>
+    <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-self-start rounded-xl border border-stroke px-4 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">{t("terminals.openLink")}</a>
   </div>;
 }
 

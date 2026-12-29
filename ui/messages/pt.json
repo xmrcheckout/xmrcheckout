@@ -30,6 +30,7 @@
     "passedRefresh": "O prazo de expiração já passou. Atualize para verificar o status atual da fatura.",
     "passedUnavailable": "O prazo de expiração já passou. Status indisponível. Tente novamente para verificar o status atual da fatura.",
     "passedChecking": "O prazo de expiração já passou. O status está sendo verificado.",
+    "doNotSend": "Não envie pagamentos após o prazo de expiração.",
     "noscript": "O prazo de expiração, por si só, não determina o status da fatura."
   },
   "refresh": {
@@ -382,6 +383,7 @@
     "minimum": "mínimo de {amount} XMR",
     "htmlButton": "Botão HTML",
     "buttonPreview": "Prévia do botão",
+    "buttonNotSaved": "As alterações não são salvas. Copie o HTML para manter seu botão personalizado.",
     "buttonAlt": "{text} via xmrcheckout",
     "buttonStyle": "Cor",
     "themeDark": "Escuro, para fundos claros",
@@ -800,6 +802,9 @@
     "save": "Salvar terminal",
     "create": "Criar terminal",
     "linkOnce": "Abra este link no dispositivo do seu caixa.",
+    "openLink": "Abrir terminal em nova aba",
+    "copyLink": "Copiar link do terminal",
+    "linkLabel": "Link do terminal",
     "linkWarning": "Qualquer pessoa com este link pode criar faturas para a sua carteira e ver o status delas. Ele não pode mover fundos nem abrir o seu painel. Crie um novo link se ele for perdido.",
     "linkQrAlt": "QR code do link do terminal",
     "name": "Nome",
@@ -1065,6 +1070,7 @@
     "allSelected": "Todos os eventos de fatura vêm selecionados por padrão. Desmarque os eventos de que não precisa para reduzir o volume de entregas.",
     "defaultUrl": "URL padrão do webhook",
     "defaultUrlHelp": "Usada para qualquer evento selecionado sem uma URL específica.",
+    "urlRequirements": "Todas as URLs de webhook devem usar HTTPS e resolver apenas para endereços públicos.",
     "eventsLegend": "Eventos de fatura a encaminhar",
     "overridePlaceholder": "URL específica opcional",
     "save": "Salvar webhook",

@@ -82,8 +82,19 @@ const count = async () => (await (await fetch(fixture + '/__fixture')).json()).m
       assert.equal(await creation.getByLabel('Name', { exact: true }).inputValue(), '');
       assert.equal(await creation.getByLabel('Enabled', { exact: true }).isChecked(), true);
       await creation.getByText('https://checkout.example/terminal#fixture-only', { exact: true }).waitFor();
+      assert.equal(await creation.getByRole('button', { name: 'Copy terminal link', exact: true }).count(), 1);
+      const openTerminal = creation.getByRole('link', { name: 'Open terminal in a new tab', exact: true });
+      assert.equal(await openTerminal.getAttribute('href'), 'https://checkout.example/terminal#fixture-only');
+      assert.equal(await openTerminal.getAttribute('target'), '_blank');
       await page.goto(base + '/dashboard?tab=webhooks');
+      await page.getByText('All webhook URLs must use HTTPS and resolve only to public addresses.', { exact: true }).waitFor();
       await page.getByLabel('Default webhook URL', { exact: true }).fill('https://merchant.example/draft');
+      const createdOverride = page.locator('#event_url_invoice_created');
+      await createdOverride.fill('https://merchant.example/created');
+      await page.getByLabel('invoice.created', { exact: true }).uncheck();
+      assert.equal(await createdOverride.isDisabled(), true);
+      await page.getByLabel('invoice.created', { exact: true }).check();
+      assert.equal(await createdOverride.inputValue(), 'https://merchant.example/created');
       await page.getByLabel('invoice.created', { exact: true }).uncheck();
       const override = page.locator('#event_url_invoice_confirmed');
       await override.fill('https://merchant.example/confirmed');
@@ -102,6 +113,10 @@ const count = async () => (await (await fetch(fixture + '/__fixture')).json()).m
       await configure({ dashboardFailure: null });
       await page.getByRole('button', { name: 'Save webhook', exact: true }).click();
       await page.getByRole('status').filter({ hasText: 'Webhook saved.' }).waitFor();
+      const configured = await (await fetch(fixture + '/api/core/webhooks')).json();
+      const createdHook = configured.find(hook => hook.id === 'created-hook');
+      assert.ok(!createdHook.events.includes('invoice.created'));
+      assert.ok(!createdHook.event_urls?.['invoice.created']);
       assert.equal(await page.getByLabel('Default webhook URL', { exact: true }).inputValue(), '');
       assert.equal(await page.getByLabel('invoice.created', { exact: true }).isChecked(), true);
       assert.equal(await override.inputValue(), '');
@@ -157,10 +172,12 @@ const count = async () => (await (await fetch(fixture + '/__fixture')).json()).m
       assert.equal(await recent.getByText('No invoices created yet.', { exact: true }).count(), 0);
       assert.ok(await page.getByText('Unavailable', { exact: true }).count() >= 4, 'failed invoice metrics are unavailable');
       await page.goto(base + '/dashboard?tab=invoices');
-      await page.getByRole('status').filter({ hasText: 'Status unavailable' }).waitFor();
+      const invoicePanel = page.getByRole('region', { name: 'Invoice activity', exact: true });
+      const unavailableList = invoicePanel.locator('p[role="status"]:not([aria-live])').filter({ hasText: 'Status unavailable' });
+      await unavailableList.waitFor();
       assert.equal(await page.getByText('No invoices created yet.', { exact: true }).count(), 0);
       await configure({ dashboardFailure: null });
-      await page.getByRole('button', { name: 'Retry', exact: true }).click();
+      await unavailableList.locator('..').getByRole('button', { name: 'Retry', exact: true }).click();
       await page.getByRole('button', { name: 'Details', exact: true }).filter({ visible: true }).first().waitFor();
     }
     // A failed CSV export returns to the Invoices tab with a message, not raw API text.

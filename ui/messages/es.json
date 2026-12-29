@@ -30,6 +30,7 @@
     "passedRefresh": "La hora de vencimiento ya pasó. Actualiza para ver el estado actual de la factura.",
     "passedUnavailable": "La hora de vencimiento ya pasó. Estado no disponible. Reintenta para ver el estado actual de la factura.",
     "passedChecking": "La hora de vencimiento ya pasó. Se está comprobando el estado.",
+    "doNotSend": "No envíes el pago después de la fecha de vencimiento.",
     "noscript": "La hora de vencimiento por sí sola no determina el estado de la factura."
   },
   "refresh": {
@@ -382,6 +383,7 @@
     "minimum": "mínimo {amount} XMR",
     "htmlButton": "Botón HTML",
     "buttonPreview": "Vista previa del botón",
+    "buttonNotSaved": "Los cambios no se guardan. Copia el HTML para conservar tu botón personalizado.",
     "buttonAlt": "{text} mediante xmrcheckout",
     "buttonStyle": "Color",
     "themeDark": "Oscuro, para fondos claros",
@@ -800,6 +802,9 @@
     "save": "Guardar terminal",
     "create": "Crear terminal",
     "linkOnce": "Abre este enlace en el dispositivo de tu caja.",
+    "openLink": "Abrir terminal en una pestaña nueva",
+    "copyLink": "Copiar enlace del terminal",
+    "linkLabel": "Enlace del terminal",
     "linkWarning": "Cualquier persona con este enlace puede crear facturas a tu billetera y ver su estado. No puede mover fondos ni abrir tu panel. Crea un enlace nuevo si lo pierdes.",
     "linkQrAlt": "Código QR del enlace del terminal",
     "name": "Nombre",
@@ -1065,6 +1070,7 @@
     "allSelected": "Todos los eventos de factura están seleccionados por defecto. Desmarca los que no necesites para reducir el volumen de envíos.",
     "defaultUrl": "URL de webhook predeterminada",
     "defaultUrlHelp": "Se usa para cualquier evento seleccionado que no tenga una URL propia.",
+    "urlRequirements": "Todas las URL de webhook deben usar HTTPS y resolver únicamente a direcciones públicas.",
     "eventsLegend": "Eventos de factura que se retransmiten",
     "overridePlaceholder": "URL propia opcional",
     "save": "Guardar webhook",

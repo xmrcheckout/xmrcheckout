@@ -123,7 +123,7 @@ const server = http.createServer((request, response) => {
     } else if (path.startsWith("/api/core/terminal/invoices")) {
       result = { id: fixtureInvoice, address, amount_xmr: "0.5", amount_paid_xmr: null, amount_remaining_xmr: null, status: terminalSaleStatus,
         confirmation_target: terminalSaleStatus === "payment_detected" ? 1 : 0, confirmations: 0,
-        expires_at: terminalSaleExpiry ?? new Date(Date.now() + 900000).toISOString(), note: null, quote: null,
+        created_at: "2026-10-01T00:00:00Z", expires_at: terminalSaleExpiry ?? new Date(Date.now() + 900000).toISOString(), note: "Fixture sale note", quote: { fiat_amount: "100", fiat_currency: "EUR" },
         invoice_url: `${process.env.FIXTURE_UI_URL || "http://127.0.0.1:3300"}/invoice/${fixtureInvoice}` };
     } else if (path === "/api/core/terminals" && request.method === "GET") {
       result = { terminals };

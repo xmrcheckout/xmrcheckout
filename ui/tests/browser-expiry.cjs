@@ -57,6 +57,13 @@ async function noOverflow(page, label) {
             await page.goto(base + path, { waitUntil: 'domcontentloaded' });
             assert.match(await page.locator('[data-invoice-expiry]').innerText(), text);
             assert.equal(await page.getByText('Awaiting payment', { exact: true }).count() > 0, true, 'deadline does not invent expired status');
+            if (invoiceExpiry === '2020-01-01T00:00:00Z') {
+              await page.getByText('Do not send payment after the expiry time.', { exact: true }).waitFor();
+              assert.equal(await page.locator('a[href^="monero:"]').count(), 0);
+              assert.equal(await page.getByAltText('Payment request QR').count(), 0);
+              assert.equal(await page.getByRole('button', { name: 'Copy payment address' }).count(), 0);
+              assert.equal(await page.getByRole('button', { name: 'Copy exact amount' }).count(), 0);
+            }
           }
           await fixture({ invoiceExpiry: deadline, invoiceStatus: 'payment_detected' });
           await page.goto(base + path, { waitUntil: 'domcontentloaded' });

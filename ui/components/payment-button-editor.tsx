@@ -64,6 +64,7 @@ export default function PaymentButtonEditor({ url, initialText, previewHref, aut
   const design = useButtonDesign({ text: initialText, sub: DEFAULT_BUTTON_SUB, theme: "dark" });
   const { preview } = design;
   return <div className="grid min-w-0 gap-4">
+    <p className="text-sm text-ink-soft">{t("paymentLinks.buttonNotSaved")}</p>
     <ButtonDesignFields design={design} />
     <div className={`grid min-w-0 justify-items-start gap-3 rounded-xl border border-stroke p-4 ${preview.theme === "dark" ? "bg-white/50" : "bg-ink"}`}>
       <p className={`text-sm ${preview.theme === "dark" ? "text-ink-soft" : "text-cream"}`}>{t("paymentLinks.buttonPreview")}</p>

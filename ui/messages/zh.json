@@ -30,6 +30,7 @@
     "passedRefresh": "已过过期时间。请刷新以查看账单的当前状态。",
     "passedUnavailable": "已过过期时间。状态不可用。请重试以查看账单的当前状态。",
     "passedChecking": "已过过期时间。正在检查状态。",
+    "doNotSend": "超过有效期后请勿发送付款。",
     "noscript": "仅凭过期时间并不能决定账单状态。"
   },
   "refresh": {
@@ -379,6 +380,7 @@
     "minimum": "最低 {amount} XMR",
     "htmlButton": "HTML 按钮",
     "buttonPreview": "按钮预览",
+    "buttonNotSaved": "更改不会保存。复制 HTML 以保留自定义按钮。",
     "buttonAlt": "{text}（通过 xmrcheckout）",
     "buttonStyle": "颜色",
     "themeDark": "深色，用于浅色背景",
@@ -794,6 +796,9 @@
     "save": "保存终端",
     "create": "创建终端",
     "linkOnce": "请在收银台的设备上打开此链接。",
+    "openLink": "在新标签页中打开收款终端",
+    "copyLink": "复制收款终端链接",
+    "linkLabel": "收款终端链接",
     "linkWarning": "任何拥有此链接的人都可以创建付款到你钱包的账单并查看其状态。它无法转移资金，也无法打开你的控制台。如果链接丢失，请创建新链接。",
     "linkQrAlt": "终端链接的二维码",
     "name": "名称",
@@ -1053,6 +1058,7 @@
     "allSelected": "默认选中所有账单事件。取消不需要的事件可减少投递数量。",
     "defaultUrl": "默认 Webhook URL",
     "defaultUrlHelp": "用于所有未指定覆盖 URL 的选中事件。",
+    "urlRequirements": "所有 Webhook URL 必须使用 HTTPS，并且只能解析到公共地址。",
     "eventsLegend": "要转发的账单事件",
     "overridePlaceholder": "可选的覆盖 URL",
     "save": "保存 Webhook",

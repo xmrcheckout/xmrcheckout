@@ -8,12 +8,14 @@ type CopyCodeBlockProps = {
   children: ReactNode;
   className: string;
   label?: string;
+  copyLabel?: string;
 };
 
 export default function CopyCodeBlock({
   children,
   className,
   label,
+  copyLabel,
 }: CopyCodeBlockProps) {
   const { t } = useI18n();
   const codeRef = useRef<HTMLPreElement>(null);
@@ -37,7 +39,7 @@ export default function CopyCodeBlock({
   return (
     <div className="relative min-w-0 max-w-full overflow-hidden">
       <p role="status" aria-live="polite" className={copyFailed ? "p-3 text-sm text-red-700" : "sr-only"}>
-        {copyFailed ? t("common.copyFailed") : copied ? t("common.codeCopied") : ""}
+        {copyFailed ? t("common.copyFailed") : copied ? (copyLabel ? t("common.copiedToClipboard", { label: label ?? copyLabel }) : t("common.codeCopied")) : ""}
       </p>
       <pre ref={codeRef} className={className} tabIndex={0} role="region" aria-label={label ?? t("common.codeExample")}>
         {children}
@@ -47,7 +49,7 @@ export default function CopyCodeBlock({
         type="button"
         onClick={handleCopy}
       >
-        {copied ? t("common.copied") : t("common.copyCode")}
+        {copied ? t("common.copied") : copyLabel ?? t("common.copyCode")}
       </button>
       <span className="pointer-events-none absolute bottom-3 right-3 rounded-full bg-ink/80 px-2 py-1 text-xs font-semibold text-cream/70 sm:hidden">
         {t("common.scrollForMore")}

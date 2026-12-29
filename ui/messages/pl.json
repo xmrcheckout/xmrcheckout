@@ -30,6 +30,7 @@
     "passedRefresh": "Termin ważności minął. Odśwież, aby sprawdzić bieżący status prośby o płatność.",
     "passedUnavailable": "Termin ważności minął. Status niedostępny. Spróbuj ponownie, aby sprawdzić bieżący status prośby o płatność.",
     "passedChecking": "Termin ważności minął. Status jest sprawdzany.",
+    "doNotSend": "Nie wysyłaj płatności po upływie terminu ważności.",
     "noscript": "Sam termin ważności nie przesądza o statusie prośby o płatność."
   },
   "refresh": {
@@ -388,6 +389,7 @@
     "minimum": "minimum {amount} XMR",
     "htmlButton": "Przycisk HTML",
     "buttonPreview": "Podgląd przycisku",
+    "buttonNotSaved": "Zmiany nie są zapisywane. Skopiuj HTML, aby zachować swój spersonalizowany przycisk.",
     "buttonAlt": "{text} przez xmrcheckout",
     "buttonStyle": "Kolor",
     "themeDark": "Ciemny, na jasne tło",
@@ -812,6 +814,9 @@
     "save": "Zapisz terminal",
     "create": "Utwórz terminal",
     "linkOnce": "Otwórz ten link na urządzeniu przy kasie.",
+    "openLink": "Otwórz terminal w nowej karcie",
+    "copyLink": "Kopiuj link terminala",
+    "linkLabel": "Link terminala",
     "linkWarning": "Każdy, kto ma ten link, może tworzyć prośby o płatność na twój portfel i widzieć ich status. Nie może przenosić środków ani otworzyć twojego panelu. Jeśli link zginie, utwórz nowy.",
     "linkQrAlt": "Kod QR linku terminala",
     "name": "Nazwa",
@@ -1089,6 +1094,7 @@
     "allSelected": "Domyślnie wybrane są wszystkie zdarzenia. Odznacz te, których nie potrzebujesz, aby zmniejszyć liczbę dostarczeń.",
     "defaultUrl": "Domyślny URL webhooka",
     "defaultUrlHelp": "Używany dla każdego wybranego zdarzenia bez osobnego adresu URL.",
+    "urlRequirements": "Wszystkie adresy URL webhooków muszą używać HTTPS i wskazywać wyłącznie publiczne adresy.",
     "eventsLegend": "Zdarzenia próśb o płatność do przekazywania",
     "overridePlaceholder": "Opcjonalny osobny URL",
     "save": "Zapisz webhook",

@@ -45,6 +45,7 @@ async function main() {
       await page.getByRole("tab", { name: "Settings", exact: true }).focus();
       await page.keyboard.press("ArrowRight");
       assert.equal(await page.getByRole("tab", { name: "Button for your website", exact: true }).getAttribute("aria-selected"), "true", "Arrow keys move between tabs");
+      await page.getByText("Changes are not saved. Copy the HTML to keep your customized button.", { exact: true }).waitFor();
       const preview = card.getByRole("link", { name: "Buy with Monero via xmrcheckout", exact: true });
       await preview.scrollIntoViewIfNeeded();
       await preview.getByRole("img").evaluate(image => image.decode());

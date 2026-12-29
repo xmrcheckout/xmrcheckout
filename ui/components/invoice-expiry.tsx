@@ -65,6 +65,7 @@ export default function InvoiceExpiry({ expiresAt, retrievedAt, sample = false }
               : t("expiry.passedChecking")
           : now !== null && expires !== null ? timeRemaining(expires, now, t) : null}
       </p>
+      {past ? <p className="mt-1 font-semibold">{t("expiry.doNotSend")}</p> : null}
       {expires !== null ? <noscript>{t("expiry.noscript")}</noscript> : null}
     </div>
   );

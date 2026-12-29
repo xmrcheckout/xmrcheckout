@@ -704,12 +704,9 @@ export async function createWebhookAction(
   webhookEventKeys.forEach(({ event, key }) => {
     const enabled = formData.get(`event_${key}`) === "on";
     const override = String(formData.get(`event_url_${key}`) ?? "").trim();
-    if (enabled || override) {
-      events.push(event);
-    }
-    if (override) {
-      eventUrls[event] = override;
-    }
+    if (!enabled) return;
+    events.push(event);
+    if (override) eventUrls[event] = override;
   });
 
   if (events.length === 0) {

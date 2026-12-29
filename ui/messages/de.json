@@ -30,6 +30,7 @@
     "passedRefresh": "Die Ablaufzeit ist überschritten. Aktualisieren Sie, um den aktuellen Rechnungsstatus zu prüfen.",
     "passedUnavailable": "Die Ablaufzeit ist überschritten. Status nicht verfügbar. Versuchen Sie es erneut, um den aktuellen Rechnungsstatus zu prüfen.",
     "passedChecking": "Die Ablaufzeit ist überschritten. Der Status wird geprüft.",
+    "doNotSend": "Senden Sie nach Ablauf der Frist keine Zahlung.",
     "noscript": "Die Ablaufzeit allein bestimmt den Rechnungsstatus nicht."
   },
   "refresh": {
@@ -382,6 +383,7 @@
     "minimum": "mindestens {amount} XMR",
     "htmlButton": "HTML-Schaltfläche",
     "buttonPreview": "Vorschau der Schaltfläche",
+    "buttonNotSaved": "Änderungen werden nicht gespeichert. Kopieren Sie den HTML-Code, um Ihren angepassten Button zu behalten.",
     "buttonAlt": "{text} über xmrcheckout",
     "buttonStyle": "Farbe",
     "themeDark": "Dunkel, für helle Hintergründe",
@@ -800,6 +802,9 @@
     "save": "Terminal speichern",
     "create": "Terminal erstellen",
     "linkOnce": "Öffnen Sie diesen Link auf dem Gerät an Ihrer Kasse.",
+    "openLink": "Terminal in neuem Tab öffnen",
+    "copyLink": "Terminal-Link kopieren",
+    "linkLabel": "Terminal-Link",
     "linkWarning": "Jeder mit diesem Link kann Rechnungen an Ihre Wallet erstellen und deren Status sehen. Er kann keine Gelder bewegen und Ihr Dashboard nicht öffnen. Erstellen Sie einen neuen Link, falls er verloren geht.",
     "linkQrAlt": "QR-Code für den Terminal-Link",
     "name": "Name",
@@ -1065,6 +1070,7 @@
     "allSelected": "Standardmäßig sind alle Rechnungsereignisse ausgewählt. Entfernen Sie nicht benötigte Ereignisse, um die Zahl der Zustellungen zu verringern.",
     "defaultUrl": "Standard-Webhook-URL",
     "defaultUrlHelp": "Wird für jedes ausgewählte Ereignis ohne eigene abweichende URL verwendet.",
+    "urlRequirements": "Alle Webhook-URLs müssen HTTPS verwenden und dürfen nur zu öffentlichen Adressen aufgelöst werden.",
     "eventsLegend": "Weiterzuleitende Rechnungsereignisse",
     "overridePlaceholder": "Optionale abweichende URL",
     "save": "Webhook speichern",

@@ -108,7 +108,7 @@ export default function CustomerAmountForm({
               name="currency"
               className={inputClass}
               value={currency}
-              onChange={(event) => { setCurrency(event.target.value); setError(null); }}
+              onChange={(event) => { setCurrency(event.target.value); setAmount(""); setError(null); }}
             >
               <option>XMR</option>
               {(link.supported_currencies ?? []).map((code) => (

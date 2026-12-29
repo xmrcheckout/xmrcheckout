@@ -30,6 +30,7 @@
     "passedRefresh": "La scadenza è passata. Aggiorna per controllare lo stato attuale della richiesta di pagamento.",
     "passedUnavailable": "La scadenza è passata. Stato non disponibile. Riprova per controllare lo stato attuale della richiesta di pagamento.",
     "passedChecking": "La scadenza è passata. Lo stato è in fase di verifica.",
+    "doNotSend": "Non inviare il pagamento dopo la scadenza.",
     "noscript": "La sola scadenza non determina lo stato della richiesta di pagamento."
   },
   "refresh": {
@@ -382,6 +383,7 @@
     "minimum": "minimo {amount} XMR",
     "htmlButton": "Pulsante HTML",
     "buttonPreview": "Anteprima del pulsante",
+    "buttonNotSaved": "Le modifiche non vengono salvate. Copia il codice HTML per conservare il tuo pulsante personalizzato.",
     "buttonAlt": "{text} tramite xmrcheckout",
     "buttonStyle": "Colore",
     "themeDark": "Scuro, per sfondi chiari",
@@ -800,6 +802,9 @@
     "save": "Salva il terminale",
     "create": "Crea un terminale",
     "linkOnce": "Apri questo link sul dispositivo alla tua cassa.",
+    "openLink": "Apri terminale in una nuova scheda",
+    "copyLink": "Copia link del terminale",
+    "linkLabel": "Link del terminale",
     "linkWarning": "Chiunque abbia questo link può creare richieste di pagamento verso il tuo portafoglio e vederne lo stato. Non può spostare fondi né aprire la tua dashboard. Crea un nuovo link se lo perdi.",
     "linkQrAlt": "Codice QR del link del terminale",
     "name": "Nome",
@@ -1065,6 +1070,7 @@
     "allSelected": "Tutti gli eventi delle richieste di pagamento sono selezionati per impostazione predefinita. Deseleziona quelli che non ti servono per ridurre il volume delle consegne.",
     "defaultUrl": "URL webhook predefinito",
     "defaultUrlHelp": "Usato per qualsiasi evento selezionato senza un URL specifico.",
+    "urlRequirements": "Tutti gli URL dei webhook devono usare HTTPS e risolversi solo in indirizzi pubblici.",
     "eventsLegend": "Eventi delle richieste di pagamento da inoltrare",
     "overridePlaceholder": "URL specifico facoltativo",
     "save": "Salva il webhook",

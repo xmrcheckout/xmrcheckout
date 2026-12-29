@@ -2,6 +2,7 @@
 import os
 from datetime import datetime, timezone
 from unittest.mock import patch
+from uuid import UUID
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -11,7 +12,7 @@ from app.rates import QuoteResult
 from sqlalchemy.engine import make_url
 from app import payment_links, routes
 from app.db import Base, engine, SessionLocal
-from app.models import User, PaymentLink
+from app.models import Invoice, User, PaymentLink
 from app.security import hash_api_key
 
 assert make_url(str(engine.url)).database == "payment_link_tests"
@@ -21,7 +22,7 @@ with SessionLocal() as db:
         user = User(payment_address=str(Seed().public_address()), view_key_encrypted="fixture", api_key_hash=hash_api_key("fixture-only-api-key"), api_key_encrypted="fixture")
         db.add(user)
         db.flush()
-        link = PaymentLink(user_id=user.id, token="fixture-token", title="Fixture product", description="Manual delivery", amount_xmr="0.1", confirmation_target=2, enabled=True)
+        link = PaymentLink(user_id=user.id, token="fixture-token", title="Fixture product", description="Manual delivery", amount_xmr="0.00000000012", confirmation_target=2, enabled=True)
         db.add(link)
         db.commit()
 
@@ -37,12 +38,20 @@ async def record(request: Request, call_next):
 @app.get("/api/core/__fixture/requests")
 def request_paths():
     return paths
+@app.post("/api/core/__fixture/expire/{invoice_id}")
+def expire_pending_invoice(invoice_id: UUID):
+    with SessionLocal() as db:
+        invoice = db.query(Invoice).filter_by(id=invoice_id, status="pending").one()
+        invoice.expires_at = datetime.now(timezone.utc)
+        invoice.status = "expired"
+        db.commit()
+    return {"ok": True}
+
 @app.get("/api/core/__fixture/failure")
 def change_failure(mode: str = "none"):
     failures.clear()
     if mode == "allowance": failures.add("/api/core/payment-links/status")
     if mode == "invoices":
-        from app.models import Invoice
         with SessionLocal() as db:
             for invoice in db.query(Invoice).all(): failures.add(f"/api/core/public/invoice/{invoice.id}")
     if mode == "addresses": failures.add("/api/core/subaddresses/status")

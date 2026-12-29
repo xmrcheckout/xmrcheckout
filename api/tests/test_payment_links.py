@@ -248,6 +248,26 @@ class PaymentLinkIntegrationTests(unittest.TestCase):
         with SessionLocal() as db:
             self.assertEqual(db.query(Invoice).filter(Invoice.user_id == self.user_id).count(), 0)
 
+    def test_small_xmr_amounts_use_plain_decimals(self):
+        from decimal import Decimal
+
+        fixed, url = self.create(amount_xmr="0.00000000012")
+        variable, variable_url = self.create(**self.open_settings(minimum_amount_xmr="0.000000000001"))
+        links = requests.get(self.base + "/api/core/payment-links", headers=self.headers).json()
+        by_id = {link["id"]: link for link in links}
+        for link in (fixed, by_id[fixed["id"]], requests.get(url).json()):
+            self.assertEqual(link["amount_xmr"], "0.000000000120")
+            self.assertIsNone(link["minimum_amount_xmr"])
+        for link in (variable, by_id[variable["id"]], requests.get(variable_url).json()):
+            self.assertEqual(link["minimum_amount_xmr"], "0.000000000001")
+            self.assertIsNone(link["amount_xmr"])
+
+        response = requests.post(url + "/invoices", allow_redirects=False)
+        self.assertEqual(response.status_code, 303, response.text)
+        with SessionLocal() as db:
+            invoice = db.query(Invoice).filter(Invoice.user_id == self.user_id).one()
+            self.assertEqual(invoice.amount_xmr, Decimal("0.00000000012"))
+
     def test_creation_snapshots_and_disable(self):
         data, url = self.create()
         first = requests.post(url + "/invoices", headers={"Origin": "https://independent.example"}, allow_redirects=False)

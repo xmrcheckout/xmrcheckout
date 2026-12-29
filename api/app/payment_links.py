@@ -135,7 +135,7 @@ def serialize(link):
     site = os.getenv("SITE_URL", "http://localhost:3000").rstrip("/")
     return {
         "id": str(link.id), "title": link.title, "description": link.description,
-        "amount_xmr": str(link.amount_xmr) if link.amount_xmr is not None else None,
+        "amount_xmr": format(link.amount_xmr, "f") if link.amount_xmr is not None else None,
         "amount_fiat": str(link.amount_fiat) if link.amount_fiat is not None else None,
         "currency": link.currency, "confirmation_target": link.confirmation_target,
         "checkout_continue_url": link.checkout_continue_url, "enabled": link.enabled,
@@ -143,7 +143,7 @@ def serialize(link):
         "auto_create_invoice": link.auto_create_invoice,
         "button_text": link.button_text,
         "customer_amount": link.customer_amount,
-        "minimum_amount_xmr": str(link.minimum_amount_xmr) if link.minimum_amount_xmr is not None else None,
+        "minimum_amount_xmr": format(link.minimum_amount_xmr, "f") if link.minimum_amount_xmr is not None else None,
         "url": f"{site}/pay/{link.token}",
         "action_url": f"{site}/api/core/public/payment-links/{link.token}/invoices",
     }

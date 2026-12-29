@@ -14,6 +14,7 @@ const openTab = (page, name) => page.getByRole("tab", { name, exact: true }).cli
 async function main() {
   const base = process.argv[2] || "http://127.0.0.1:3300";
   const merchant = process.argv[3];
+  const fixturePrice = "0.00000000012 XMR";
   assert.ok(merchant, "A separate merchant origin is required");
   assert.notEqual(new URL(base).origin, new URL(merchant).origin);
   const browser = await chromium.launch({ headless: true, executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox", "--ignore-certificate-errors"] });
@@ -27,6 +28,7 @@ async function main() {
       await page.getByRole("heading", { name: "Payment links", exact: true }).waitFor();
       await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
       const row = page.locator("tbody tr").filter({ has: page.locator('a[href$="/pay/fixture-token"]') });
+      await row.getByText(fixturePrice, { exact: true }).waitFor();
       await row.getByRole("button", { name: "Copy link for Fixture product", exact: true }).click();
       assert.equal(await page.evaluate(() => navigator.clipboard.readText()), base + "/pay/fixture-token");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `list overflow ${width}`);
@@ -36,6 +38,8 @@ async function main() {
       const detailUrl = page.url();
       assert.match(detailUrl, /tab=payment-links&link=/);
       const card = page.locator("#main-content");
+      await card.getByText(fixturePrice, { exact: true }).filter({ visible: true }).waitFor();
+      assert.equal(await card.getByLabel("Fixed amount", { exact: true }).inputValue(), "0.000000000120");
       assert.equal(await page.getByRole("tab", { name: "Settings", exact: true }).getAttribute("aria-selected"), "true", "The Settings tab opens first");
       assert.equal(await page.getByRole("tab", { name: "Link", exact: true }).count(), 0, "The list already offers the link");
       await page.getByRole("tab", { name: "Settings", exact: true }).focus();
@@ -77,7 +81,7 @@ async function main() {
         assert.deepEqual(await axeViolations(page), [], "Payment link detail must pass WCAG 2.1 AA");
         await openTab(page, "Printed sign");
         const sign = page.getByRole("article", { name: "Sign preview" });
-        await sign.getByText("0.1 XMR", { exact: true }).waitFor();
+        await sign.getByText(fixturePrice, { exact: true }).waitFor();
         await sign.getByText("Scan to pay with Monero", { exact: true }).waitFor();
         const qr = sign.getByRole("img", { name: "QR code for this payment link" });
         await qr.evaluate(image => image.decode());
@@ -92,7 +96,8 @@ async function main() {
         await signEditor.getByLabel("Note (optional)", { exact: true }).fill("Tips welcome");
         await sign.getByText("Tips welcome", { exact: true }).waitFor();
         await signEditor.getByRole("checkbox", { name: "Price in XMR" }).uncheck();
-        assert.equal(await sign.getByText("0.1 XMR", { exact: true }).count(), 0, "Unticking the price must hide it");
+        assert.equal(await sign.getByText(fixturePrice, { exact: true }).count(), 0, "Unticking the price must hide it");
+        await signEditor.getByRole("checkbox", { name: "Price in XMR" }).check();
         await signEditor.getByRole("checkbox", { name: "Link address" }).uncheck();
         assert.equal(await sign.getByText(base + "/pay/fixture-token", { exact: true }).count(), 0, "Unticking the address must hide it");
         await signEditor.getByLabel("First line", { exact: true }).fill("Tip with Monero");
@@ -101,6 +106,7 @@ async function main() {
         assert.ok(await page.evaluate(() => [...document.querySelectorAll("style")].some(style => style.textContent.includes("size: A6"))), "Card size must set the printed page");
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         await page.emulateMedia({ media: "print" });
+        await sign.getByText(fixturePrice, { exact: true }).waitFor();
         assert.equal(await signEditor.isVisible(), false, "Print must hide the sign editor");
         assert.equal(await page.locator(".site-header").isVisible(), false, "Print must hide the site header");
         assert.equal(await page.getByRole("button", { name: "Print sign" }).isVisible(), false, "Print must hide controls");
@@ -205,6 +211,7 @@ async function main() {
       await preview.focus();
       await page.keyboard.press("Enter");
       await page.waitForURL(base + "/pay/fixture-token");
+      await page.getByText(fixturePrice, { exact: true }).waitFor();
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `review overflow ${width}`);
       const paths = await (await fetch(base + "/api/core/__fixture/requests")).json();
       assert.equal(paths.includes("/api/core/public/payment-links/fixture-token/invoices"), false, "Preview navigation must not create an invoice");
@@ -278,7 +285,12 @@ async function main() {
       });
       await checkout.waitForURL(invoiceUrl);
       if (width === 320) {
-        await checkout.getByRole("link", { name: "Start another purchase", exact: true }).click();
+        const startAnother = checkout.getByRole("link", { name: "Start another purchase", exact: true });
+        assert.equal(await startAnother.count(), 0, "A pending invoice must not invite a second purchase");
+        const invoiceId = new URL(invoiceUrl).pathname.split("/").pop();
+        assert.equal((await fetch(base + "/api/core/__fixture/expire/" + invoiceId, { method: "POST" })).status, 200);
+        await checkout.reload();
+        await startAnother.click();
         await checkout.waitForURL(url => url.pathname.startsWith("/invoice/") && url.href !== invoiceUrl);
       }
       await automatic.close();

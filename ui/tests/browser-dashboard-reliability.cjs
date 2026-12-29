@@ -11,6 +11,37 @@ const count = async () => (await (await fetch(fixture + '/__fixture')).json()).m
     await context.addCookies([{ name: 'xmrcheckout_api_key', value: 'fixture-key', url: base }]);
     const page = await context.newPage();
     page.setDefaultTimeout(15000);
+    await configure({ dashboardFailure: null, resetDashboard: true });
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(base + '/dashboard?tab=invoices');
+      await page.getByRole('button', { name: 'Create invoice', exact: true }).click();
+      const dialog = page.getByRole('dialog');
+      const mode = dialog.locator('#wizard_amount_mode');
+      await mode.selectOption('fiat');
+      const fiat = dialog.locator('#wizard_amount_fiat');
+      await fiat.fill('1.23');
+      assert.equal(await fiat.evaluate(input => input.checkValidity()), true);
+      await fiat.fill('1.234');
+      assert.equal(await fiat.evaluate(input => input.validity.stepMismatch), true);
+
+      await mode.selectOption('xmr');
+      const xmr = dialog.locator('#wizard_amount_xmr');
+      for (const amount of ['0', '-1', '0.0000000000001', '0.1234567891234']) {
+        await xmr.fill(amount);
+        assert.equal(await xmr.evaluate(input => input.checkValidity()), false, amount + ' XMR');
+      }
+      for (const amount of ['0.1', '0.123456', '0.1234567', '0.000000000001']) {
+        await xmr.fill(amount);
+        assert.equal(await xmr.evaluate(input => input.checkValidity()), true, amount + ' XMR');
+      }
+      await xmr.fill('0.123456789123');
+      assert.equal(await xmr.evaluate(input => input.checkValidity()), true);
+      await dialog.locator('button[type=submit]').click();
+      await dialog.getByRole('status').filter({ hasText: 'Invoice created' }).waitFor();
+      await dialog.getByText('0.123456789123 XMR', { exact: true }).waitFor();
+      console.log('Invoice amount precision passed:', width);
+    }
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await configure({ dashboardFailure: null, resetDashboard: true });

@@ -190,17 +190,17 @@ const server = http.createServer((request, response) => {
         ...(layoutFixture ? [{ metadata: { description: "Invalid fixture invoice" } }] : []),
       ].map((item, index) => ({ id: `00000000-0000-4000-8000-00000000000${index}`, address, amount_xmr: layoutFixture ? "123.037683234728" : "0.1", status: layoutFixture ? ["pending", "payment_detected", "confirmed", "expired", "invalid"][index] : "pending", confirmation_target: 2, confirmations: 0, created_at: "2026-10-01T00:00:00Z", expires_at: null, archived_at: null, detected_at: null, confirmed_at: null, ...item })).filter(item => !archived.has(item.id)), total: (layoutFixture ? 5 : 4) - archived.size };
     } else if (path === "/api/core/invoices" && request.method === "POST") {
-      if (JSON.parse(body).amount_xmr === "0.2") {
+      const amount = JSON.parse(body).amount_xmr;
+      if (amount === "0.2" || amount === "0.123456789123") {
         availabilityState = "recovered";
         status = 201;
-        result = { id: "fixture-invoice-created", address, subaddress_index: 1, amount_xmr: "0.2", warnings: [] };
-      } else if (JSON.parse(body).amount_xmr === "0.6") {
+        result = { id: "fixture-invoice-created", address, subaddress_index: 1, amount_xmr: amount, warnings: [] };
+      } else if (amount === "0.6") {
         status = 429;
         response.setHeader("X-Checkout-Error", "new_merchant_source");
         response.setHeader("Retry-After", "3600");
         result = { detail: "Fixture source limit" };
-      } else if (["0.3", "0.4", "0.5"].includes(JSON.parse(body).amount_xmr)) {
-        const amount = JSON.parse(body).amount_xmr;
+      } else if (["0.3", "0.4", "0.5"].includes(amount)) {
         status = amount === "0.3" ? 429 : 503;
         result = { detail: "Fixture allocation rejected", code: amount === "0.3" ? "pool_exhausted" : amount === "0.4" ? "allocation_contention" : "snapshot_failed", diagnostic_id: reference, ...(amount === "0.5" ? {} : { retry_after_seconds: 5 }) };
         availabilityState = amount === "0.3" ? "exhausted" : "snapshot_failed";

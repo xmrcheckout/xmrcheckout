@@ -512,8 +512,8 @@ function CreateInvoiceModal({
                           id="wizard_amount_xmr"
                           name="amount_xmr"
                           type="number"
-                          step="0.000001"
-                          min="0"
+                          step="0.000000000001"
+                          min="0.000000000001"
                           placeholder="0.10"
                           value={amount}
                           onChange={(event) => setAmount(event.target.value)}

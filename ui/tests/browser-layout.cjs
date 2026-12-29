@@ -13,7 +13,7 @@ async function fits(page) {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH, args:['--no-sandbox']});
   try {
     const context = await browser.newContext({reducedMotion:'reduce'});
-    await context.route('**/api/core/public/rates/*', route => route.fulfill({json:{rate:'200',quoted_at:'2026-10-31T12:00:00Z'}}));
+    await context.route('**/api/core/public/rates/*', route => route.fulfill({json:{rate:'200',quoted_at:new Date().toISOString()}}));
     await context.addCookies([{name:'xmrcheckout_api_key', value:'fixture-only-api-key', url:base}]);
     const page = await context.newPage();
     for (const width of [320,390,768,1024,1280,1420,1422,1440]) {

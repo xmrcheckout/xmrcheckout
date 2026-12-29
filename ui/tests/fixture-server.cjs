@@ -148,6 +148,8 @@ const server = http.createServer((request, response) => {
     } else if (path.startsWith("/api/core/payment-links") && ["POST", "PATCH"].includes(request.method)) {
       paymentLink = { ...paymentLink, ...JSON.parse(body) };
       result = paymentLink;
+    } else if (path === "/api/core/public/payment-links/customer-amount") {
+      result = { ...paymentLink, amount_xmr: null, customer_amount: true, supported_currencies: ["USD", "EUR"] };
     } else if (path === "/api/core/public/payment-links/fixture-token") {
       status = paymentLink.enabled ? 200 : 404;
       result = paymentLink.enabled ? paymentLink : { detail: "Unavailable" };
@@ -240,7 +242,7 @@ const server = http.createServer((request, response) => {
         last_reconcile_started_at: healthCompletedAt, last_reconcile_completed_at: healthCompletedAt, last_reconcile_error: null,
         last_reconcile_attempted_invoices: 4, last_reconcile_succeeded_invoices: 4, last_reconcile_failed_invoices: 0 };
     } else if (path.startsWith("/api/core/public/rates/")) {
-      result = { rate: "200", quoted_at: "2026-10-31T12:00:00Z", source: "fixture" };
+      result = { rate: "200", quoted_at: new Date().toISOString(), source: "fixture" };
     } else if (path === "/api/core/public/system/status") {
       result = { wallet_rpc: "ok", daemon: "ok", reconciler: "ok", daemon_height: 3788216, invoice_reconcile_interval_seconds: 30 };
     } else {

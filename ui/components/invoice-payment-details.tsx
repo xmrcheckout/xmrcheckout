@@ -70,17 +70,17 @@ export default function InvoicePaymentDetails({
   sampleNoteId,
 }: InvoicePaymentDetailsProps) {
   const { locale, t } = useI18n();
+  const canSendPayment = status === "pending" || status === "partially_paid";
   const {
     rate: usdRate,
     updatedAt: usdRateUpdatedAt,
     source: usdRateSource,
-  } = useXmrUsdRate(enableFiatEstimate && !quote && !sampleNoteId);
+  } = useXmrUsdRate(canSendPayment && enableFiatEstimate && !quote && !sampleNoteId);
   const isInvalid = status === "invalid";
   const isExpired = status === "expired";
   const hasPartial = hasPartialAmount(amountPaid, amountRemaining);
   const isPartiallyPaid = status === "partially_paid" && hasPartial;
   const isExpiredUnderpaid = isExpired && hasPartial;
-  const canSendPayment = status === "pending" || status === "partially_paid";
   const shouldPromptPayment =
     canSendPayment && !hasDetectedPayment && !isInvalid;
   // A partially paid invoice requests only the remaining amount.

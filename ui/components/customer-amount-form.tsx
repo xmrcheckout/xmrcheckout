@@ -32,10 +32,9 @@ export default function CustomerAmountForm({
   const [error, setError] = useState<AmountError | null>(initialError);
   const isXmr = currency === "XMR";
   const rateCurrency = isXmr ? XMR_REFERENCE_CURRENCY : currency;
-  const { rate } = useXmrFiatRate(rateCurrency);
-
   const trimmed = amount.trim();
   const value = AMOUNT_PATTERN.test(trimmed) ? Number.parseFloat(trimmed) : null;
+  const { rate } = useXmrFiatRate(value !== null && value > 0 ? rateCurrency : null);
   let estimate: string | null = null;
   if (rate && value !== null && value > 0) {
     estimate = isXmr

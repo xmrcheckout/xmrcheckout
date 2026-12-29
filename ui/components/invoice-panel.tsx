@@ -181,17 +181,22 @@ function CreateInvoiceModal({
   const browserOrigin = useBrowserOrigin();
   const createInvoiceOrigin =
     process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ?? browserOrigin;
+  const needsRate = mode !== "tour" && !state.invoiceId && Number(amount) > 0;
   const {
     rate: usdRate,
     updatedAt: usdRateUpdatedAt,
     source: usdRateSource,
-  } = useXmrUsdRate(mode !== "tour");
+  } = useXmrUsdRate(needsRate && amountMode === "xmr");
   const {
     rate: liveFiatRate,
     updatedAt: fiatRateUpdatedAt,
     status: liveFiatRateStatus,
     source: fiatRateSource,
-  } = useXmrFiatRate(mode !== "tour" && amountMode === "fiat" ? fiatCurrency : null);
+  } = useXmrFiatRate(
+    needsRate && amountMode === "fiat" && /^[A-Z]{3}$/.test(fiatCurrency.trim())
+      ? fiatCurrency
+      : null,
+  );
   const fiatRate = mode === "tour" ? demoRates[fiatCurrency] ?? null : liveFiatRate;
   const fiatRateStatus = mode === "tour" ? (fiatRate ? "ready" : "error") : liveFiatRateStatus;
 

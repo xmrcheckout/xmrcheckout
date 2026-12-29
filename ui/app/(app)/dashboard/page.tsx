@@ -1,3 +1,4 @@
+import InvoiceStatusAutoRefresh from "../../../components/invoice-status-auto-refresh";
 import type { Metadata } from "next";
 import { invoiceContext, invoiceSourceFilter, invoiceSourceLabel as sourceLabel } from "../../../lib/invoice-display";
 import { cookies } from "next/headers";
@@ -800,23 +801,25 @@ export default async function DashboardPage({
 
           {activeTab === "invoices" ? (
             <div className="grid min-w-0 grid-cols-1 gap-6">
-              <InvoicePanel
-                activeInvoices={allInvoices}
-                includeArchived={includeArchived}
-                searchQuery={invoiceSearchQuery}
-                statusFilter={invoiceStatusFilter}
-                sourceFilter={invoiceSource}
-                sort={invoiceSort}
-                order={invoiceOrder}
-                page={invoicePage}
-                pageSize={invoicePageSize}
-                total={invoicesData?.total ?? 0}
-                unavailable={invoicesUnavailable}
-                noInvoicesYet={noInvoicesYet}
-                defaultConfirmationTarget={
-                  profileData?.default_confirmation_target ?? 1
-                }
-              />
+              <InvoiceStatusAutoRefresh intervalMs={30000} retrievedAt={invoicesUnavailable ? undefined : new Date().toISOString()} error={invoicesUnavailable}>
+                <InvoicePanel
+                  activeInvoices={allInvoices}
+                  includeArchived={includeArchived}
+                  searchQuery={invoiceSearchQuery}
+                  statusFilter={invoiceStatusFilter}
+                  sourceFilter={invoiceSource}
+                  sort={invoiceSort}
+                  order={invoiceOrder}
+                  page={invoicePage}
+                  pageSize={invoicePageSize}
+                  total={invoicesData?.total ?? 0}
+                  unavailable={invoicesUnavailable}
+                  noInvoicesYet={noInvoicesYet}
+                  defaultConfirmationTarget={
+                    profileData?.default_confirmation_target ?? 1
+                  }
+                />
+              </InvoiceStatusAutoRefresh>
               <InvoiceAddressAvailability status={addressStatus} compact />
             </div>
           ) : null}

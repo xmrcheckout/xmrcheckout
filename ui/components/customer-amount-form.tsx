@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { formatFiatAmount, formatXmrAmount } from "../lib/formatting";
 import { useXmrFiatRate } from "../lib/use-xmr-fiat-rate";
@@ -22,17 +22,23 @@ export type AmountError = "amount" | "minimum";
 export default function CustomerAmountForm({
   link,
   initialError = null,
+  initialAmount = "",
+  initialCurrency = "XMR",
 }: {
   link: CustomerAmountLink;
   initialError?: AmountError | null;
+  initialAmount?: string;
+  initialCurrency?: string;
 }) {
   const { t, locale } = useI18n();
-  const [amount, setAmount] = useState("");
-  const [currency, setCurrency] = useState("XMR");
+  const [amount, setAmount] = useState(initialAmount);
+  const [currency, setCurrency] = useState(initialCurrency);
   const [error, setError] = useState<AmountError | null>(initialError);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { if (initialError) inputRef.current?.focus(); }, [initialError]);
   const isXmr = currency === "XMR";
   const rateCurrency = isXmr ? XMR_REFERENCE_CURRENCY : currency;
-  const trimmed = amount.trim();
+  const trimmed = amount.trim().replace(",", ".");
   const value = AMOUNT_PATTERN.test(trimmed) ? Number.parseFloat(trimmed) : null;
   const { rate } = useXmrFiatRate(value !== null && value > 0 ? rateCurrency : null);
   let estimate: string | null = null;
@@ -82,6 +88,7 @@ export default function CustomerAmountForm({
             <label htmlFor="customer-amount">{t("paymentLink.amount")}</label>
             <input
               id="customer-amount"
+              ref={inputRef}
               name="amount"
               type="text"
               inputMode="decimal"
@@ -91,7 +98,7 @@ export default function CustomerAmountForm({
               aria-describedby={`${error ? "customer-amount-error " : ""}customer-amount-help customer-amount-estimate`}
               className={inputClass}
               value={amount}
-              onChange={(event) => setAmount(event.target.value)}
+              onChange={(event) => { setAmount(event.target.value); setError(null); }}
             />
           </div>
           <div>
@@ -101,7 +108,7 @@ export default function CustomerAmountForm({
               name="currency"
               className={inputClass}
               value={currency}
-              onChange={(event) => setCurrency(event.target.value)}
+              onChange={(event) => { setCurrency(event.target.value); setError(null); }}
             >
               <option>XMR</option>
               {(link.supported_currencies ?? []).map((code) => (

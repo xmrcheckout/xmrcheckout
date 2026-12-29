@@ -11,7 +11,7 @@ import { Fragment, useEffect, useMemo, useState } from "react";
 import { useFormState } from "react-dom";
 import { useRouter } from "next/navigation";
 import { formatUsdAmount, formatXmrAmount } from "../lib/formatting";
-import { utcTimestamp } from "../lib/timestamps";
+import { timestampMs, utcTimestamp } from "../lib/timestamps";
 import type { MessageKey, T } from "../lib/i18n/types";
 import { useI18n } from "./i18n-provider";
 import { rich } from "../lib/i18n/rich";
@@ -33,6 +33,7 @@ import AccessibleDialog from "./accessible-dialog";
 import InvoiceTransactionsDialog from "./invoice-transactions-dialog";
 import StatusBadge, { type StatusTone } from "./status-badge";
 import StatusRefreshButton from "./status-refresh-button";
+import { InvoiceRefreshFeedback, useInvoiceRefresh } from "./invoice-status-auto-refresh";
 import { demoInvoiceHref } from "../lib/demo-links";
 import { demoRates } from "../lib/simulated-invoice";
 
@@ -207,12 +208,19 @@ function CreateInvoiceModal({
     router.refresh();
   }, [mode, router, state.invoiceId, state.creationAttemptId]);
 
-  const creationError = state.error ? (
+  const [dismissedValidation, setDismissedValidation] = useState<InvoiceState | null>(null);
+  const isValidationError = state.code === "unsupported_currency" ||
+    state.error === t("dashboard.actions.expiryPast") ||
+    state.error === t("dashboard.actions.expiryInvalid") ||
+    state.error === t("dashboard.actions.expiryDate") ||
+    state.error === t("dashboard.actions.invalidFiat") ||
+    state.error === t("dashboard.actions.invalidXmr");
+  const creationError = state.error && dismissedValidation !== state ? (
     <div role="alert" className="grid min-w-0 gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
       <p className="font-semibold">{state.code === "pool_exhausted" ? t("dashboard.invoices.poolExhausted") : state.code === "allocation_contention" ? t("dashboard.invoices.contention") : state.code === "snapshot_failed" ? t("dashboard.invoices.snapshotFailed") : state.error}</p>
       {state.retryAfterSeconds ? <p>{t("dashboard.invoices.retryIn", { count: state.retryAfterSeconds })}</p> : null}
       {state.diagnosticId ? <DiagnosticReference value={state.diagnosticId} /> : null}
-      {mode === "live" ? <Link className="font-semibold underline underline-offset-4" href="/dashboard?tab=health">{t("dashboard.invoices.viewHealth")}</Link> : null}
+      {mode === "live" && !isValidationError ? <Link className="font-semibold underline underline-offset-4" href="/dashboard?tab=health">{t("dashboard.invoices.viewHealth")}</Link> : null}
     </div>
   ) : null;
 
@@ -294,7 +302,7 @@ function CreateInvoiceModal({
       ? expiryDateObject.toISOString()
       : "";
   const expiryIsValid =
-    expiryMode !== "custom" || (!expiresTime && !expiresDate) || !!expiresDate;
+    expiryMode !== "custom" || !!expiryIso;
   const isFiatCurrencyValid =
     amountMode !== "fiat" || Boolean(fiatCurrency.trim()) && (mode !== "tour" || Boolean(fiatRate));
 
@@ -381,7 +389,16 @@ function CreateInvoiceModal({
         </div>
 
         <form
-          className="grid gap-6 px-5 pb-5 pt-5 sm:px-7 sm:pb-7 sm:pt-6"
+          className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 px-5 pb-5 pt-5 sm:px-7 sm:pb-7 sm:pt-6"
+          onChange={(event) => {
+            if (!isValidationError) return;
+            const field = (event.target as HTMLInputElement).name;
+            const currencyError = state.code === "unsupported_currency";
+            const expiryError = [t("dashboard.actions.expiryPast"), t("dashboard.actions.expiryInvalid"), t("dashboard.actions.expiryDate")].includes(state.error ?? "");
+            if (currencyError ? ["currency", "amount_mode"].includes(field) :
+              expiryError ? ["expires_date", "expires_time"].includes(field) || (event.target as HTMLElement).closest("#wizard_expiry_mode") :
+              ["amount_mode", "amount_fiat", "amount_xmr"].includes(field)) setDismissedValidation(state);
+          }}
           action={formAction}
           onSubmit={mode === "tour" ? event => { event.preventDefault(); if (!createDisabled && Number(amount) > 0) setDemoPreview(new Date().toISOString()); } : undefined}
         >
@@ -398,7 +415,7 @@ function CreateInvoiceModal({
               <button type="button" className={secondaryButton} onClick={onClose}>{t("dashboard.invoices.done")}</button>
             </div>
           ) : state.invoiceId ? (
-            <div className="grid gap-4">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
               {publicInvoiceUrl ? (
                 <div className="rounded-2xl border border-stroke bg-cream/70 p-5 shadow-soft">
                   <p className="text-xs font-semibold text-ink-soft">
@@ -420,7 +437,7 @@ function CreateInvoiceModal({
                   ) : null}
                   <p className="mt-2 text-sm font-semibold text-ink">
                     <Link
-                      className="underline underline-offset-4"
+                      className="[overflow-wrap:anywhere] underline underline-offset-4"
                       href={publicInvoiceUrl}
                       target="_blank"
                       rel="noreferrer"
@@ -909,7 +926,7 @@ function CreateInvoiceModal({
                       {t("dashboard.invoices.summaryExpiry")}{" "}
                       <strong>
                         {expiryMode === "custom"
-                          ? expiryValue || t("dashboard.invoices.customDateNotSet")
+                          ? expiryIso ? utcTimestamp(expiryIso, t) : t("dashboard.invoices.customDateNotSet")
                           : t("dashboard.invoices.defaultExpiry")}
                       </strong>
                     </p>
@@ -951,7 +968,7 @@ function CreateInvoiceModal({
 export default function InvoicePanel({
   mode = "live",
   basePath = "/dashboard",
-  activeInvoices,
+  activeInvoices: fetchedInvoices,
   includeArchived,
   searchQuery,
   statusFilter,
@@ -961,13 +978,35 @@ export default function InvoicePanel({
   defaultConfirmationTarget,
   page = 1,
   pageSize = 25,
-  total = activeInvoices.length,
+  total: fetchedTotal = fetchedInvoices.length,
   unavailable = false,
   noInvoicesYet = false,
 }: InvoicePanelProps) {
   const { locale, t } = useI18n();
   const formatTimestamp = (value: string | null) => formatTimestampFor(value, t);
   const router = useRouter();
+  const queryKey = JSON.stringify([includeArchived, searchQuery, statusFilter, sourceFilter, sort, order, page, pageSize]);
+  const [lastInvoices, setLastInvoices] = useState({ queryKey, invoices: fetchedInvoices, total: fetchedTotal });
+  if (!unavailable && (lastInvoices.queryKey !== queryKey || lastInvoices.invoices !== fetchedInvoices || lastInvoices.total !== fetchedTotal)) {
+    setLastInvoices({ queryKey, invoices: fetchedInvoices, total: fetchedTotal });
+  }
+  const retained = unavailable && lastInvoices.queryKey === queryKey ? lastInvoices : null;
+  const activeInvoices = retained?.invoices ?? fetchedInvoices;
+  const total = retained?.total ?? fetchedTotal;
+  const refreshState = useInvoiceRefresh();
+  const refresh = refreshState?.refresh;
+  useEffect(() => {
+    if (mode !== "live" || !refresh) return;
+    const now = Date.now();
+    const nextExpiry = activeInvoices.reduce<number | null>((next, invoice) => {
+      const expiry = timestampMs(invoice.expires_at);
+      if (!["pending", "partially_paid"].includes(invoice.status) || expiry === null || expiry <= now) return next;
+      return next === null || expiry < next ? expiry : next;
+    }, null);
+    if (nextExpiry === null) return;
+    const timer = window.setTimeout(refresh, Math.min(nextExpiry - now, 2147483647));
+    return () => window.clearTimeout(timer);
+  }, [mode, activeInvoices, refresh]);
   const normalizedBasePath = basePath.replace(/\/+$/, "") || "/";
   const [archiveState, archiveAction] = useFormState(
     mode === "tour" ? archiveInvoiceTourAction : archiveInvoiceAction,
@@ -1113,7 +1152,7 @@ export default function InvoicePanel({
       params.set("q", nextQuery);
     }
     const nextStatus = next.status ?? statusFilter;
-    if (nextStatus && nextStatus !== "all") {
+    if (nextStatus) {
       params.set("status", nextStatus);
     }
     const nextSource = next.source ?? sourceFilter;
@@ -1136,7 +1175,7 @@ export default function InvoicePanel({
   };
   const archivedToggleHref = buildInvoicesHref({
     includeArchived: !includeArchived,
-    status: includeArchived ? "active" : "all",
+    status: statusFilter,
   });
 
   const csvExportHref = (() => {
@@ -1285,6 +1324,10 @@ export default function InvoicePanel({
           </button>
         </div>
       </header>
+      {mode === "live" ? <div className="flex flex-wrap items-center justify-between gap-2">
+        <InvoiceRefreshFeedback className="text-xs text-ink-soft" />
+        <StatusRefreshButton />
+      </div> : null}
       <div className="grid min-w-0 grid-cols-1 gap-4">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <form

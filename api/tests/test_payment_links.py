@@ -535,7 +535,7 @@ class PaymentLinkIntegrationTests(unittest.TestCase):
             self.assertIn("minimum of 0.01 XMR", below.json()["detail"])
             below_form = requests.post(url + "/invoices", data={"amount": "0.5", "currency": "EUR"}, allow_redirects=False)
             self.assertEqual(below_form.status_code, 303, below_form.text)
-            self.assertTrue(below_form.headers["location"].endswith("?error=minimum"), below_form.headers)
+            self.assertTrue(below_form.headers["location"].endswith("?error=minimum&currency=EUR&amount=0.5"), below_form.headers)
         with SessionLocal() as db:
             invoices = db.query(Invoice).filter(Invoice.user_id == self.user_id).order_by(Invoice.created_at).all()
             self.assertEqual([invoice.amount_xmr for invoice in invoices], [Decimal("0.05"), Decimal("0.05")])
@@ -555,7 +555,7 @@ class PaymentLinkIntegrationTests(unittest.TestCase):
             if "data" in kwargs and not oversized and "text/plain" not in kwargs.get("headers", {}).get("Content-Type", ""):
                 # Browser forms go back to the link's page with the error shown by the field.
                 self.assertEqual(response.status_code, 303, kwargs)
-                self.assertTrue(response.headers["location"].endswith("/pay/" + url.rsplit("/", 1)[1] + "?error=amount"), response.headers)
+                self.assertTrue(response.headers["location"].startswith(url + "?error=amount"), response.headers)
             else:
                 self.assertEqual(response.status_code, 400, kwargs)
         self.assertEqual(requests.post(url + "/invoices?amount=1&currency=XMR").status_code, 400)
@@ -564,6 +564,18 @@ class PaymentLinkIntegrationTests(unittest.TestCase):
 
 
 class PaymentLinkValidationTests(unittest.TestCase):
+    def test_customer_form_decimal_separator(self):
+        from decimal import Decimal
+        from fastapi import HTTPException
+        from types import SimpleNamespace
+        request = SimpleNamespace(headers={"content-type": "application/x-www-form-urlencoded"})
+        for value in (b"0.01", b"0%2C01"):
+            self.assertEqual(payment_links.parse_customer_amount(
+                request, b"amount=" + value + b"&currency=EUR"), (Decimal("0.01"), "EUR"))
+        for value in (b"1%2C234.56", b"1%2C234", b"0%2C0000000000001"):
+            with self.assertRaises(HTTPException):
+                payment_links.parse_customer_amount(request, b"amount=" + value + b"&currency=EUR")
+
     def test_invalid_templates(self):
         from pydantic import ValidationError
         for payload in ({"title": " ", "amount_xmr": "1"}, {"title": "T", "amount_xmr": "0.0000000000001"}, {"title": "T", "amount_fiat": "20.001", "currency": "EUR"}, {"title": "T", "amount_xmr": "1", "checkout_continue_url": "javascript:alert(1)"}, {"title": "T", "amount_xmr": "1", "metadata": {"wallet": "override"}}):

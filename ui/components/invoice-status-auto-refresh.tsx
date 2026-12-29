@@ -63,8 +63,13 @@ export default function InvoiceStatusAutoRefresh({
 
   useEffect(() => {
     if (checksStopped(status)) return;
-    const interval = setInterval(refresh, intervalMs);
-    return () => clearInterval(interval);
+    const visibleRefresh = () => { if (document.visibilityState === "visible") refresh(); };
+    const interval = setInterval(visibleRefresh, intervalMs);
+    document.addEventListener("visibilitychange", visibleRefresh);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener("visibilitychange", visibleRefresh);
+    };
   }, [intervalMs, refresh, status]);
 
   return (

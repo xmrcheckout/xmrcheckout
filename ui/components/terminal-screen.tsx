@@ -488,8 +488,8 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
           {(waiting || confirmed) && <p className={`grid size-28 max-w-full place-items-center rounded-full text-6xl ${waiting ? "bg-amber-100 text-amber-800" : "bg-emerald-600 text-white"}`} aria-hidden="true">{waiting ? "…" : "✓"}</p>}
           <h1 ref={heading} tabIndex={-1} className={`font-sans font-semibold ${payable ? "text-lg" : "text-3xl"}`}>{stateHeading}</h1>
           {payable && <p className="text-sm text-ink-soft">{terminal?.name} | {t("pay.scan")}</p>}
-          {!expired && !invalid && <p className={`break-all font-sans font-semibold ${waiting || confirmed ? "text-xl" : "text-4xl"}`}>
-            {formatXmrAmount(due ?? sale.amount_xmr)} XMR{(waiting || confirmed) && fiat ? ` (${fiat})` : ""}
+          {!expired && !invalid && <p className={`font-mono font-semibold ${waiting || confirmed ? "text-xl" : "text-[clamp(0.875rem,5vw,2.25rem)]"}`}>
+            <span className="whitespace-nowrap">{formatXmrAmount(due ?? sale.amount_xmr)}</span> XMR{(waiting || confirmed) && fiat ? ` (${fiat})` : ""}
           </p>}
           {statusNotice}
           {lastCheck}
@@ -534,7 +534,7 @@ export default function TerminalScreen({ demo = false }: { demo?: boolean }) {
           </div> : !terminal ? <p role="status">{t("refresh.refreshingStatus")}</p> : null}
           {terminal?.low_addresses && <p role="status" className="rounded-xl bg-amber-100 p-3 text-sm text-amber-900">{t("terminal.lowAddresses", { count: terminal.available_addresses })}</p>}
           <div className={`grid min-w-0 gap-3 rounded-xl ${focus}`} role="group" tabIndex={0} aria-label={t("pay.invoiceAmount")} onKeyDown={handleKeypad}>
-            <output className="block rounded-2xl bg-white p-4 text-right font-sans text-5xl font-semibold [overflow-wrap:anywhere]">{amount || "0"}<span className="ml-2 text-xl text-ink-soft">{currency}</span></output>
+            <output className="block rounded-2xl bg-white p-4 text-right font-mono text-[clamp(0.875rem,5vw,3rem)] font-semibold"><span className="whitespace-nowrap">{amount || "0"}</span><span className="ml-2 text-xl text-ink-soft">{currency}</span></output>
             <div className="grid grid-cols-3 gap-3">
               {KEYS.map(value => <button key={value} type="button" disabled={busy || checking} onClick={() => press(value)} aria-label={value === "⌫" ? t("terminal.delete") : value} className="min-h-16 rounded-2xl border border-stroke bg-white text-2xl font-semibold active:bg-stroke disabled:opacity-60">{value}</button>)}
             </div>

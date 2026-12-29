@@ -39,10 +39,10 @@ export async function savePaymentLink(_state: PaymentLinkState, form: FormData):
       const data = await response.json().catch(() => null);
       if (Array.isArray(data?.detail)) for (const issue of data.detail) {
         const field = Array.isArray(issue.loc) ? issue.loc.findLast((part: string) => Object.hasOwn(fields, part)) : null;
-        if (field && !fieldErrors[fields[field]]) fieldErrors[fields[field]] = typeof issue.msg === "string" ? issue.msg.replace(/^Value error, /, "") : t("dashboard.paymentLinkActions.checkField");
+        if (field && !fieldErrors[fields[field]]) fieldErrors[fields[field]] = field === "checkout_continue_url" && typeof issue.msg === "string" && issue.msg.includes("must use https") ? t("dashboard.actions.continueHttps") : t("dashboard.paymentLinkActions.checkField");
       }
-      const general = Array.isArray(data?.detail) && Object.keys(fieldErrors).length === 0 && typeof data.detail[0]?.msg === "string" ? data.detail[0].msg.replace(/^Value error, /, "") : null;
-      return { error: typeof data?.detail === "string" ? data.detail : general ?? t("dashboard.paymentLinkActions.checkFields"), success: "", fieldErrors };
+
+      return { error: t("dashboard.paymentLinkActions.checkFields"), success: "", fieldErrors };
     }
     revalidatePath("/dashboard");
     if (!id || disabling || enabling) return { error: "", success: disabling ? t("dashboard.paymentLinkActions.disabled") : enabling ? t("dashboard.paymentLinkActions.enabled") : t("dashboard.paymentLinkActions.created"), fieldErrors, disabled: disabling, enabled: enabling };

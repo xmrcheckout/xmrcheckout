@@ -7,6 +7,31 @@ import { useInvoiceRefresh } from "./invoice-status-auto-refresh";
 import { useI18n } from "./i18n-provider";
 import Timestamp from "./timestamp";
 
+// Use elapsed browser time from the server's status timestamp rather than the
+// device's wall clock. A server-rendered past deadline is already unavailable.
+export function useExpiryDeadline(expiresAt?: string | null, retrievedAt?: string, sample = false) {
+  const expires = timestampMs(expiresAt);
+  const retrieved = timestampMs(retrievedAt);
+  const [clock, setClock] = useState<{ retrieved: number | null; now: number } | null>(null);
+  useEffect(() => {
+    if (expires === null) return;
+    const origin = performance.now();
+    const start = retrieved ?? Date.now();
+    const update = () => setClock({ retrieved, now: start + performance.now() - origin });
+    const initial = window.setTimeout(update, 0);
+    const timer = window.setInterval(update, 250);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      window.clearTimeout(initial);
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", update);
+    };
+  }, [expires, retrieved]);
+  const now = clock?.retrieved === retrieved ? clock?.now ?? null : null;
+  const past = !sample && expires !== null && (now ?? retrieved ?? 0) >= expires;
+  return { now, expires, past };
+}
+
 export default function InvoiceExpiry({ expiresAt, retrievedAt, sample = false }: {
   expiresAt: string | null;
   retrievedAt?: string;
@@ -14,21 +39,10 @@ export default function InvoiceExpiry({ expiresAt, retrievedAt, sample = false }
   sample?: boolean;
 }) {
   const { t } = useI18n();
-  const [now, setNow] = useState<number | null>(null);
+  const { now, expires, past } = useExpiryDeadline(expiresAt, retrievedAt, sample);
   const checkedExpiry = useRef<string | null>(null);
   const refreshState = useInvoiceRefresh();
   const refresh = refreshState?.refresh;
-  const expires = timestampMs(expiresAt);
-  const retrieved = timestampMs(retrievedAt);
-  const past = !sample && expires !== null && (now ?? retrieved ?? 0) >= expires;
-
-  useEffect(() => {
-    if (expires === null) return;
-    const update = () => setNow(Date.now());
-    const initial = window.setTimeout(update, 0);
-    const timer = window.setInterval(update, 1000);
-    return () => { window.clearTimeout(initial); window.clearInterval(timer); };
-  }, [expires]);
 
   useEffect(() => {
     if (now === null || !past || !refresh || checkedExpiry.current === expiresAt) return;

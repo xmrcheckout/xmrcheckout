@@ -8,7 +8,7 @@ import re
 import secrets
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
-from urllib.parse import parse_qs, quote
+from urllib.parse import parse_qs, quote, urlencode
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -314,6 +314,8 @@ def parse_customer_amount(request: Request, body: bytes):
     if set(fields) != {"amount", "currency"}:
         raise invalid
     amount_text, currency = fields["amount"].strip(), fields["currency"].strip().upper()
+    if content_type == "application/x-www-form-urlencoded":
+        amount_text = amount_text.replace(",", ".")
     if currency != "XMR" and currency not in SUPPORTED_CURRENCIES:
         raise invalid
     if not AMOUNT_PATTERN.fullmatch(amount_text):
@@ -337,7 +339,20 @@ def create_purchase(token: str, request: Request, db: Session, body: bytes = b""
     # A browser form gets its amount errors back on the link's page, next to the field.
     is_form = request.headers.get("content-type", "").split(";")[0].strip().lower() == "application/x-www-form-urlencoded"
     def amount_rejected(code):
-        url = f"{public_origin(request)}/pay/{quote(token, safe='')}?error={code}"
+        params = {"error": code}
+        # Only bounded numeric input and supported currency codes are reflected.
+        try:
+            fields = parse_qs(body.decode("utf-8"), strict_parsing=True, max_num_fields=2)
+            if set(fields) == {"amount", "currency"} and all(len(v) == 1 for v in fields.values()):
+                raw = fields["amount"][0].strip()
+                currency = fields["currency"][0].strip().upper()
+                if currency in {"XMR", *SUPPORTED_CURRENCIES}:
+                    params["currency"] = currency
+                    if re.fullmatch(r"[0-9]{1,7}(?:[.,][0-9]{1,12})?", raw):
+                        params["amount"] = raw
+        except (UnicodeDecodeError, ValueError):
+            pass
+        url = f"{public_origin(request)}/pay/{quote(token, safe='')}?{urlencode(params)}"
         return RedirectResponse(url, status_code=303, headers={"Cache-Control": "no-store"})
 
     def success(invoice, replay=False):

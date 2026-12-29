@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo } from "react";
 
-import InvoiceExpiry from "./invoice-expiry";
+import InvoiceExpiry, { useExpiryDeadline } from "./invoice-expiry";
 import { InvoiceRefreshFeedback } from "./invoice-status-auto-refresh";
 import CopyIconButton from "./copy-icon-button";
 import StatusBadge, { type StatusTone } from "./status-badge";
@@ -181,7 +181,10 @@ export default function BtcpayClassicCheckout({
     };
   }, [redirectAutomatically, redirectUrl, status]);
 
-  const canSendPayment = status === "pending" || status === "partially_paid";
+  const awaitingPayment = status === "pending" || status === "partially_paid";
+  const { past } = useExpiryDeadline(expiresAt, expiryRetrievedAt);
+  const deadlinePassed = awaitingPayment && past;
+  const canSendPayment = awaitingPayment && !deadlinePassed;
   const resolvedQrLogoMode = qrLogoMode ?? "monero";
   const resolvedLogoSrc =
     resolvedQrLogoMode === "custom"
@@ -290,7 +293,7 @@ export default function BtcpayClassicCheckout({
           <StatusBadge label={statusLabel} tone={statusTone} />
         </div>
         <p className="mt-2 text-sm text-cream/70">
-          {status === "payment_detected" ? t("pay.headingDetected", { confirmations, target: confirmationTarget }) : statusMessage(status, confirmationTarget, hasPartial, t)}
+          {deadlinePassed ? t("expiry.passedChecking") : status === "payment_detected" ? t("pay.headingDetected", { confirmations, target: confirmationTarget }) : statusMessage(status, confirmationTarget, hasPartial, t)}
         </p>
         {isPartiallyPaid ? (
           <p className="mt-3 text-xs font-semibold text-cream/70">
@@ -298,8 +301,8 @@ export default function BtcpayClassicCheckout({
           </p>
         ) : null}
         <div className="mt-3 flex flex-wrap items-start justify-center gap-3">
-          <p className="min-w-0 break-words font-mono text-[clamp(1.8rem,1.55rem+1vw,2.3rem)] font-semibold leading-tight">
-            {formattedRequestedAmount} XMR
+          <p className="min-w-0 font-mono text-[clamp(0.875rem,5vw,2.3rem)] font-semibold leading-tight">
+            <span className="whitespace-nowrap">{formattedRequestedAmount}</span> XMR
           </p>
           {canSendPayment ? (
             <CopyIconButton
@@ -314,7 +317,7 @@ export default function BtcpayClassicCheckout({
             {t("pay.received", { paid: formattedPaidAmount, total: formattedAmount })}
           </p>
         ) : null}
-        {canSendPayment ? <InvoiceExpiry expiresAt={expiresAt ?? null} retrievedAt={expiryRetrievedAt} /> : null}
+        {awaitingPayment ? <InvoiceExpiry expiresAt={expiresAt ?? null} retrievedAt={expiryRetrievedAt} /> : null}
       </header>
       <InvoiceRefreshFeedback className="border-b border-stroke px-6 py-3 text-xs text-ink-soft" />
 
@@ -354,7 +357,7 @@ export default function BtcpayClassicCheckout({
               </div>
             ) : null}
           </div>
-        ) : status !== "expired" && status !== "invalid" ? (
+        ) : !deadlinePassed && status !== "expired" && status !== "invalid" ? (
           <p className="rounded-xl border border-stroke bg-cream/70 px-4 py-3 text-sm font-semibold text-ink-soft">
             {canSendPayment
               ? t("pay.qrFailed")
@@ -384,7 +387,7 @@ export default function BtcpayClassicCheckout({
           </p>
         ) : (
           <p className="border-l-2 border-stroke pl-3 text-sm leading-relaxed text-ink-soft">
-            {status === "payment_detected" ? t("classic.noFurtherPayment") : t("pay.headingInvalid")}
+            {deadlinePassed ? t("expiry.passedChecking") : status === "payment_detected" ? t("classic.noFurtherPayment") : t("pay.headingInvalid")}
           </p>
         )}
         {(status === "expired" || status === "invalid") && redirectUrl ? (

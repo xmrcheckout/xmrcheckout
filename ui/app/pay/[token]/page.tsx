@@ -14,10 +14,10 @@ export default async function PaymentLinkPage({
   searchParams,
 }: {
   params: Promise<{ token: string }>;
-  searchParams: Promise<{ error?: string | string[] }>;
+  searchParams: Promise<{ error?: string | string[]; amount?: string; currency?: string }>;
 }) {
   const { token } = await params;
-  const { error } = await searchParams;
+  const { error, amount, currency } = await searchParams;
   // Set by the API when it sends a rejected amount back to this page.
   const amountError: AmountError | null = error === "amount" || error === "minimum" ? error : null;
   const { t, locale } = await getI18n();
@@ -28,7 +28,7 @@ export default async function PaymentLinkPage({
   return <main id="main-content" tabIndex={-1} className="mx-auto grid w-full max-w-2xl gap-5 px-6 py-16">
     <h1 className="font-sans break-words text-3xl font-semibold">{link.title}</h1>
     <p className="whitespace-pre-wrap break-words">{link.description}</p>
-    {link.customer_amount ? <CustomerAmountForm link={link} initialError={amountError} /> : <>
+    {link.customer_amount ? <CustomerAmountForm link={link} initialError={amountError} initialAmount={amountError && typeof amount === "string" && /^[0-9]{1,7}(?:[.,][0-9]{1,12})?$/.test(amount) ? amount : ""} initialCurrency={amountError && typeof currency === "string" && (currency === "XMR" || link.supported_currencies?.includes(currency)) ? currency : "XMR"} /> : <>
     <p className="text-xl">{link.amount_xmr ? `${formatXmrAmount(link.amount_xmr)} XMR` : t("pay.merchantPrice", { price: formatFiatAmount(link.amount_fiat, link.currency, locale) })}</p>
     {link.amount_fiat ? <p>{t("paymentLink.fiatNote")}</p> : null}
     <p>{t("paymentLink.directToWallet", { target: link.confirmation_target })}</p>

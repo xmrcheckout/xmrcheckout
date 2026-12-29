@@ -40,6 +40,8 @@ const count = async () => (await (await fetch(fixture + '/__fixture')).json()).m
       await dialog.locator('button[type=submit]').click();
       await dialog.getByRole('status').filter({ hasText: 'Invoice created' }).waitFor();
       await dialog.getByText('0.123456789123 XMR', { exact: true }).waitFor();
+      assert.ok(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth), 'success dialog fits viewport');
+      await dialog.getByRole('button', { name: 'Done', exact: true }).click();
       console.log('Invoice amount precision passed:', width);
     }
     for (const width of [390, 1440]) {

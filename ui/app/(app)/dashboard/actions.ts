@@ -359,11 +359,11 @@ export async function createInvoiceAction(
     } else if (newAccountLimit) {
       message = newAccountLimit;
     } else if (typeof detail?.detail === "string" && (response.status < 500 || detail.code)) {
-      message = detail.detail;
+      message = detail.detail === "Unsupported fiat currency at this time" ? t("dashboard.actions.unsupportedCurrency") : detail.detail;
     }
     revalidatePath("/dashboard");
     return {
-      code: typeof detail?.code === "string" ? detail.code : null,
+      code: detail?.detail === "Unsupported fiat currency at this time" ? "unsupported_currency" : typeof detail?.code === "string" ? detail.code : null,
       diagnosticId: typeof detail?.diagnostic_id === "string" ? detail.diagnostic_id : null,
       retryAfterSeconds: typeof detail?.retry_after_seconds === "number" ? detail.retry_after_seconds : Number(response.headers.get("Retry-After")) || null,
       creationAttemptId: crypto.randomUUID(),

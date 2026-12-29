@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useMemo } from "react";
 
-import InvoiceExpiry from "./invoice-expiry";
+import InvoiceExpiry, { useExpiryDeadline } from "./invoice-expiry";
 import { InvoiceRefreshFeedback } from "./invoice-status-auto-refresh";
 import Timestamp from "./timestamp";
 import CopyIconButton from "./copy-icon-button";
@@ -70,7 +70,10 @@ export default function InvoicePaymentDetails({
   sampleNoteId,
 }: InvoicePaymentDetailsProps) {
   const { locale, t } = useI18n();
-  const canSendPayment = status === "pending" || status === "partially_paid";
+  const awaitingPayment = status === "pending" || status === "partially_paid";
+  const { past } = useExpiryDeadline(expiresAt, expiryRetrievedAt, Boolean(sampleNoteId));
+  const deadlinePassed = awaitingPayment && past;
+  const canSendPayment = awaitingPayment && !deadlinePassed;
   const {
     rate: usdRate,
     updatedAt: usdRateUpdatedAt,
@@ -131,7 +134,7 @@ export default function InvoicePaymentDetails({
       ? t("pay.sourceCoingecko")
       : t("pay.sourceExternal");
   const statusLabel = invoiceStatusLabel(status, amountPaid, amountRemaining, t);
-  const heading = isInvalid
+  const heading = deadlinePassed ? t("expiry.passedChecking") : isInvalid
     ? t("pay.headingInvalid")
     : isExpiredUnderpaid
       ? t("pay.headingExpiredUnderpaid")
@@ -182,13 +185,13 @@ export default function InvoicePaymentDetails({
 
       <div className={sampleNoteId ? "sample-payment-columns grid" : "grid lg:grid-cols-[minmax(0,1fr)_300px]"}>
         <div className={`min-w-0 px-5 py-6 sm:px-7 ${sampleNoteId ? "border-stroke" : "lg:border-r lg:border-stroke"}`}>
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-ink-soft">
                 {isPartiallyPaid ? t("pay.remainingAmount") : canSendPayment ? t("pay.exactAmount") : t("pay.invoiceAmount")}
               </p>
-              <p className="mt-2 break-words font-mono text-[clamp(1.8rem,1.55rem+1vw,2.5rem)] font-semibold leading-tight text-ink">
-                {formattedAmount} XMR
+              <p className="mt-2 font-mono text-[clamp(0.875rem,5vw,2.5rem)] font-semibold leading-tight text-ink">
+                <span className="whitespace-nowrap">{formattedAmount}</span> XMR
               </p>
             </div>
             {showCopyActions ? (
@@ -200,7 +203,7 @@ export default function InvoicePaymentDetails({
             ) : null}
           </div>
 
-          {canSendPayment ? <InvoiceExpiry expiresAt={expiresAt ?? null} retrievedAt={expiryRetrievedAt} sample={Boolean(sampleNoteId)} /> : null}
+          {awaitingPayment ? <InvoiceExpiry expiresAt={expiresAt ?? null} retrievedAt={expiryRetrievedAt} sample={Boolean(sampleNoteId)} /> : null}
 
           {canSendPayment && sampleNoteId ? (
             <button
@@ -266,7 +269,7 @@ export default function InvoicePaymentDetails({
             </div>
           ) : null}
 
-          {!isInvalid && !isExpired ? (
+          {!isInvalid && !isExpired && !deadlinePassed ? (
             <div className="mt-6 border-t border-stroke pt-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-xs font-semibold text-ink-soft">
@@ -334,7 +337,7 @@ export default function InvoicePaymentDetails({
               </div>
 
             </>
-          ) : !isExpired && !isInvalid ? (
+          ) : !isExpired && !isInvalid && !deadlinePassed ? (
             <p className="mt-4 border-l-2 border-stroke pl-3 text-sm leading-relaxed text-ink-soft">
               {isExpired
                 ? t("pay.noLongerValid")

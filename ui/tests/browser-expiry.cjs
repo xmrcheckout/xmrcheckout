@@ -78,7 +78,9 @@ async function noOverflow(page, label) {
     await page.waitForFunction(() => /remaining/.test(document.querySelector('[data-invoice-expiry]').textContent), null, { timeout: 10000 });
     const initial = await page.locator('[data-invoice-expiry]').innerText();
     await page.waitForFunction(text => document.querySelector('[data-invoice-expiry]').innerText !== text, initial, { timeout: 10000 });
-    await page.getByText('Expiry time has passed. Status is being checked.', { exact: true }).waitFor();
+    await page.locator('[data-invoice-expiry]').getByText('Expiry time has passed. Status is being checked.', { exact: true }).waitFor();
+    assert.equal(await page.locator('a[href^="monero:"]').count(), 0);
+    assert.equal(await page.getByAltText('Payment request QR').count(), 0);
     assert.ok(await page.getByText('Awaiting payment', { exact: true }).count());
     await fixture({ invoiceStatus: 'expired', invoiceExpiry: '2020-01-01T00:00:00Z' });
     await page.reload({ waitUntil: 'domcontentloaded' });

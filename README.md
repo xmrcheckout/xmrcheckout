@@ -568,15 +568,25 @@ api/.venv/bin/gunicorn app.main:app -k uvicorn.workers.UvicornWorker -b 127.0.0.
 
 ### 5. Run the reconciler worker
 
-Run this as a separate long-running process (same environment variables as the API):
+Open a separate terminal at the repository root. Load the same environment
+variables as the API, then start the worker from `api/` so Python can find
+the `app` package:
 
 ```
 set -a
 source .env
 set +a
 
-api/.venv/bin/python -m app.reconciler
+cd api
+.venv/bin/python -m app.reconciler
 ```
+
+If you use a process manager, set the worker's working directory to `api/`
+and load the `.env` file from the repository root.
+
+Once the UI is running and the first cycle has finished, refresh **System health**.
+Check that **Reconciler** shows **Operational** and **Last successful check**
+shows a recent time.
 
 ### 6. Build and run the UI
 

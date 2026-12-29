@@ -105,6 +105,48 @@ async function fits(page, label) {
       assert.equal(await card.getByRole('button', { name: en.webhooks.history.redeliver, exact: true }).count(), index < 2 ? 0 : 1);
     }
     console.log('PASS queued, successful, HTTP-failure and no-response classifications agree in overview and history');
+
+    const target = deliveries[2].id;
+    const retryForm = page.locator('form').filter({ has: page.locator(`input[name="delivery_id"][value="${target}"]`) });
+    const retry = retryForm.getByRole('button', { name: en.webhooks.history.redeliver, exact: true });
+    const actions = en.dashboard.actions;
+    const recorded = count => page.getByText(en.webhooks.history.recordedCount.replace('{count}', count), { exact: true });
+    const failed = actions.redeliveryHttpError.replace('{status}', '503');
+    for (const [redeliveryStatus, message, count, width] of [
+      [503, failed, 5, 1440],
+      [503, failed, 6, 768],
+      [null, actions.redeliveryNoResponse, 7, 390],
+      [204, actions.redeliverySucceeded.replace('{status}', '204'), 8, 320],
+    ]) {
+      await page.setViewportSize({ width, height: 900 });
+      await fixture({ redeliveryStatus });
+      await retry.click();
+      await recorded(count).waitFor();
+      const notice = page.getByText(message, { exact: true });
+      await notice.waitFor();
+      assert.equal(await notice.getAttribute('role'), redeliveryStatus === 204 ? 'status' : 'alert');
+      await fits(page, `redelivery result fits at ${width}px`);
+    }
+    assert.equal(await page.getByText(actions.redeliveryNoResponse, { exact: true }).count(), 0, 'success clears the previous failure');
+    const redeliveryRequest = { path: `/api/core/webhooks/deliveries/${target}/redeliver`, method: 'POST' };
+    for (const [failure, message] of [
+      [{ status: 200 }, actions.changeNotConfirmed],
+      [{ status: 409, delay: 500 }, 'Fixture rejected request'],
+      [{ status: 200, malformed: true }, actions.changeNotConfirmed],
+    ]) {
+      await fixture({ dashboardFailure: { ...redeliveryRequest, ...failure } });
+      await retry.click();
+      if (failure.delay) {
+        const pending = retryForm.getByRole('button', { name: en.webhooks.history.redelivering });
+        await pending.waitFor();
+        assert.ok(await pending.isDisabled());
+      }
+      await page.getByRole('alert').filter({ hasText: message }).waitFor();
+      await retry.waitFor();
+      assert.ok(await recorded(8).isVisible(), 'no recorded attempt for rejected or malformed fixture replies');
+    }
+    await fixture({ dashboardFailure: null, webhookDeliveries: deliveries });
+    console.log('PASS manual redelivery results, repeated failures, refreshed history and unconfirmed requests');
     await context.close();
 
     const german = await contextFor(browser, { locale: 'de-DE', viewport: { width: 390, height: 1000 } }, 'de');
@@ -117,6 +159,11 @@ async function fits(page, label) {
     assert.equal(await card.getByText('payment_detected', { exact: true }).count(), 0, 'history hides raw invoice-status enum');
     assert.equal(await card.getByText('0.100000000000', { exact: true }).count(), 0, 'history trims display padding');
     await fits(localized, 'localized webhook details fit at 390px');
+    await fixture({ redeliveryStatus: 503 });
+    await localized.addStyleTag({ content: 'html { font-size: 125% }' });
+    await deliveryCard(localized, deliveries[2]).getByRole('button', { name: de.webhooks.history.redeliver }).click();
+    await localized.getByText(de.dashboard.actions.redeliveryHttpError.replace('{status}', '503'), { exact: true }).waitFor();
+    await fits(localized, 'localized redelivery failure fits with enlarged text');
     console.log('PASS localized history status and exact XMR amount with unit');
     await german.close();
 
@@ -150,7 +197,7 @@ async function fits(page, label) {
     await fixture({ healthNeverStarted: false });
     console.log('PASS health before the first check');
   } finally {
-    await fixture({ profileStyle: null, webhookDeliveries: [], healthCompletedAt: null, healthNeverStarted: false });
+    await fixture({ profileStyle: null, webhookDeliveries: [], redeliveryStatus: 204, dashboardFailure: null, healthCompletedAt: null, healthNeverStarted: false });
     await browser.close();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

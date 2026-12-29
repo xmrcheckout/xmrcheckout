@@ -568,7 +568,9 @@
       "archived": "Rechnung archiviert.",
       "deliveryIdMissing": "Zustellungs-ID fehlt.",
       "redeliverFailed": "Webhook konnte nicht erneut zugestellt werden.",
-      "redeliveryQueued": "Erneute Zustellung eingereiht.",
+      "redeliverySucceeded": "Erneute Zustellung erfolgreich (HTTP {status}).",
+      "redeliveryHttpError": "Erneute Zustellung fehlgeschlagen (HTTP {status}).",
+      "redeliveryNoResponse": "Erneute Zustellung fehlgeschlagen. Keine Antwort erhalten.",
       "authExpired": "Ihre Anmeldung ist abgelaufen. Laden Sie die Seite neu, um sich erneut anzumelden.",
       "changeNotConfirmed": "Diese Änderung konnte nicht bestätigt werden. Prüfen Sie vor einem erneuten Versuch die entsprechende Liste oder die Einstellungen."
     },
@@ -1044,6 +1046,7 @@
       "noResponse": "Keine Antwort",
       "queued": "In der Warteschlange",
       "redeliver": "Erneut zustellen",
+      "redelivering": "Wird erneut zugestellt…",
       "attempt": "Versuch {attempt}",
       "retryScheduled": "Automatische Wiederholung geplant: {time}",
       "viewInvoiceDetails": "Rechnungsdetails anzeigen",

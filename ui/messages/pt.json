@@ -568,7 +568,9 @@
       "archived": "Fatura arquivada.",
       "deliveryIdMissing": "ID da entrega ausente.",
       "redeliverFailed": "Não foi possível reenviar o webhook.",
-      "redeliveryQueued": "Reenvio colocado na fila.",
+      "redeliverySucceeded": "Reenvio bem-sucedido (HTTP {status}).",
+      "redeliveryHttpError": "Falha no reenvio (HTTP {status}).",
+      "redeliveryNoResponse": "Falha no reenvio. Nenhuma resposta recebida.",
       "authExpired": "Sua sessão expirou. Recarregue a página para entrar novamente.",
       "changeNotConfirmed": "Não foi possível confirmar esta alteração. Confira a lista ou as configurações correspondentes antes de tentar novamente."
     },
@@ -1044,6 +1046,7 @@
       "noResponse": "Sem resposta",
       "queued": "Na fila",
       "redeliver": "Reenviar",
+      "redelivering": "Reenviando…",
       "attempt": "Tentativa {attempt}",
       "retryScheduled": "Nova tentativa automática agendada: {time}",
       "viewInvoiceDetails": "Ver detalhes da fatura",

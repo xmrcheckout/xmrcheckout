@@ -568,7 +568,9 @@
       "archived": "Richiesta di pagamento archiviata.",
       "deliveryIdMissing": "ID della consegna mancante.",
       "redeliverFailed": "Impossibile reinviare il webhook.",
-      "redeliveryQueued": "Reinvio messo in coda.",
+      "redeliverySucceeded": "Reinvio riuscito (HTTP {status}).",
+      "redeliveryHttpError": "Reinvio non riuscito (HTTP {status}).",
+      "redeliveryNoResponse": "Reinvio non riuscito. Nessuna risposta ricevuta.",
       "authExpired": "La sessione è scaduta. Ricarica la pagina per accedere di nuovo.",
       "changeNotConfirmed": "Impossibile confermare questa modifica. Controlla l’elenco o le impostazioni pertinenti prima di riprovare."
     },
@@ -1044,6 +1046,7 @@
       "noResponse": "Nessuna risposta",
       "queued": "In coda",
       "redeliver": "Reinvia",
+      "redelivering": "Reinvio in corso…",
       "attempt": "Tentativo {attempt}",
       "retryScheduled": "Nuovo tentativo automatico programmato: {time}",
       "viewInvoiceDetails": "Visualizza i dettagli della richiesta di pagamento",

@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect } from "react";
 import { useFormState } from "react-dom";
-import { useRouter } from "next/navigation";
 
 import {
   redeliverWebhookDeliveryAction,
   redeliverWebhookDeliveryTourAction,
   type WebhookRedeliverState,
 } from "../app/(app)/dashboard/actions";
+import PendingSubmitButton from "./pending-submit-button";
 import StatusBadge from "./status-badge";
 import { utcTimestamp } from "../lib/timestamps";
 import { invoiceStatusName, type InvoiceStatus } from "../lib/invoice-status";
@@ -42,19 +41,12 @@ export default function WebhookHistoryPanel({
   deliveries: WebhookDeliverySummary[];
 }) {
   const { t } = useI18n();
-  const router = useRouter();
   const [state, formAction] = useFormState(
     mode === "tour"
       ? redeliverWebhookDeliveryTourAction
       : redeliverWebhookDeliveryAction,
     initialState,
   );
-
-  useEffect(() => {
-    if (state.success && mode !== "tour") {
-      router.refresh();
-    }
-  }, [mode, router, state.success]);
 
   const formatTimestamp = (value: string) => utcTimestamp(value, t);
   // Attempt 0 means the delivery is queued and has not been sent yet.
@@ -85,12 +77,12 @@ export default function WebhookHistoryPanel({
         </div>
       </div>
       {state.error ? (
-        <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700">
           {state.error}
         </p>
       ) : null}
       {state.success ? (
-        <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
+        <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
           {state.success}
         </p>
       ) : null}
@@ -156,12 +148,12 @@ export default function WebhookHistoryPanel({
                           name="delivery_id"
                           value={delivery.id}
                         />
-                        <button
+                        <PendingSubmitButton
                           className="inline-flex items-center justify-center rounded-xl border border-stroke bg-white/60 px-4 py-2 text-sm font-semibold text-ink transition hover:border-ink/40 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay/50 focus-visible:ring-offset-2"
-                          type="submit"
+                          pendingLabel={t("webhooks.history.redelivering")}
                         >
                           {t("webhooks.history.redeliver")}
-                        </button>
+                        </PendingSubmitButton>
                       </form>
                     ) : null}
                   </div>

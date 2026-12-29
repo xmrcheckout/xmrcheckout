@@ -568,7 +568,9 @@
       "archived": "Factura archivada.",
       "deliveryIdMissing": "Falta el ID del envío.",
       "redeliverFailed": "No se pudo reenviar el webhook.",
-      "redeliveryQueued": "Reenvío en cola.",
+      "redeliverySucceeded": "Reenvío correcto (HTTP {status}).",
+      "redeliveryHttpError": "Error al reenviar el webhook (HTTP {status}).",
+      "redeliveryNoResponse": "Error al reenviar el webhook. No se recibió respuesta.",
       "authExpired": "Tu sesión ha vencido. Recarga la página para volver a iniciar sesión.",
       "changeNotConfirmed": "No se pudo confirmar este cambio. Revisa la lista o la configuración correspondiente antes de intentarlo de nuevo."
     },
@@ -1044,6 +1046,7 @@
       "noResponse": "Sin respuesta",
       "queued": "En cola",
       "redeliver": "Reenviar",
+      "redelivering": "Reenviando…",
       "attempt": "Intento {attempt}",
       "retryScheduled": "Reintento automático programado: {time}",
       "viewInvoiceDetails": "Ver detalles de la factura",

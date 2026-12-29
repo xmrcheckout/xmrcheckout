@@ -568,7 +568,9 @@
       "archived": "Facture archivée.",
       "deliveryIdMissing": "Identifiant d’envoi manquant.",
       "redeliverFailed": "Impossible de renvoyer le webhook.",
-      "redeliveryQueued": "Renvoi mis en file d’attente.",
+      "redeliverySucceeded": "Renvoi réussi (HTTP {status}).",
+      "redeliveryHttpError": "Échec du renvoi (HTTP {status}).",
+      "redeliveryNoResponse": "Échec du renvoi. Aucune réponse reçue.",
       "authExpired": "Votre session a expiré. Rechargez la page pour vous reconnecter.",
       "changeNotConfirmed": "Impossible de confirmer cette modification. Vérifiez la liste ou les paramètres concernés avant de réessayer."
     },
@@ -1044,6 +1046,7 @@
       "noResponse": "Aucune réponse",
       "queued": "En file d’attente",
       "redeliver": "Renvoyer",
+      "redelivering": "Renvoi en cours…",
       "attempt": "Tentative {attempt}",
       "retryScheduled": "Nouvelle tentative automatique prévue : {time}",
       "viewInvoiceDetails": "Voir les détails de la facture",

@@ -574,7 +574,9 @@
       "archived": "Platební výzva archivována.",
       "deliveryIdMissing": "Chybí ID doručení.",
       "redeliverFailed": "Webhook nelze doručit znovu.",
-      "redeliveryQueued": "Opětovné doručení zařazeno do fronty.",
+      "redeliverySucceeded": "Opětovné doručení proběhlo úspěšně (HTTP {status}).",
+      "redeliveryHttpError": "Opětovné doručení se nezdařilo (HTTP {status}).",
+      "redeliveryNoResponse": "Opětovné doručení se nezdařilo. Nepřišla žádná odpověď.",
       "authExpired": "Vaše přihlášení vypršelo. Znovu načtěte stránku a přihlaste se.",
       "changeNotConfirmed": "Tuto změnu se nepodařilo potvrdit. Před dalším pokusem zkontrolujte příslušný seznam nebo nastavení."
     },
@@ -1068,6 +1070,7 @@
       "noResponse": "Bez odpovědi",
       "queued": "Ve frontě",
       "redeliver": "Doručit znovu",
+      "redelivering": "Probíhá opětovné doručení…",
       "attempt": "Pokus {attempt}",
       "retryScheduled": "Automatické opakování naplánováno: {time}",
       "viewInvoiceDetails": "Zobrazit podrobnosti platební výzvy",

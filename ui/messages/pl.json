@@ -574,7 +574,9 @@
       "archived": "Prośba o płatność zarchiwizowana.",
       "deliveryIdMissing": "Brak identyfikatora dostarczenia.",
       "redeliverFailed": "Nie można ponownie dostarczyć webhooka.",
-      "redeliveryQueued": "Ponowne dostarczenie dodano do kolejki.",
+      "redeliverySucceeded": "Ponownie dostarczono webhook (HTTP {status}).",
+      "redeliveryHttpError": "Nie udało się ponownie dostarczyć webhooka (HTTP {status}).",
+      "redeliveryNoResponse": "Nie udało się ponownie dostarczyć webhooka. Brak odpowiedzi.",
       "authExpired": "Sesja wygasła. Odśwież stronę, aby zalogować się ponownie.",
       "changeNotConfirmed": "Nie udało się potwierdzić tej zmiany. Przed ponowną próbą sprawdź odpowiednią listę lub ustawienia."
     },
@@ -1068,6 +1070,7 @@
       "noResponse": "Brak odpowiedzi",
       "queued": "W kolejce",
       "redeliver": "Dostarcz ponownie",
+      "redelivering": "Ponowne dostarczanie…",
       "attempt": "Próba {attempt}",
       "retryScheduled": "Automatyczne ponowienie zaplanowane: {time}",
       "viewInvoiceDetails": "Zobacz szczegóły prośby o płatność",

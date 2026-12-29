@@ -33,6 +33,7 @@ let hooks = [{ id: "fixture-hook", url: "https://merchant.example/events", activ
 let terminals = [{ id: "fixture-terminal", name: "Fixture terminal", default_currency: "XMR", confirmation_target: 0, large_sale_amount: null, large_sale_confirmation_target: 10, expiry_minutes: 15, enabled: true, created_at: null, last_used_at: null }];
 const archived = new Set();
 let webhookDeliveries = [];
+let redeliveryStatus = 204;
 let healthCompletedAt = null;
 let healthNeverStarted = false;
 let paymentLink = { id: "00000000-0000-4000-8000-000000000777", title: "Fixture product", button_text: "Buy with Monero", description: "Manual delivery", amount_xmr: "0.1", amount_fiat: null, currency: null, confirmation_target: 2, checkout_continue_url: null, confirmation_message: null, enabled: true,
@@ -99,6 +100,7 @@ const server = http.createServer((request, response) => {
         else profile.btcpay_checkout_style = options.profileStyle;
       }
       webhookDeliveries = options.webhookDeliveries ?? webhookDeliveries;
+      if (Object.hasOwn(options, "redeliveryStatus")) redeliveryStatus = options.redeliveryStatus;
       if (Object.hasOwn(options, "healthCompletedAt")) healthCompletedAt = options.healthCompletedAt;
       if (Object.hasOwn(options, "healthNeverStarted")) healthNeverStarted = options.healthNeverStarted;
       availabilityDelay = options.delay ?? 0;
@@ -211,6 +213,21 @@ const server = http.createServer((request, response) => {
     } else if (/^\/api\/core\/invoices\/[^/]+\/transfers$/.test(path)) {
       status = transferMode === "error" ? 503 : 200;
       result = transferMode === "error" ? { detail: "Unavailable" } : transferMode === "empty" ? [] : [{ txid: (path.includes("000000000001/") ? "b" : "a").repeat(64), amount_xmr: "0.1", confirmations: 3, timestamp: 1790000000 }];
+    } else if (request.method === "POST" && /^\/api\/core\/webhooks\/deliveries\/[^/]+\/redeliver$/.test(path)) {
+      const original = webhookDeliveries.find(item => item.id === path.split("/").at(-2));
+      if (!original) {
+        status = 404;
+        result = { detail: "Webhook delivery not found" };
+      } else {
+        const id = "redelivery-" + ++mutationCount;
+        const error = redeliveryStatus === null ? "Fixture timeout" : null;
+        original.next_attempt_at = null;
+        webhookDeliveries.unshift({
+          ...original, id, attempt: 1, http_status: redeliveryStatus,
+          error_message: error, created_at: new Date().toISOString(),
+        });
+        result = { delivery_id: id, http_status: redeliveryStatus, error_message: error };
+      }
     } else if (path === "/api/core/webhooks/history") {
       result = webhookDeliveries;
     } else if (path === "/api/core/webhooks") {

@@ -919,8 +919,20 @@ export async function redeliverWebhookDeliveryAction(
       return { error: message, success: null };
     }
 
+    // The API records the attempt even when the recipient rejects it.
     revalidatePath("/dashboard");
-    return { error: null, success: t("dashboard.actions.redeliveryQueued") };
+    const result = await response.json();
+    const status: unknown = result?.http_status;
+    if (status === null) {
+      return { error: t("dashboard.actions.redeliveryNoResponse"), success: null };
+    }
+    if (typeof status !== "number" || !Number.isInteger(status) || status < 100 || status > 599) {
+      return { error: t("dashboard.actions.changeNotConfirmed"), success: null };
+    }
+    if (status >= 400) {
+      return { error: t("dashboard.actions.redeliveryHttpError", { status }), success: null };
+    }
+    return { error: null, success: t("dashboard.actions.redeliverySucceeded", { status }) };
   } catch {
     return { error: t("dashboard.actions.changeNotConfirmed"), success: null };
   }

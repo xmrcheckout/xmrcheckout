@@ -568,7 +568,9 @@
       "archived": "Invoice archived.",
       "deliveryIdMissing": "Delivery id missing.",
       "redeliverFailed": "Unable to redeliver the webhook.",
-      "redeliveryQueued": "Redelivery queued.",
+      "redeliverySucceeded": "Redelivery succeeded (HTTP {status}).",
+      "redeliveryHttpError": "Redelivery failed (HTTP {status}).",
+      "redeliveryNoResponse": "Redelivery failed. No response received.",
       "authExpired": "Your sign-in has expired. Reload the page to sign in again.",
       "changeNotConfirmed": "Could not confirm this change. Check the relevant list or settings before trying again."
     },
@@ -1044,6 +1046,7 @@
       "noResponse": "No response",
       "queued": "Queued",
       "redeliver": "Redeliver",
+      "redelivering": "Redelivering…",
       "attempt": "Attempt {attempt}",
       "retryScheduled": "Automatic retry scheduled: {time}",
       "viewInvoiceDetails": "View invoice details",

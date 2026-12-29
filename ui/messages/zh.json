@@ -565,7 +565,9 @@
       "archived": "账单已归档。",
       "deliveryIdMissing": "缺少投递 ID。",
       "redeliverFailed": "无法重新投递 Webhook。",
-      "redeliveryQueued": "已加入重新投递队列。",
+      "redeliverySucceeded": "重新投递成功（HTTP {status}）。",
+      "redeliveryHttpError": "重新投递失败（HTTP {status}）。",
+      "redeliveryNoResponse": "重新投递失败。未收到响应。",
       "authExpired": "登录已过期。请重新加载页面以重新登录。",
       "changeNotConfirmed": "无法确认此更改。请先检查相关列表或设置，再重试。"
     },
@@ -1032,6 +1034,7 @@
       "noResponse": "无响应",
       "queued": "排队中",
       "redeliver": "重新投递",
+      "redelivering": "正在重新投递…",
       "attempt": "第 {attempt} 次尝试",
       "retryScheduled": "已安排自动重试：{time}",
       "viewInvoiceDetails": "查看账单详情",
